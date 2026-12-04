@@ -6,6 +6,8 @@ weight: 7
 
 {{< project-navigation >}}
 
+[Start the final bilingual workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) to follow the public deployment from sign-in and PDF upload through an answer and its cited page. The dated material below preserves earlier releases.
+
 <!-- policy-assistant-managed:begin -->
 ## Primary application — documentation update, 6 November 2026
 
