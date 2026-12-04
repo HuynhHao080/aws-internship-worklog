@@ -6,6 +6,8 @@ weight: 7
 
 {{< project-navigation >}}
 
+[Bắt đầu workshop cuối kỳ Việt–Anh]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) để theo dõi bản công khai từ đăng nhập và tải PDF đến trả lời và mở đúng trang dẫn nguồn. Các mục bên dưới lưu lại những bản phát hành trước.
+
 <!-- policy-assistant-managed:begin -->
 ## Bản chính — cập nhật tài liệu 06/11/2026
 
