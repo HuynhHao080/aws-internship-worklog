@@ -18,4 +18,4 @@ weight: 2
 | 11 | 6 | 5 | Student confirmation pending / Chờ xác nhận |
 | 12 | 6 | 6 | Student confirmation pending / Chờ xác nhận |
 
-Giữ nguyên 25 tuần nguồn. Không đổi nội dung IoT tuần 14–25 thành công việc Policy Assistant. Cần đối chiếu ngày 01/07–31/12/2026 trong profile với 12 tuần chấm thực tế. Reference tài liệu không chứng minh đã tham gia.
+Bảng này đối chiếu các dòng gốc của tuần 1–12 trong nhật ký 24 tuần. Cần minh chứng có ngày để xác nhận hoạt động và chuyên cần.

@@ -1,7 +1,9 @@
 ---
 title: "Bản chính — chức năng, kiểm chứng và bàn giao"
 date: 2026-11-04
-weight: 0
+weight: 2
+menuTitle: "Bản bàn giao"
+pre: " <b> 5.1.2. </b> "
 ---
 
 {{< project-navigation >}}

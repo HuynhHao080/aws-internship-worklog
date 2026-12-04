@@ -1,34 +1,45 @@
 ---
-title: "Worklog Tuần 3"
+title: "Nhật ký Tuần 3"
+menuTitle: "Nhật ký Tuần 3"
 date: 2026-07-19
 weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
 
-> **Đối soát minh chứng 21/10/2026:** Các dòng ngày/kết quả bên dưới là nội dung có sẵn, chưa được sinh viên xác nhận trong phiên rà soát này. Link tài liệu tham khảo không chứng minh đã thực hiện hoặc có mặt. Không tự chuyển PLANNED/TODO thành hoàn thành. Cần bổ sung artifact theo ngày, kết quả thật và xác nhận mốc 12 tuần.
+### Mục tiêu Tuần 3:
 
+- Phân biệt xác thực với phân quyền và nắm vai trò của IAM user, group, policy và role.
+- Đọc cấu trúc cơ bản của IAM policy và hiểu cách IAM role cấp thông tin xác thực tạm thời.
+- Tìm hiểu cách áp dụng quyền tối thiểu và bảo vệ tài khoản bằng MFA.
 
-### Mục tiêu tuần 3:
+### Công việc triển khai trong tuần:
 
-* Hiểu AWS IAM và cách kiểm soát quyền truy cập tài nguyên AWS.
-* Phân biệt user, group, role và policy.
-* Áp dụng các nguyên tắc bảo mật tài khoản và quyền tối thiểu.
-
-### Các công việc cần triển khai trong tuần này:
-
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Thứ | Nội dung công việc | Ngày bắt đầu | Hoàn thành dự kiến | Tài liệu tham khảo |
 | --- | --- | --- | --- | --- |
-| 2 |  | 13/07/2026 | 13/07/2026 | |
-| 3 | - Học IAM cơ bản: authentication, authorization, IAM user và user group | 14/07/2026 | 14/07/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html> |
-| 4 | - Tìm hiểu IAM policy và cấu trúc cơ bản của JSON policy: Effect, Action, Resource và Condition | 15/07/2026 | 15/07/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html> |
-| 5 | - Tìm hiểu IAM role và temporary credentials <br> - Phân biệt IAM user với IAM role | 16/07/2026 | 16/07/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html> |
-| 6 | - Tìm hiểu nguyên tắc least privilege, MFA, password policy, access key và các thực hành bảo mật IAM cơ bản | 17/07/2026 | 17/07/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html> |
+| 3 | **Xác thực và phân quyền** <br> - Tìm hiểu cách IAM quản lý danh tính, cơ chế xác thực và quyền truy cập đến tài nguyên AWS. <br> - Phân biệt IAM user là danh tính riêng với IAM group là nhóm nhận quyền chung qua policy được gắn vào nhóm. | 14/07/2026 | 14/07/2026 | [Giới thiệu IAM](https://000002.awsfcaj.com/vi/1-introduction/) <br> [IAM Group và IAM User](https://000002.awsfcaj.com/vi/1-introduction/1.1-group-user/) |
+| 4 | **Đọc IAM policy** <br> - Đọc cấu trúc policy JSON. Xác định `Effect` cho phép hay từ chối, `Action` là thao tác, `Resource` là tài nguyên và `Condition` là điều kiện bổ sung. <br> - Tìm hiểu những đối tượng có thể gắn policy, gồm user, group và role. Rà phạm vi quyền theo nguyên tắc chỉ cấp những gì công việc cần. | 15/07/2026 | 15/07/2026 | [IAM Policy](https://000002.awsfcaj.com/vi/1-introduction/1.2-iam-policy/) |
+| 5 | **IAM role và thông tin xác thực tạm thời** <br> - Tìm hiểu các trường hợp dùng IAM role, gồm cấp quyền tạm thời cho người dùng, dịch vụ AWS hoặc người dùng từ tài khoản khác. <br> - Đọc phần thông tin xác thực có thời hạn và trust policy để hiểu ai được phép đảm nhận role. | 16/07/2026 | 16/07/2026 | [IAM Role](https://000002.awsfcaj.com/vi/1-introduction/1.3-iam-role/) |
+| 6 | **Bảo mật tài khoản AWS** <br> - Xem các khuyến nghị bảo vệ tài khoản gốc bằng mật khẩu mạnh và MFA. Tìm hiểu vì sao tài khoản gốc chỉ nên dùng cho các tác vụ cần thiết. <br> - Ôn cách IAM cấp quyền chi tiết theo người dùng hoặc tài nguyên để áp dụng nguyên tắc quyền tối thiểu. | 17/07/2026 | 17/07/2026 | [Tính năng IAM](https://000002.awsfcaj.com/vi/1-introduction/#c%C3%A1c-t%C3%ADnh-n%C4%83ng-c%E1%BB%91t-l%C3%B5i-c%E1%BB%A7a-iam) <br> [Quản lý tài khoản gốc](https://000002.awsfcaj.com/vi/1-introduction/#qu%E1%BA%A3n-l%C3%BD-root-user) |
 
-### Kết quả đạt được trong tuần 3:
+### Kết quả Tuần 3:
 
-* Phân biệt được IAM user, group, role và policy.
-* Hiểu authentication và authorization trong AWS.
-* Đọc và giải thích được một IAM policy cơ bản.
-* Hiểu vì sao ứng dụng và dịch vụ AWS nên sử dụng role thay cho access key dài hạn.
-* Áp dụng được nguyên tắc least privilege và MFA cơ bản.
+#### Thứ Ba (14/07/2026)
+
+- Phân biệt xác thực để biết ai gửi yêu cầu và phân quyền để quyết định họ có thể làm gì.
+- Giải thích cách dùng IAM group để cấp cùng bộ quyền cho nhiều IAM user.
+
+#### Thứ Tư (15/07/2026)
+
+- Đọc một policy theo thứ tự hiệu lực, thao tác, tài nguyên và điều kiện áp dụng.
+- Khi rà quyền tối thiểu, đối chiếu thao tác cần dùng với tài nguyên cụ thể được phép truy cập.
+
+#### Thứ Năm (16/07/2026)
+
+- Phân biệt trust policy quy định ai được đảm nhận role với permissions policy quy định role được làm gì.
+- Nhận biết thông tin xác thực tạm thời có thời hạn và phù hợp với dịch vụ cần truy cập AWS theo vai trò.
+
+#### Thứ Sáu (17/07/2026)
+
+- Liên hệ MFA với việc bảo vệ tài khoản gốc và nguyên tắc cấp quyền tối thiểu với việc hạn chế thao tác hằng ngày.
+- Xác định các việc thông thường có thể thực hiện bằng danh tính được cấp quyền phù hợp.

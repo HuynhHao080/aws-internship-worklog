@@ -52,7 +52,7 @@
                 .Lang }} {{ $selected := false }} {{ if eq $pageLang .Lang}}
                 <option
                   id="{{ $translation.Language }}"
-                  value="{{ $translation.Permalink }}"
+                  value="{{ $translation.RelPermalink }}"
                   selected
                 >
                   {{ .LanguageName }}
@@ -60,7 +60,7 @@
                 {{ else }}
                 <option
                   id="{{ $translation.Language }}"
-                  value="{{ $translation.Permalink }}"
+                  value="{{ $translation.RelPermalink }}"
                 >
                   {{ .LanguageName }}
                 </option>
@@ -118,24 +118,25 @@ $currentNode.File }}{{ $currentFileUniqueID = .UniqueID }}{{ end }} {{with
         "
 >
   <a href="{{.RelPermalink}}">
+    {{ if $showvisitedlinks }}<i class="fas fa-check read-icon" aria-hidden="true"></i>{{ end }}
     {{safeHTML .Params.Pre}}{{or .Params.menuTitle .LinkTitle .Title}}{{safeHTML
-    .Params.Post}} {{ if $showvisitedlinks}}
-    <i class="fas fa-check read-icon"></i>
-    {{ end }}
+    .Params.Post}}
   </a>
-  {{ $numberOfPages := (add (len .Pages) (len .Sections)) }} {{ if ne
-  $numberOfPages 0 }}
+  {{ $pages := .Pages | union .Sections }}
+  {{ if not $.showhidden }}
+    {{ $pages = where $pages "Params.hidden" "ne" true }}
+  {{ end }}
+  {{ with $pages }}
   <ul>
-    {{ $currentNode.Scratch.Set "pages" .Pages }} {{ if .Sections}} {{
-    $currentNode.Scratch.Set "pages" (.Pages | union .Sections) }} {{end}} {{
-    $pages := ($currentNode.Scratch.Get "pages") }} {{if eq
-    .Site.Params.ordersectionsby "title"}} {{ range $pages.ByTitle }} {{ if and
-    .Params.hidden (not $.showhidden) }} {{else}} {{ template "section-tree-nav"
-    dict "sect" . "currentnode" $currentNode "showvisitedlinks"
-    $showvisitedlinks }} {{end}} {{ end }} {{else}} {{ range $pages.ByWeight }}
-    {{ if and .Params.hidden (not $.showhidden) }} {{else}} {{ template
-    "section-tree-nav" dict "sect" . "currentnode" $currentNode
-    "showvisitedlinks" $showvisitedlinks }} {{end}} {{ end }} {{end}}
+    {{ if eq $.sect.Site.Params.ordersectionsby "title" }}
+      {{ range .ByTitle }}
+        {{ template "section-tree-nav" dict "sect" . "currentnode" $currentNode "showvisitedlinks" $showvisitedlinks }}
+      {{ end }}
+    {{ else }}
+      {{ range .ByWeight }}
+        {{ template "section-tree-nav" dict "sect" . "currentnode" $currentNode "showvisitedlinks" $showvisitedlinks }}
+      {{ end }}
+    {{ end }}
   </ul>
   {{ end }}
 </li>
@@ -146,11 +147,9 @@ $currentNode.File }}{{ $currentFileUniqueID = .UniqueID }}{{ end }} {{with
   class="dd-item {{if eq .File.UniqueID $currentFileUniqueID}}active{{end}}"
 >
   <a href="{{ .RelPermalink}}">
+    {{ if $showvisitedlinks }}<i class="fas fa-check read-icon" aria-hidden="true"></i>{{ end }}
     {{safeHTML .Params.Pre}}{{or .Params.menuTitle .LinkTitle .Title}}{{safeHTML
-    .Params.Post}} {{ if $showvisitedlinks}}<i
-      class="fas fa-check read-icon"
-    ></i
-    >{{end}}
+    .Params.Post}}
   </a>
 </li>
 {{ end }} {{end}} {{ end }} {{ end }}

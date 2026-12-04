@@ -1,5 +1,6 @@
 ---
 title: "Week 22 Worklog"
+menuTitle: "Week 22 Worklog"
 date: 2026-11-29
 weight: 22
 chapter: false
@@ -8,25 +9,29 @@ pre: " <b> 1.22. </b> "
 
 ### Week 22 Objectives:
 
-* Build CI/CD pipeline with CodePipeline, CodeBuild, CodeDeploy.
-* Implement automated testing: unit, integration, contract tests.
-* Set up blue/green deployment for Lambda and API Gateway.
+- Check R3 staging status and verify that an answer on the public app opens the correct PDF page.
 
-### Tasks to be carried out this week:
+### Tasks for the Week:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | **Activity** | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Mon | - Create CodePipeline: Source (GitHub) → Build (CodeBuild) → Deploy (CodeDeploy) <br> - Configure buildspec.yml: install, test, package (SAM), deploy | 23/11/2026 | 23/11/2026 | <https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html> |
-| Tue | - Implement CodeBuild project: run pytest unit tests, cdk synth validation <br> - Add integration test stage with LocalStack/moto mocking | 24/11/2026 | 24/11/2026 | <https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html> |
-| Wed | - Configure CodeDeploy for Lambda: blue/green with traffic shifting (10% → 100% over 10 min) <br> - Set up pre/post-traffic hooks for validation | 25/11/2026 | 25/11/2026 | <https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-steps.html> |
-| Thu | - Add API Gateway stage deployment with canary release (5% canary) <br> - Implement contract testing with Pact for API consumers | 26/11/2026 | 26/11/2026 | <https://docs.aws.amazon.com/apigateway/latest/developerguide/canary-release.html> |
-| Fri | - Run full pipeline: feature branch → PR → main → production <br> - Measure deployment time, rollback time <br> - Document pipeline architecture and troubleshooting guide | 27/11/2026 | 27/11/2026 | |
+| Wed | **R3 staging checks** <br> - Review the `UPDATE_COMPLETE` CloudFormation status in the R3 record. <br> - Record that `/health` returned `200` and `/me` returned `401` without sign-in. | 25/11/2026 | 25/11/2026 |  |
+| Fri | **PDF citation check** <br> - Compare the public app’s answer with the approved 11-page policy PDF. <br> - Verify that the citation points to page 2 of the document. | 27/11/2026 | 27/11/2026 | [Final workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) |
+| Sat–Sun | **Citation follow-up and workshop** <br> - On November 28, reopen the saved answer, compare the highlighted sentence, and open the full source-page text. <br> - The November 28–29 record shows 490 Python and 123 frontend tests passed locally. SAM built all six functions. <br> - Bring the exercises and evidence together in the bilingual workshop. | 28/11/2026 | 29/11/2026 | [Final workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) <br> [PDF citation evidence](/aws-internship-worklog/evidence/fcaj-final-citation.json) |
 
 ### Week 22 Achievements:
 
-* **PLANNED**: Build end-to-end CI/CD pipeline with 4 stages.
-* **PLANNED**: Achieve 85% unit test coverage, 12 integration tests passing.
-* **PLANNED**: Implement blue/green Lambda deployment with automated rollback.
-* **PLANNED**: Configure API Gateway canary release for safe rollouts.
-* **PLANNED**: Pipeline execution time: ~12 min (build + test + deploy).
-* **TODO**: Add chaos engineering experiments (Lambda failure injection).
+#### Wednesday (25/11/2026)
+
+- Review the recorded UPDATE_COMPLETE state for R3 staging in CloudFormation.
+- Record API health and the account endpoint’s behavior without sign-in.
+
+#### Friday (27/11/2026)
+
+- Review a public-app answer for one approved 11-page policy PDF.
+- Compare the citation with page 2 to verify the document and page.
+
+#### Saturday–Sunday (28/11/2026–29/11/2026)
+
+- On November 28, reopen the saved answer, view the highlighted sentence, and check its context against the full page.
+- The November 28–29 record shows 490 Python passes, 123 frontend passes, and a successful SAM build for six functions. The bilingual workshop collects the steps and evidence.

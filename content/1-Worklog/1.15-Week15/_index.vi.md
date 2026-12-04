@@ -1,31 +1,50 @@
 ---
-title: "Worklog Tuần 15"
+title: "Nhật ký Tuần 15"
+menuTitle: "Nhật ký Tuần 15"
 date: 2026-10-11
 weight: 15
 chapter: false
 pre: " <b> 1.15. </b> "
 ---
 
-### Mục tiêu tuần 15:
+### Mục tiêu Tuần 15:
 
-* Triển khai VPC và nền tảng networking cho IoT Platform.
-* Tạo CloudFormation stack cho VPC, subnet, security group, VPC endpoint.
-* Thiết lập cross-account role cho CI/CD pipeline.
+- Phác thảo luồng đăng nhập bằng Cognito và cách API xác thực yêu cầu.
+- Phân định quyền người dùng, quản trị viên và chủ sở hữu PDF để lập ca kiểm thử.
 
-### Các công việc cần triển khai trong tuần này:
+### Công việc trong tuần:
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Thứ | **Nội dung công việc** | Ngày bắt đầu | Hoàn thành | Tài liệu tham khảo |
 | --- | --- | --- | --- | --- |
-| 2 | - Tạo VPC CloudFormation stack: VPC, 2 public subnet, 2 private subnet trên 2 AZ <br> - Cấu hình route table, Internet Gateway, NAT Gateway | 05/10/2026 | 05/10/2026 | <https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-vpc.html> |
-| 3 | - Thêm VPC Endpoint (Gateway) cho S3 và DynamoDB <br> - Cấu hình Security Group cho Lambda, IoT Core, ALB | 06/10/2026 | 06/10/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints.html> |
-| 4 | - Tạo IAM role cho Lambda execution, IoT Core rule action, Kinesis access <br> - Áp dụng policy least-privilege với condition key | 07/10/2026 | 07/10/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html> |
-| 5 | - Thiết lập CloudFormation nested stack cho infrastructure modular <br> - Thêm parameter cho environment (dev/staging/prod) | 08/10/2026 | 08/10/2026 | <https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-nested-stacks.html> |
-| 6 | - Deploy infrastructure lên dev account qua CloudFormation <br> - Kiểm tra kết nối: Lambda → DynamoDB, Lambda → S3 qua VPC endpoint <br> - Vẽ sơ đồ kiến trúc mạng | 09/10/2026 | 09/10/2026 | |
+| 2 | **Luồng đăng nhập bằng Cognito** <br> - Vẽ đường đi từ nút đăng nhập đến Cognito, rồi theo callback trở về ứng dụng. <br> - Đánh dấu nơi trình duyệt gửi JWT và nơi API Gateway kiểm tra token trước khi chuyển yêu cầu tới Lambda. | 05/10/2026 | 05/10/2026 | [Luồng đăng nhập và phân quyền]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) |
+| 3 | **Quyền của khách và quản trị viên** <br> - Lập bảng quyền theo thao tác: khách tra cứu chính sách và thao tác trên PDF của mình, quản trị viên quản lý việc công bố chính sách. <br> - Xác định các thao tác cần kiểm tra vai trò ở backend ngay cả khi giao diện đã ẩn nút quản trị. | 06/10/2026 | 06/10/2026 | [Luồng đăng nhập và phân quyền]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) |
+| 4 | **Kiểm tra quyền sở hữu PDF** <br> - Dùng hai tài khoản A và B để mô tả tình huống truy cập. A được phép mở tài liệu của mình, còn B bị từ chối khi yêu cầu cùng tài liệu. <br> - Xác định dữ liệu dùng để kiểm quyền: danh tính từ JWT và chủ sở hữu đã lưu của tài liệu. | 07/10/2026 | 07/10/2026 | [Luồng đăng nhập và phân quyền]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) |
+| 5 | **AWS for Software & Financial Services Companies Day** <br> - Tham dự sự kiện tại Sheraton Saigon Grand Opera Hotel. Chương trình giới thiệu các ứng dụng AI trong phát triển phần mềm và workshop về Kiro, Amazon Bedrock AgentCore. | 08/10/2026 | 08/10/2026 | [Bài thu hoạch và ảnh sự kiện]({{< relref "/4-EventParticipated/4.4-Event4" >}}) |
+| 6 | **Lập bảng ca kiểm thử phân quyền** <br> - Ghi kết quả mong đợi khi gọi API thiếu phiên đăng nhập, khi khách gọi chức năng quản trị và khi tài khoản yêu cầu PDF của người khác. <br> - Thêm ca đối chứng cho người dùng hợp lệ truy cập PDF của mình để kiểm tra cả luồng được phép. | 09/10/2026 | 09/10/2026 | [Luồng đăng nhập và phân quyền]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) |
 
-### Kết quả đạt được trong tuần 15:
+### Kết quả Tuần 15:
 
-* **PLANNED**: Deploy VPC với public/private subnet trên 2 AZ.
-* **PLANNED**: Cấu hình VPC Gateway Endpoint cho S3 và DynamoDB (không đi qua NAT).
-* **PLANNED**: Tạo IAM role least-privilege cho tất cả thành phần dịch vụ.
-* **PLANNED**: Triển khai nested CloudFormation stack với parameter environment.
-* **TODO**: Chạy test network reachability và ghi chép vấn đề (nếu có).
+#### Thứ Hai (05/10/2026)
+
+- Lần theo luồng trình duyệt chuyển sang Cognito và nhận callback về ứng dụng.
+- Xác định bước API Gateway kiểm tra JWT trước khi yêu cầu tới Lambda.
+
+#### Thứ Ba (06/10/2026)
+
+- Phân quyền theo thao tác, gồm tra cứu và quản lý PDF của khách, cùng cập nhật và công bố chính sách của quản trị viên.
+- Xác định các điểm backend phải kiểm vai trò ngay cả khi giao diện ẩn thao tác quản trị.
+
+#### Thứ Tư (07/10/2026)
+
+- So sánh hai tình huống tài khoản A mở PDF của mình và tài khoản B yêu cầu cùng tài liệu.
+- Dùng danh tính từ JWT và thông tin chủ sở hữu đã lưu để xác định kết quả cần thấy.
+
+#### Thứ Năm (08/10/2026)
+
+- Tham dự sự kiện AWS dành cho doanh nghiệp phần mềm và dịch vụ tài chính tại Sheraton Saigon.
+- Đối chiếu nội dung chương trình về Kiro và Bedrock AgentCore với các bước xây dựng và vận hành ứng dụng AI.
+
+#### Thứ Sáu (09/10/2026)
+
+- Lập ca thiếu phiên, sai vai trò và yêu cầu tài liệu của người khác.
+- Thêm ca đối chứng với tài khoản hợp lệ truy cập tài liệu của mình để kiểm tra cả luồng được phép.

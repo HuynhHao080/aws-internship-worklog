@@ -1,6 +1,7 @@
 ---
 title: "Đề xuất hiện tại — trợ lý chính sách cho shop phụ kiện"
 weight: 0
+hidden: true
 ---
 
 {{< project-navigation >}}

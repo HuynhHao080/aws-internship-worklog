@@ -1,7 +1,9 @@
 ---
 title: "Primary release — features, verification and handover"
 date: 2026-11-04
-weight: 0
+weight: 2
+menuTitle: "Release and handover"
+pre: " <b> 5.1.2. </b> "
 ---
 
 {{< project-navigation >}}

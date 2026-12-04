@@ -1,34 +1,45 @@
 ---
-title: "Worklog Tuần 6"
+title: "Nhật ký Tuần 6"
+menuTitle: "Nhật ký Tuần 6"
 date: 2026-08-09
 weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-> **Đối soát minh chứng 21/10/2026:** Các dòng ngày/kết quả bên dưới là nội dung có sẵn, chưa được sinh viên xác nhận trong phiên rà soát này. Link tài liệu tham khảo không chứng minh đã thực hiện hoặc có mặt. Không tự chuyển PLANNED/TODO thành hoàn thành. Cần bổ sung artifact theo ngày, kết quả thật và xác nhận mốc 12 tuần.
+### Mục tiêu Tuần 6:
 
+- Hiểu cách chia dải địa chỉ IPv4 trong VPC và đọc bảng định tuyến.
+- Phân biệt public subnet, private subnet và cách mỗi loại kết nối ra Internet.
+- So sánh Security Group với Network ACL và phác thảo sơ đồ VPC cơ bản.
 
-### Mục tiêu tuần 6:
+### Công việc triển khai trong tuần:
 
-* Hiểu các khái niệm mạng cơ bản trong AWS.
-* Tìm hiểu những thành phần chính của Amazon VPC.
-* Hiểu cách tài nguyên trong mạng public và private giao tiếp.
-
-### Các công việc cần triển khai trong tuần này:
-
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Thứ | Nội dung công việc | Ngày bắt đầu | Hoàn thành dự kiến | Tài liệu tham khảo |
 | --- | --- | --- | --- | --- |
-| 2 | - Học kiến thức mạng nền tảng: địa chỉ IP, IPv4, CIDR, subnet, routing, port, protocol và DNS | 03/08/2026 | 03/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html> |
-| 3 |  | 04/08/2026 | 04/08/2026 | |
-| 4 | - Tìm hiểu Amazon VPC: VPC, public subnet, private subnet, route table và Availability Zone | 05/08/2026 | 05/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html> |
-| 5 | - Tìm hiểu Internet Gateway, NAT Gateway, public/private IP và cách tài nguyên AWS truy cập Internet | 06/08/2026 | 06/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html> |
-| 6 | - So sánh Security Group với Network ACL <br> - Vẽ kiến trúc VPC cơ bản gồm public subnet và private subnet | 07/08/2026 | 07/08/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html> |
+| 2 | **Địa chỉ IPv4 và CIDR** <br> - Đọc ví dụ `10.0.1.0/24` để nhận diện dải địa chỉ của subnet và kiểm tra xem dải đó có nằm trong CIDR của VPC hay không. <br> - Xem ví dụ subnet `/28` để tính số địa chỉ IPv4 có thể dùng sau khi AWS dành riêng năm địa chỉ. | 03/08/2026 | 03/08/2026 | [Subnet và CIDR](https://000003.awsfcaj.com/vi/1-introduce/1.1-subnets/) |
+| 4 | **Subnet và bảng định tuyến** <br> - Phân biệt public subnet có tuyến trực tiếp đến Internet Gateway với private subnet. Xác định Availability Zone của từng subnet khi đọc sơ đồ VPC. <br> - Đọc hai trường **Destination** và **Target** trong route table. Phân biệt tuyến nội bộ `local` với tuyến đi ra ngoài VPC. | 05/08/2026 | 05/08/2026 | [Các loại subnet](https://000003.awsfcaj.com/vi/1-introduce/1.1-subnets/) <br> [Bảng định tuyến](https://000003.awsfcaj.com/vi/1-introduce/1.2-routetable/) |
+| 5 | **Internet Gateway và NAT Gateway** <br> - Theo dõi đường đi IPv4 từ tài nguyên có IP công khai trong public subnet qua Internet Gateway. <br> - Đọc ví dụ public NAT Gateway đặt trong public subnet và dùng Elastic IP. Xác định cách tài nguyên trong private subnet khởi tạo kết nối ra Internet qua NAT Gateway. | 06/08/2026 | 06/08/2026 | [Internet Gateway](https://000003.awsfcaj.com/vi/1-introduce/1.3-internetgateway/) <br> [NAT Gateway](https://000003.awsfcaj.com/vi/1-introduce/1.4-natgateway/) |
+| 6 | **Lọc lưu lượng và sơ đồ VPC** <br> - So sánh Security Group ở cấp tài nguyên với Network ACL ở cấp subnet. Đối chiếu cách Security Group tự cho phép lưu lượng phản hồi và cách Network ACL kiểm tra riêng chiều vào và chiều ra. <br> - Dùng VPC Resource Map làm mẫu để phác thảo public subnet, private subnet và các bảng định tuyến liên kết. | 07/08/2026 | 07/08/2026 | [Security Group](https://000003.awsfcaj.com/vi/2-firewallinvpc/2.1-securitygroup/) <br> [Network ACL](https://000003.awsfcaj.com/vi/2-firewallinvpc/2.2-networkacls/) <br> [VPC Resource Map](https://000003.awsfcaj.com/vi/2-firewallinvpc/2.3-vpc-resource-map/) |
 
-### Kết quả đạt được trong tuần 6:
+### Kết quả Tuần 6:
 
-* Hiểu IP, CIDR, subnet, routing, port và DNS cơ bản.
-* Nhận biết được các thành phần chính của Amazon VPC.
-* Phân biệt được public subnet và private subnet.
-* Giải thích được vai trò của Internet Gateway và NAT Gateway.
-* Phân biệt được Security Group với Network ACL.
+#### Thứ Hai (03/08/2026)
+
+- Đọc ký hiệu CIDR để xác định phạm vi địa chỉ của subnet trong VPC.
+- Khi tính dung lượng subnet, tính cả các địa chỉ IPv4 AWS giữ lại.
+
+#### Thứ Tư (05/08/2026)
+
+- Dựa vào route table để phân biệt public subnet có tuyến đến Internet Gateway với private subnet.
+- Đọc cặp đích và đích chuyển tiếp để xác định lưu lượng đi nội bộ hay ra ngoài VPC.
+
+#### Thứ Năm (06/08/2026)
+
+- Theo dõi đường đi của lưu lượng IPv4 từ public subnet qua Internet Gateway.
+- Giải thích cách private subnet khởi tạo kết nối ra ngoài qua NAT Gateway trong public subnet.
+
+#### Thứ Sáu (07/08/2026)
+
+- Phân biệt Security Group có theo dõi trạng thái kết nối với Network ACL kiểm tra riêng chiều vào và ra.
+- Dùng sơ đồ VPC để xác định subnet, route table và nơi cần xem khi phân tích đường đi của gói tin.

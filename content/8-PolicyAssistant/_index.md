@@ -4,6 +4,7 @@ date: 2026-10-21
 weight: 8
 chapter: false
 pre: " <b> 8. </b> "
+hidden: true
 ---
 
 <!-- policy-assistant-managed:begin -->
@@ -66,7 +67,7 @@ Python 3.12.10: **120 unit tests passed** using moto. Frontend: **17 tests passe
 
 ## Remaining acceptance work
 
-Rotate passwords previously committed to history. Review local changes/change set; obtain deployment authorization before live validation of JWT, two-user ownership, S3 CORS, worker/DLQ and SHA-256. Capture sanitized evidence tied to commit/date/environment. Complete personal report sections using actual experience and confirm distinct publication links. Preserve IoT history and future plans; the S3/VPC Endpoint workshop is independent learning material. State Scan scaling, nontransactional enqueue, pending failure recovery, S3 retention and local hosting limitations. Bedrock/RAG remains optional future work.
+Rotate passwords previously committed to history. Review local changes/change set; obtain deployment authorization before live validation of JWT, two-user ownership, S3 CORS, worker/DLQ and SHA-256. Capture sanitized evidence tied to commit/date/environment. Complete personal report sections using actual experience and confirm distinct publication links. The S3/VPC Endpoint workshop is a separate reference lab. State Scan scaling, nontransactional enqueue, pending failure recovery, S3 retention and local hosting limitations. Bedrock/RAG remains optional future work.
 
 ## Complete MVP v1
 

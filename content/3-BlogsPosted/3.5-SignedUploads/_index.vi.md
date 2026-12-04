@@ -2,6 +2,7 @@
 title: "Bản thảo 2 — upload S3 giới hạn và version bất biến"
 date: 2026-10-21
 weight: 5
+hidden: true
 ---
 
 <!-- policy-assistant-managed:begin -->

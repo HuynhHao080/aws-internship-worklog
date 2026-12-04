@@ -2,6 +2,7 @@
 title: "Draft 1 — document ownership beyond JWT"
 date: 2026-10-21
 weight: 4
+hidden: true
 ---
 
 <!-- policy-assistant-managed:begin -->

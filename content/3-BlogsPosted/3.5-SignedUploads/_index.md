@@ -2,6 +2,7 @@
 title: "Draft 2 — bounded S3 uploads and immutable versions"
 date: 2026-10-21
 weight: 5
+hidden: true
 ---
 
 <!-- policy-assistant-managed:begin -->

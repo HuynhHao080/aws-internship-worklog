@@ -1,6 +1,8 @@
 ---
 title: "Policy Assistant submission pack"
-weight: 0
+weight: 5
+menuTitle: "Submission package"
+pre: " <b> 5.1.5. </b> "
 ---
 
 {{< project-navigation >}}

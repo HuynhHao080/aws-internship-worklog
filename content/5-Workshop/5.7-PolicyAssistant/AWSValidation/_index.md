@@ -2,6 +2,7 @@
 title: "AWS E2E — verified evidence"
 date: 2026-10-21
 weight: 5
+hidden: true
 ---
 
 ## Verified status — 23 October 2026

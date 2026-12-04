@@ -1,6 +1,7 @@
 ---
 title: "Phối hợp hỗ trợ — phân công và ghi chú nội bộ"
 weight: 5
+hidden: true
 ---
 
 # Phối hợp xử lý yêu cầu hỗ trợ

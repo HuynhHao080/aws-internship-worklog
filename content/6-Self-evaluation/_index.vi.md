@@ -1,46 +1,35 @@
 ---
-title: "Tự đánh giá"
+title: "Tự Đánh Giá"
 date: 2024-01-01
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
 
-> **Cần sinh viên xác nhận:** Thông tin cá nhân, thời gian, xếp loại, trải nghiệm mentor/phúc lợi và nội dung sự kiện có sẵn chưa được xác minh. Không coi văn bản mẫu hoặc ảnh có sẵn là minh chứng đủ 10 buổi office/3 sự kiện có check-in rõ mặt. Xem mục Audit để bổ sung dữ liệu thật.
+Kỳ thực tập của tôi trong chương trình **First Cloud AI Journey (FCAJ)** kéo dài từ **01/07/2026** đến **31/12/2026**. Tôi học các dịch vụ nền tảng của AWS và áp dụng vào **PolicyOS AI**, trợ lý tra cứu chính sách dành cho shop phụ kiện. Qua dự án, tôi rèn luyện kỹ năng **thiết kế kiến trúc serverless, kiểm soát quyền truy cập và kiểm thử ứng dụng AI**.
 
+Trong quá trình làm việc, tôi duy trì nhật ký theo tuần và ghi lại các bước kiểm thử. Với PolicyOS AI, tôi kiểm tra thao tác mở đúng trang PDF từ câu trả lời AI. Trong ba buổi Prove It, tôi phối hợp với nhóm HCM15 Tyrex để đối chiếu bằng chứng trước khi nộp báo cáo. [Workshop PolicyOS AI]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) · [Báo cáo Prove It]({{< relref "/4-EventParticipated/4.1-Event1" >}})
 
-> Bản nháp cần sinh viên xác nhận: hoàn thiện các chỗ trống và xác nhận điểm đánh giá theo trải nghiệm thực tế trước khi nộp.
+Tôi tự đánh giá quá trình thực tập theo các tiêu chí dưới đây.
 
+| STT | Tiêu chí | Mô tả | Tốt | Khá | Trung bình |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Kiến thức và kỹ năng chuyên môn** | Áp dụng Cognito, API Gateway, Lambda, S3 và SQS vào luồng đăng nhập và xử lý PDF. | ☐ | ✅ | ☐ |
+| 2 | **Khả năng học hỏi** | Kết nối nội dung các buổi học AWS với những quyết định thiết kế cho PolicyOS AI. | ✅ | ☐ | ☐ |
+| 3 | **Tính chủ động** | Theo dõi từ số trang API trả về đến thao tác mở đúng đoạn nguồn trên giao diện. | ✅ | ☐ | ☐ |
+| 4 | **Trách nhiệm** | Ghi nhận ngày, kết quả kiểm thử và các bước tái hiện trong workshop. | ✅ | ☐ | ☐ |
+| 5 | **Kỷ luật** | Kiểm tra theo từng bước và ghi nhật ký theo tuần để theo dõi tiến độ. | ☐ | ✅ | ☐ |
+| 6 | **Tinh thần cầu tiến** | Bổ sung phần tô nổi bật đoạn trích sau khi nhận thấy trang PDF dày chữ. | ✅ | ☐ | ☐ |
+| 7 | **Giao tiếp** | Viết workshop song ngữ, cần trình bày ngắn gọn hơn khi giới thiệu trực tiếp. | ☐ | ✅ | ☐ |
+| 8 | **Làm việc nhóm** | Phối hợp với nhóm HCM15 Tyrex qua ba buổi Prove It để đối chiếu bằng chứng. | ☐ | ✅ | ☐ |
+| 9 | **Tác phong chuyên nghiệp** | Dùng tài liệu được phép kiểm thử và chú ý đến quyền đọc PDF. | ✅ | ☐ | ☐ |
+| 10 | **Giải quyết vấn đề** | Kiểm tra riêng bước xử lý PDF, phản hồi API và thao tác mở dẫn nguồn. | ☐ | ✅ | ☐ |
+| 11 | **Mức độ đóng góp** | Xây dựng và ghi lại luồng tải PDF, hỏi đáp và kiểm tra dẫn nguồn cho workshop. | ✅ | ☐ | ☐ |
+| 12 | **Tổng quan** | Đã vận dụng kiến thức AWS vào dự án và còn cần mở rộng các ca kiểm thử lỗi. | ☐ | ✅ | ☐ |
 
-Trong suốt thời gian thực tập tại **[Tên công ty/tổ chức]** từ **[ngày bắt đầu]** đến **[ngày kết thúc]**, tôi đã có cơ hội học hỏi, rèn luyện và áp dụng kiến thức đã được trang bị tại trường vào môi trường làm việc thực tế.  
-Tôi đã tham gia **[mô tả ngắn gọn dự án hoặc công việc chính]**, qua đó cải thiện kỹ năng **[liệt kê kỹ năng: lập trình, phân tích, viết báo cáo, giao tiếp…]**.  
+### Điểm cần cải thiện
 
-Về tác phong, tôi luôn cố gắng hoàn thành tốt nhiệm vụ, tuân thủ nội quy, và tích cực trao đổi với đồng nghiệp để nâng cao hiệu quả công việc.
-
-Để phản ánh một cách khách quan quá trình thực tập, tôi xin tự đánh giá bản thân dựa trên các tiêu chí dưới đây:
-
-
-| STT | Tiêu chí                            | Mô tả                                                                                            | Tốt | Khá | Trung bình |
-| --- | ----------------------------------- | ------------------------------------------------------------------------------------------------ | --- | --- | ---------- |
-| 1   | **Kiến thức và kỹ năng chuyên môn** | Hiểu biết về ngành, áp dụng kiến thức vào thực tế, kỹ năng sử dụng công cụ, chất lượng công việc | ✅   | ☐   | ☐          |
-| 2   | **Khả năng học hỏi**                | Tiếp thu kiến thức mới, học hỏi nhanh                                                            | ☐   | ✅   | ☐          |
-| 3   | **Chủ động**                        | Tự tìm hiểu, nhận nhiệm vụ mà không chờ chỉ dẫn                                                  | ✅   | ☐   | ☐          |
-| 4   | **Tinh thần trách nhiệm**           | Hoàn thành công việc đúng hạn, đảm bảo chất lượng                                                | ✅   | ☐   | ☐          |
-| 5   | **Kỷ luật**                         | Tuân thủ giờ giấc, nội quy, quy trình làm việc                                                   | ☐   | ☐   | ✅          |
-| 6   | **Tính cầu tiến**                   | Sẵn sàng nhận feedback và cải thiện bản thân                                                     | ☐   | ✅   | ☐          |
-| 7   | **Giao tiếp**                       | Trình bày ý tưởng, báo cáo công việc rõ ràng                                                     | ☐   | ✅   | ☐          |
-| 8   | **Hợp tác nhóm**                    | Làm việc hiệu quả với đồng nghiệp, tham gia nhóm                                                 | ✅   | ☐   | ☐          |
-| 9   | **Ứng xử chuyên nghiệp**            | Tôn trọng đồng nghiệp, đối tác, môi trường làm việc                                              | ✅   | ☐   | ☐          |
-| 10  | **Tư duy giải quyết vấn đề**        | Nhận diện vấn đề, đề xuất giải pháp, sáng tạo                                                    | ☐   | ✅   | ☐          |
-| 11  | **Đóng góp vào dự án/tổ chức**      | Hiệu quả công việc, sáng kiến cải tiến, ghi nhận từ team                                         | ✅   | ☐   | ☐          |
-| 12  | **Tổng thể**                        | Đánh giá chung về toàn bộ quá trình thực tập                                                     | ✅   | ☐   | ☐          |
-
-### Cần cải thiện
-
-* Nâng cao tính kỹ luật, chấp hành nghiêm chỉnh nội quy của công ty hoặc bất kỳ trong một tổ chức nào
-* Cải thiện trong cách tư duy giải quyết vấn đề
-* Học cách giao tiếp tốt hơn trong giao tiếp hằng ngày và trong công việc, xử lý tình huống
-
-## Cơ sở tự đánh giá kỹ thuật cần sinh viên tự giải thích
-
-Artifact thực tế gồm kiểm ownership, version S3, partial batch SQS, validation/log an toàn, test nhiều lớp và dự toán AWS có nguồn. Hãy tự chạy demo và giải thích mỗi lỗi trước/sau, test nào chứng minh, giới hạn mock/AWS. Không mặc định nội dung do trợ lý sửa là kỹ năng sinh viên đã thành thạo. Bổ sung đóng góp do chính mình làm và nguồn xác nhận; xếp loại chuyên cần/thái độ không suy ra từ số test.
+- Tôi muốn bổ sung các ca PDF thiếu văn bản, câu hỏi không có đủ căn cứ trong tài liệu và trường hợp tài liệu đang xử lý thì người dùng tải lại.
+- Với mỗi lần chạy, tôi sẽ lưu ngày, môi trường, loại PDF, kết quả mong đợi và kết quả quan sát được. Cách này giúp người khác kiểm tra lại mà không phải đọc toàn bộ nhật ký.
+- Khi giới thiệu PolicyOS AI, tôi sẽ bắt đầu bằng bài toán tìm điều khoản, đi qua một câu hỏi thực tế rồi giải thích dịch vụ AWS ở từng bước.
+- Từ Prove It, tôi rút ra rằng nên thống nhất ngay ai thu thập dữ kiện, ai đối chiếu và ai tổng hợp kết luận để dành đủ thời gian kiểm tra báo cáo.

@@ -2,6 +2,7 @@
 title: "Bản thảo 1 — ownership ngoài JWT"
 date: 2026-10-21
 weight: 4
+hidden: true
 ---
 
 <!-- policy-assistant-managed:begin -->

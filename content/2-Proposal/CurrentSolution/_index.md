@@ -1,6 +1,7 @@
 ---
 title: "Current proposal — a policy assistant for an accessories shop"
 weight: 0
+hidden: true
 ---
 
 {{< project-navigation >}}

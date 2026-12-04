@@ -2,6 +2,7 @@
 title: "Bản thảo 3 — xử lý lỗi SQS trung thực"
 date: 2026-10-21
 weight: 6
+hidden: true
 ---
 
 <!-- policy-assistant-managed:begin -->

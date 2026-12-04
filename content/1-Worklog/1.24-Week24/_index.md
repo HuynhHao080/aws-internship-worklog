@@ -1,6 +1,7 @@
 ---
 title: "Week 24 Worklog"
-date: 2026-12-13
+menuTitle: "Week 24 Worklog"
+date: 2026-11-30
 weight: 24
 chapter: false
 pre: " <b> 1.24. </b> "
@@ -8,25 +9,21 @@ pre: " <b> 1.24. </b> "
 
 ### Week 24 Objectives:
 
-* Create comprehensive documentation: architecture, runbooks, API specs.
-* Conduct knowledge transfer sessions with team and mentor.
-* Prepare final project deliverables and handover package.
+- Finalize the bilingual documentation and prepare to present the PolicyOS AI workflow from PDF upload to citation.
 
-### Tasks to be carried out this week:
+### Submission Schedule:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+**Submission deadline** 30 November 2026
+
+| Day | **Activity** | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Mon | - Write Architecture Decision Records (ADR): 12 decisions documented <br> - Create system architecture diagram (C4 model: Context, Container, Component, Code) | 07/12/2026 | 07/12/2026 | <https://c4model.com/> |
-| Tue | - Document API specification with OpenAPI 3.0 (Swagger) <br> - Generate interactive API docs with Redoc/Swagger UI | 08/12/2026 | 08/12/2026 | <https://swagger.io/specification/> |
-| Wed | - Compile runbooks: deployment, rollback, scaling, incident response <br> - Create troubleshooting guide with common errors and resolutions | 09/12/2026 | 09/12/2026 | |
-| Thu | - Conduct knowledge transfer session 1: Infrastructure & CI/CD (1.5 hrs) <br> - Conduct knowledge transfer session 2: Data Pipeline & Monitoring (1.5 hrs) | 10/12/2026 | 10/12/2026 | |
-| Fri | - Package handover: CloudFormation templates, SAM configs, scripts <br> - Final code review and merge all feature branches to main <br> - Archive project repository with release tag v1.0.0 | 11/12/2026 | 11/12/2026 | |
+| Mon | **Review the 24-week worklog** <br> - Check weekly links, language switching, and event reports. <br> - Add attendance evidence when original records are available. <br><br> **Review the architecture diagram** <br> - Trace sign-in, upload, background processing, and opening a citation on the diagram. <br> - Compare each service’s role with the public app workflow. <br><br> **Review both workshop versions** <br> - Walk through prerequisites, tests, costs, and cleanup in both languages. <br> - Verify the step order, expected results, and reference links. <br><br> **Rehearse presenting an answer and citation** <br> - Practice opening a saved answer and showing its page and highlighted excerpt. <br> - Prepare to explain PDF access and the main cost drivers. <br><br> **Review the submission package** <br> - Check the submission list against the worklog, workshop, diagram, estimate, and test records. <br> - Record items that need mentor confirmation before finalizing the package. <br> - Submit the package after checking its links and attachments. | 30/11/2026 |  | [Worklog](../) <br> [Final workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) <br> [Cost estimate]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}}) <br> [Submission package]({{< relref "/5-Workshop/5.7-PolicyAssistant/Submission" >}}) |
 
-### Week 24 Achievements:
+### Week 24 Implementation Notes:
 
-* **PLANNED**: Complete 12 ADRs covering key architectural decisions.
-* **PLANNED**: Create C4 architecture diagrams at all 4 levels.
-* **PLANNED**: Publish OpenAPI 3.0 spec with interactive documentation.
-* **PLANNED**: Deliver 3 knowledge transfer sessions (4.5 hours total).
-* **PLANNED**: Tag release v1.0.0 with complete infrastructure-as-code.
-* **TODO**: Obtain sign-off from mentor and stakeholder on handover package.
+#### Monday (30/11/2026)
+
+- Check links across 24 weeks, event reports, and language switching.
+- Compare the diagram with sign-in, upload, and background processing. Prepare to show the source page and highlighted excerpt.
+- Review the workshop, estimate, and attachments against the submission checklist before the November 30 deadline.
+- Record the presentation date and evaluation once confirmed.

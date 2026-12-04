@@ -1,5 +1,6 @@
 ---
 title: "Week 18 Worklog"
+menuTitle: "Week 18 Worklog"
 date: 2026-11-01
 weight: 18
 chapter: false
@@ -8,25 +9,25 @@ pre: " <b> 1.18. </b> "
 
 ### Week 18 Objectives:
 
-* Set up AWS IoT Core for device provisioning and management.
-* Implement device certificates, thing groups, and fleet indexing.
-* Create IoT rules for routing telemetry to Kinesis.
+- Complete the administrator workflow from saving a draft through publishing and archiving a policy.
+- Check customer access and how the application handles conflicting edits.
 
-### Tasks to be carried out this week:
+### Tasks for the Week:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | **Activity** | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Mon | - Create IoT Thing Type for weather station with attributes <br> - Register 10 test devices with X.509 certificates (JITR) | 26/10/2026 | 26/10/2026 | <https://docs.aws.amazon.com/iot/latest/developerguide/thing-types.html> |
-| Tue | - Configure Thing Groups: lab-indoor, lab-outdoor, rooftop <br> - Enable Fleet Indexing for search and dynamic groups | 27/10/2026 | 27/10/2026 | <https://docs.aws.amazon.com/iot/latest/developerguide/thing-groups.html> |
-| Wed | - Create IoT Rule: SELECT * FROM 'weather/+/telemetry' → Kinesis <br> - Add error action to DLQ (SQS) for failed rule evaluations | 28/10/2026 | 28/10/2026 | <https://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html> |
-| Thu | - Implement device shadow for desired/reported state (firmware version, config) <br> - Test shadow delta updates from cloud to device | 29/10/2026 | 29/10/2026 | <https://docs.aws.amazon.com/iot/latest/developerguide/iot-device-shadows.html> |
-| Fri | - Simulate 10 devices sending telemetry every 30s via MQTT <br> - Verify data flow: IoT Core → Rule → Kinesis → Lambda → DynamoDB <br> - Monitor IoT Core metrics: Connect, Publish, RuleMatch, RuleEval | 30/10/2026 | 30/10/2026 | <https://docs.aws.amazon.com/iot/latest/developerguide/monitoring-iot.html> |
+| Fri | **Admin catalogue and policy editor** <br> - Add a paginated admin catalogue with search by policy ID, title, and category. <br> - Open a policy in the editor, save changes to a draft, and compare it with the published version. Customers continue to see the published content during editing. <br><br> **Policy publication and archiving** <br> - Check publishing, archiving, republishing, and discarding drafts. <br> - Verify that saving a draft keeps it private to administrators. Publishing makes the policy eligible for lookup. Archiving removes it from answer sources. <br><br> **Access and edit conflict checks** <br> - Review customer access checks for draft exclusion from the list, detail view, and search results. <br> - Test concurrent edits to the same policy. The application rejects a save based on an outdated revision and preserves the changes that were already saved. <br> - Record 16 passing HTTP checks on AWS. Editing, previews, and publication in the browser were checked separately on a local setup with test data. | 30/10/2026 | 30/10/2026 | [Admin workflow verification](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/admin-verification.md) |
+| Sat | **FCAJ Community Day** <br> - Attend in person at Bitexco Financial Tower and follow talks on AWS Lambda Web Functions, Amazon SQS, and lessons from an internship project. <br> - Connect Lambda's role in handling web requests with how SQS moves work to background processing. | 31/10/2026 | 31/10/2026 | [Event report and photos]({{< relref "/4-EventParticipated/4.5-Event5" >}}) |
 
 ### Week 18 Achievements:
 
-* **PLANNED**: Provision 10 test devices with JITR certificates.
-* **PLANNED**: Organize devices into logical Thing Groups.
-* **PLANNED**: Create IoT Rule with SQL query routing to Kinesis + DLQ.
-* **PLANNED**: Verify device shadow for OTA configuration updates.
-* **PLANNED**: Confirm end-to-end telemetry pipeline at scale.
-* **TODO**: Implement Jobs for fleet-wide firmware updates.
+#### Friday (30/10/2026)
+
+- Compare the draft with the published content in the editor. Customers continue to see the published version during editing.
+- Check publish, archive, and republish transitions, including removal of archived policies from lookup.
+- Record 16 passing AWS HTTP checks, including draft access restrictions and stale-edit protection. Browser UI checks used local test data.
+
+#### Saturday (31/10/2026)
+
+- Attend FCAJ Community Day and follow the AWS Lambda Web Functions, SQS, and internship project talks.
+- Connect Lambda’s request handling with queues that hold work for background processing.

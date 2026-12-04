@@ -4,6 +4,9 @@ date: 2026-10-25
 weight: 26
 chapter: false
 pre: " <b> 1.26. </b> "
+hidden: true
+build:
+  list: never
 ---
 
 ## Objective and architecture

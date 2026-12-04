@@ -1,6 +1,7 @@
 ---
 title: "Support collaboration — assignment and internal notes"
 weight: 5
+hidden: true
 ---
 
 # Coordinating support staff

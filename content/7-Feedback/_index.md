@@ -6,46 +6,50 @@ chapter: false
 pre: " <b> 7. </b> "
 ---
 
-> **Student confirmation required:** Existing personal data, dates, ratings, mentor/benefit experiences and event claims are unverified. Template text or existing images do not establish 10 office sessions/3 events with identifiable face check-ins. Complete the Audit evidence ledger using real records.
-
-
-> Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
+> This page reflects on my experience in **First Cloud AI Journey (FCAJ)**, from AWS sessions and community events to developing **PolicyOS AI**.
 
 ### Overall Evaluation
 
-**1. Working Environment**  
-The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
+**1. Learning and working environment**\
+I learned one topic at a time and then applied it to the project. While building PolicyOS AI, I returned to what I had learned about IAM and serverless systems to explain how the application authenticates users and processes documents.
 
-**2. Support from Mentor / Team Admin**  
-The mentor provides very detailed guidance, explains clearly when I don’t understand, and always encourages me to ask questions. The admin team supports administrative tasks, provides necessary documents, and creates favorable conditions for me to work effectively. I especially appreciate that the mentor allows me to try and solve problems myself instead of just giving the answer.
+**2. Support from mentors and organizers**\
+In the first week, I discussed my learning goals with a mentor and prepared AWS access for the labs. I would welcome brief reviews when the architecture is ready and when the main project flow can be tested.
 
-**3. Relevance of Work to Academic Major**  
-The tasks I was assigned align well with the knowledge I learned at university, while also introducing me to new areas I had never encountered before. This allowed me to both strengthen my foundational knowledge and gain practical skills.
+**3. Relevance to my academic major**\
+The project brought together web development, databases, and security. I applied them in a single user flow that covers uploading a PDF, checking read permissions, and opening a cited page.
 
-**4. Learning & Skill Development Opportunities**  
-During the internship, I learned many new skills such as using project management tools, teamwork skills, and professional communication in a corporate environment. The mentor also shared valuable real-world experiences that helped me better plan my career path.
+**4. Learning and skill development opportunities**\
+Community Day introduced me to Lambda Web Functions and SQS. Separating uploads from PDF processing in PolicyOS AI gave me a better understanding of how an application tracks asynchronous work.
 
-**5. Company Culture & Team Spirit**  
-The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
+**5. Knowledge sharing and teamwork**\
+Across three Prove It sessions with HCM15 Tyrex, I practiced dividing tasks and cross-checking evidence before agreeing on findings. Recording sources early gave the team a way to review the report under time pressure.
 
-**6. Internship Policies / Benefits**  
-The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
+**6. Support and opportunities for interns**\
+I valued attending Community Day and the fireside chat with Dr. Werner Vogels. These events gave me perspectives on engineering beyond the hands-on exercises.
 
 ---
 
 ### Additional Questions
-- What did you find **most satisfying** during your internship?  
-- What do you think the company **should improve** for future interns?  
-- If recommending to a friend, would you **suggest they intern here**? Why or why not?  
+
+- **What did you find most satisfying during the internship?**\
+  The most satisfying moment was opening page 2 of the PDF from an AI answer and locating the cited passage on the page. That showed me how a reader could verify the answer independently. [PolicyOS AI workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
+
+- **What should the program improve for future interns?**\
+  I would publish the requirements for the worklog, proposal, workshop, and evidence early, with a short example of each. Participants could then collect evidence as they work.
+
+- **Would you recommend the program to a friend? Why?**\
+  Yes. I would recommend it to someone who wants to learn cloud and AI through a project they can build, test, and present themselves.
 
 ---
 
-### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?  
-- Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+### Suggestions and Expectations
 
+- **What would improve the internship experience?**\
+  I would add a sample covering failure cases and usage-based cost estimates. A short debrief after team activities would also let participants compare how they collected and presented evidence.
 
-## Project-grounded sharing prompts, real experience required
+- **Would you like to stay involved in the future?**\
+  I would like to attend more FCAJ technical sessions and community events, especially those focused on serverless systems and AI applications with citations.
 
-Describe a failure you personally reproduced, lessons about identity/ownership and retries, mentor guidance you actually received with date/reference, concrete difficulties/suggestions and your next independent task. No feedback has been sent to anyone. Do not reuse template benefits/mentor claims unless they match your experience.
+- **Any other comments?**\
+  I thank the organizers and my HCM15 Tyrex teammates for the opportunity to learn and work together during the program.

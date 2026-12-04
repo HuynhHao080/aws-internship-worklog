@@ -18,4 +18,4 @@ weight: 2
 | 11 | 6 | 5 | Student confirmation pending / Chờ xác nhận |
 | 12 | 6 | 6 | Student confirmation pending / Chờ xác nhận |
 
-Existing 25-week material is preserved. Weeks 14–25 IoT material is not relabelled as Policy Assistant work. Dates 2026-07-01–2026-12-31 in the profile need reconciliation with the assessed 12 weeks. References are not proof of participation.
+This table covers the original entries for weeks 1–12 of the 24-week worklog. Dated evidence is still needed to confirm activities and attendance.

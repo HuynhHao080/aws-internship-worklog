@@ -2,6 +2,7 @@
 title: "Trạng thái AWS sau B4"
 date: 2026-10-21
 weight: 2
+hidden: true
 ---
 
 ## Hiện trạng đã xác minh — 23/10/2026

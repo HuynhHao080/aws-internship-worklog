@@ -1,35 +1,50 @@
 ---
-title: "Worklog Tuần 11"
+title: "Nhật ký Tuần 11"
+menuTitle: "Nhật ký Tuần 11"
 date: 2026-09-13
 weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
 
-> **Đối soát minh chứng 21/10/2026:** Các dòng ngày/kết quả bên dưới là nội dung có sẵn, chưa được sinh viên xác nhận trong phiên rà soát này. Link tài liệu tham khảo không chứng minh đã thực hiện hoặc có mặt. Không tự chuyển PLANNED/TODO thành hoàn thành. Cần bổ sung artifact theo ngày, kết quả thật và xác nhận mốc 12 tuần.
+### Mục tiêu Tuần 11:
 
+- Đọc yêu cầu HTTP và lần theo cách API Gateway chuyển yêu cầu tới Lambda.
+- Tìm hiểu cách cấu hình truy cập API và định tuyến sự kiện với EventBridge.
 
-### Mục tiêu tuần 11:
+### Công việc triển khai trong tuần:
 
-* Hiểu kiến thức nền tảng về web API.
-* Tìm hiểu các thành phần chính của Amazon API Gateway.
-* Hiểu cách API Gateway, Lambda và EventBridge hỗ trợ ứng dụng serverless.
-
-### Các công việc cần triển khai trong tuần này:
-
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Thứ | **Nội dung công việc** | Ngày bắt đầu | Hoàn thành dự kiến | Tài liệu tham khảo |
 | --- | --- | --- | --- | --- |
-| 2 | - Học API cơ bản: client/server, HTTP method, endpoint, request, response, header, status code và JSON | 07/09/2026 | 07/09/2026 | <https://aws.amazon.com/what-is/api/> |
-| 3 | - Tìm hiểu API Gateway: REST API, HTTP API, route, method, stage, deployment và tích hợp Lambda | 08/09/2026 | 08/09/2026 | <https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html> |
-| 4 |  | 09/09/2026 | 09/09/2026 | |
-| 5 | - Tìm hiểu bảo vệ API cơ bản: IAM authorization, API key, throttling, CORS, input validation và CloudWatch logging | 10/09/2026 | 10/09/2026 | <https://docs.aws.amazon.com/apigateway/latest/developerguide/security.html> |
-| 6 | - Tìm hiểu Amazon EventBridge: event bus, event, rule, target và schedule <br> - Phân biệt EventBridge, SNS và SQS | 11/09/2026 | 11/09/2026 | <https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html> |
-| 7 | - Tham gia **Day 02: INVESTIGATE · From Signal to Root Cause** cùng Team **HCM15 (Tyrex)** <br> - Điều tra cloud environment được cố ý cấu hình sai và challenge câu trả lời đầu tiên của Agent <br> - Xây dựng competing hypotheses, kiểm chứng claim bằng evidence và truy ngược kết luận về source <br> - Xây dựng Evidence Table và Causal Graph, sau đó tổng hợp kết quả thành **Incident Report** <br> - Thực hành kỹ năng **Agentic Incident Investigator** và đạt **93,6/100 điểm** | 12/09/2026 | 12/09/2026 | <https://docs.cloudthinker.io/learn/workshops/prove-it/day-03-prove-it-arena> |
+| 2 | **Đọc yêu cầu và phản hồi HTTP** <br> - Mở ví dụ Postman của Book Store và xác định phương thức, đường dẫn `/books` và phần stage trong URL. <br> - So sánh `GET /books`, `POST /books` có nội dung JSON và `DELETE /books/{id}` truyền mã sách trên URL. <br> - Khi đọc phản hồi, phân biệt mã trạng thái HTTP, header và dữ liệu trả về. | 07/09/2026 | 07/09/2026 | [Kiểm tra API với Postman](https://000079.awsfcaj.com/vi/5-test-api-by-postman/) |
+| 3 | **Cấu hình API Gateway và tích hợp Lambda** <br> - Theo dõi cách bài lab thêm `GET` và `POST` vào resource `/books`, rồi tạo resource con `/{id}` cho `DELETE`. <br> - Đối chiếu từng method với hàm Lambda đọc, ghi hoặc xoá dữ liệu. Phân biệt resource và method của REST API với khái niệm route trong HTTP API. <br> - Xem cách **Deploy API** vào stage `staging` và lấy **Invoke URL** tương ứng để kiểm thử. | 08/09/2026 | 08/09/2026 | [Tạo các method](https://000079.awsfcaj.com/vi/4-config-api-gw/4-1-create-methods/) <br> [CORS và triển khai stage](https://000079.awsfcaj.com/vi/4-config-api-gw/4-2-setting-and-cors/) |
+| 5 | **Kiểm soát truy cập, CORS và lỗi API** <br> - Đọc bước **Enable CORS** trên `/books` và `/{id}`. Kiểm tra origin, phương thức và header mà trình duyệt được phép dùng. <br> - Phân biệt IAM authorization với API key dùng để nhận diện mức sử dụng và throttling dùng để giới hạn tốc độ gọi. <br> - Xác định chỗ cần kiểm tra dữ liệu đầu vào và cách dùng log CloudWatch để lần theo yêu cầu lỗi. | 10/09/2026 | 10/09/2026 | [Cấu hình CORS](https://000079.awsfcaj.com/vi/4-config-api-gw/4-2-setting-and-cors/) |
+| 6 | **Định tuyến sự kiện với EventBridge** <br> - Vẽ luồng event bus nhận sự kiện, rule đối chiếu mẫu và target xử lý sự kiện khớp điều kiện. <br> - Đối chiếu với bài EC2: EventBridge Scheduler đặt giờ và gọi hàm Lambda dừng instance. <br> - So sánh định tuyến theo điều kiện với SNS phân phối đến các subscription và SQS giữ thông điệp để consumer xử lý. | 11/09/2026 | 11/09/2026 | [Lịch EventBridge gọi Lambda](https://000022.awsfcaj.com/vi/5-createlambdafunction/5.1-createlambdafunction-stop/) |
+| 7 | **CloudThinker × FCAJ Prove It, Day 02: INVESTIGATE · From Signal to Root Cause** <br> - Tham gia sự kiện cùng Team **HCM15 (Tyrex)** <br> - Điều tra cloud environment được cố ý cấu hình sai và challenge câu trả lời đầu tiên của Agent <br> - Xây dựng competing hypotheses, kiểm chứng claim bằng evidence và truy ngược kết luận về source <br> - Xây dựng Evidence Table và Causal Graph, sau đó tổng hợp kết quả thành **Incident Report** <br> - Thực hành kỹ năng **Agentic Incident Investigator**. Bài nộp của nhóm đạt **93,6/100 điểm** | 12/09/2026 | 12/09/2026 | [Bài thu hoạch sự kiện]({{< relref "/4-EventParticipated/4.1-Event1#day-02--investigate--from-signal-to-root-cause" >}}) <br> [Trang sự kiện trên Luma](https://luma.com/fu5qdqnc) |
 
-### Kết quả đạt được trong tuần 11:
+### Kết quả Tuần 11:
 
-* Hiểu HTTP và API cơ bản.
-* Nhận biết được các thành phần chính của API Gateway.
-* Giải thích được cách API Gateway tích hợp với Lambda.
-* Hiểu cách bảo vệ và theo dõi API ở mức cơ bản.
-* Phân biệt được trường hợp sử dụng EventBridge, SNS và SQS.
+#### Thứ Hai (07/09/2026)
+
+- Đọc đường dẫn, phương thức và nội dung JSON trong ví dụ Book Store.
+- Đối chiếu status code, header và body để biết API nhận yêu cầu và trả kết quả như thế nào.
+
+#### Thứ Ba (08/09/2026)
+
+- Ghép từng HTTP method với chức năng đọc, ghi hoặc xóa của Lambda.
+- Xác định stage và Invoke URL để truy đúng bản API dùng cho kiểm thử.
+
+#### Thứ Năm (10/09/2026)
+
+- Phân biệt CORS quy định truy cập từ trình duyệt với cơ chế kiểm tra danh tính và quyền.
+- Xác định vị trí kiểm tra dữ liệu đầu vào và theo dõi log khi yêu cầu API gặp lỗi.
+
+#### Thứ Sáu (11/09/2026)
+
+- Theo dõi một sự kiện qua event bus, rule và target trong EventBridge.
+- So sánh đường đi này với SNS phân phối bản sao và SQS lưu việc chờ xử lý.
+
+#### Thứ Bảy (12/09/2026)
+
+- Đối chiếu các giả thuyết của nhóm với Evidence Table và Causal Graph trước khi chốt nguyên nhân.
+- Nhóm HCM15 hoàn thành Incident Report và đạt 93,6/100 điểm cho buổi INVESTIGATE.

@@ -4,6 +4,7 @@ date: 2026-10-21
 weight: 8
 chapter: false
 pre: " <b> 8. </b> "
+hidden: true
 ---
 
 <!-- policy-assistant-managed:begin -->
@@ -87,7 +88,7 @@ Frontend local → Cognito JWT / API Gateway HTTP API → Lambda Python 3.12 →
 1. Đổi các mật khẩu từng bị commit. Xóa literal khỏi mã mới không xóa lịch sử hoặc vô hiệu hóa mật khẩu cũ.
 2. Review thay đổi và change set; chỉ triển khai khi được cho phép. Sau đó kiểm chứng JWT, hai user, S3 CORS, worker/DLQ và SHA-256 trên AWS.
 3. Lưu evidence đã che bí mật, gắn commit/ngày/môi trường rồi cập nhật trạng thái thực tế.
-4. Xác nhận worklog, blog, tự đánh giá và feedback từ trải nghiệm thật. Không thay hoạt động IoT thành Policy Assistant.
+4. Xác nhận worklog, blog, tự đánh giá và feedback từ trải nghiệm thật.
 5. Chốt chi phí theo usage và trình bày giới hạn: Scan, enqueue không transactional, giới hạn recovery khi quá tải/sự cố metadata, retention S3 và hosting chưa nghiệm thu live.
 
 Workshop S3/VPC Endpoint là nội dung học tập độc lập. Bedrock/RAG chỉ là hướng phát triển có điều kiện.
