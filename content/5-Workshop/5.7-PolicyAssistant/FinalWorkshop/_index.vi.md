@@ -166,11 +166,12 @@ Khi PDF mẫu biến mất khỏi thư viện, đăng xuất và kiểm tra thao
 | 27/11/2026 | Chủ dự án gửi một câu hỏi AI trên AWS bằng một PDF chính sách thật đã được phép dùng | API trả HTTP 200, có một dẫn nguồn đúng trang 2 của PDF 11 trang. |
 | 28/11/2026 | Mở lại câu trả lời đã lưu bằng phiên đăng nhập | Câu khớp được đánh dấu. Có thể mở cả đoạn trích và toàn bộ trang mà không gửi lượt hỏi AI mới. |
 | 28–29/11/2026 | Kiểm thử ứng dụng trên máy | Báo cáo ghi 490 kiểm thử Python đạt, 11 ca live bỏ qua và 123 kiểm thử giao diện đạt. SAM build thành công 6 hàm. |
-| Bàn giao R6 | Hồi quy ngoại tuyến | Backend 554 đạt và một ca E2 thất bại dự kiến. Frontend 128 đạt, harness QA 174 đạt, Chromium với dịch vụ mô phỏng 11 đạt và Golden RAG đạt 13/13 cổng. |
-| Bàn giao R6 | Nghiệm thu live | Profile A đạt luồng PDF có lớp chữ. Profile B đạt 8/13 ca, gồm kiểm tra dữ kiện, dẫn nguồn và E1 từ chối đúng. E2 dẫn đoạn sai chủ đề. X1, X2, I1 và I2 chưa chạy. |
-| Bàn giao R6 | PDF quét trên production | Đã xác minh job Textract và trạng thái xử lý cuối cho PDF tiếng Anh và tiếng Việt. Cổng chất lượng từng trang tiếng Anh không đạt nên O1/O2 chưa chạy. OV1/OV2 tiếng Việt không đạt ở mức thăm dò. Các campaign đã kết thúc đều xác minh cleanup. |
+| Bàn giao R6 | Hồi quy ngoại tuyến | Mốc đã ghi nhận có 554 ca backend đạt và một ca E2 thất bại dự kiến. Riêng bản R6 sạch có 542 ca backend đạt. Frontend 128, QA 179 và Chromium với dịch vụ mô phỏng 11 ca đạt. Golden RAG đạt 13/13 cổng. |
+| Bàn giao R6 | Nghiệm thu tài liệu và câu trả lời | Profile A đạt xử lý PDF có lớp chữ trên production. Profile B chốt 11/13 ca đã xác minh đạt, gồm F1–F4, C1–C3, E1, X1, I1 và I2. E2 là lỗi trả lời thiếu căn cứ đã xác nhận. X2 không đạt kiểm tra gán điều khoản cho đúng nguồn và đoạn dẫn hỗ trợ. Chưa xác định lỗi cụ thể của mô hình. |
+| Bàn giao R6 | OCR tiếng Anh và tiếng Việt | Textract và API trích xuất đạt cả hai trang của bản quét tiếng Anh cải tiến ở 300 DPI. Bản gốc 150 DPI không đạt kiểm tra hai trang. O1 không đạt nghiệm thu câu trả lời, O2 chưa chạy. OCR tiếng Việt không đạt trên mẫu thăm dò. |
+| Bàn giao R6 | Trình duyệt và dọn dẹp | Chưa xác minh toàn bộ luồng trình duyệt có đăng nhập trên production. Luồng tải PDF qua giao diện thông thường chưa được xác minh đầy đủ trong lượt E2E có đăng nhập trên production. Đã xác minh dọn dẹp cả tám chiến dịch gần nhất. Giữ nguyên toàn bộ 56 tệp bằng chứng. |
 
-Tài liệu mẫu của Bài 1 và 2 có đáp án kỳ vọng ở **trang 1**. Bằng chứng AWS theo ngày trong bảng dùng một PDF khác và ghi nhận **trang 2**. Dùng các bước dưới đây để thực hành demo. Bằng chứng hiện có bao phủ từng bước live và luồng trình duyệt mô phỏng. Lượt nghiệm thu trình duyệt đã đăng nhập đầy đủ trên production vẫn còn mở. Harness QA là công cụ ghi bằng chứng của dự án.
+**Sẵn sàng bàn giao. Nghiệm thu production đạt một phần.** Các lượt chạy live đã xác minh tích hợp xử lý tài liệu trên AWS, cách ly quyền truy cập và trích xuất OCR theo trang trong phạm vi đã thử. Độ chính xác câu trả lời và điều khoản hỗ trợ có tiêu chí nghiệm thu riêng. Bằng chứng trình duyệt trước đó xác minh việc mở dẫn nguồn của một câu trả lời đã lưu.
 
 Khi thực hành, ghi lại thời gian, chế độ hỏi, trạng thái PDF, số trang dẫn, điều khoản khớp và kết quả đạt hay chưa đạt. Nếu chụp màn hình, dùng PDF mẫu và che thông tin tài khoản.
 
@@ -184,6 +185,6 @@ Khi thực hành, ghi lại thời gian, chế độ hỏi, trạng thái PDF, s
 | Quan sát | Kết quả thực tế và bước đầu tiên có sai lệch. |
 | Kết luận | Đạt, chưa đạt hoặc chưa chạy, kèm lý do nếu cần. |
 
-Khi trình bày, đăng nhập, tải PDF có lớp chữ, đợi **Sẵn sàng**, hỏi câu bảo hành có căn cứ, mở đúng trang dẫn nguồn, xem câu trả lời AI đã lưu nếu có duyệt, rồi xóa PDF mẫu và đăng xuất. Bài hỏi ngoài phạm vi là phần bổ sung để giải thích vì sao đoạn trích cần hỗ trợ nội dung trả lời. Trình bày E2 trong phần giới hạn.
+Khi bàn giao, dùng hai ca text-PDF đã ghi nhận trên `policy-standard.pdf`. **F1** cho thấy thời hạn yêu cầu hoàn tiền **30 ngày ở trang 1**. **C1** cho thấy điều khoản xử lý trong **7 ngày làm việc ở trang 2**. Mở hoặc trình chiếu từng điều khoản làm căn cứ. Trình bày minh chứng mở dẫn nguồn đã lưu như một lượt riêng. PDF tiếng Anh một trang trong Bài 1 và 2 là tài liệu thực hành.
 
 [Tải bằng chứng đã lọc thông tin riêng](/aws-internship-worklog/evidence/fcaj-final-citation.json) · [Bản bàn giao]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}}) · [Workshop tham khảo của FCAJ](https://workshop-sample.awsfcaj.com/5-workshop/)

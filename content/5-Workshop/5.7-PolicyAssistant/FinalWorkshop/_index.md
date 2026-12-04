@@ -168,11 +168,12 @@ After the sample disappears from your library, sign out and confirm that navigat
 | 27 November 2026 | The project owner submitted one AI question on AWS against an authorized real policy PDF | The API returned HTTP 200 and one correct citation to page 2 of an 11-page PDF. |
 | 28 November 2026 | The signed-in user reopened the saved answer | The matching sentence was highlighted. Both the full excerpt and full page could be expanded without another AI request. |
 | 28–29 November 2026 | Local application checks | The report recorded 490 Python tests passed, 11 live cases skipped and 123 frontend tests passed. SAM built all six functions. |
-| R6 handover | Offline regression | 554 backend tests passed with one expected failure for E2. Frontend 128 passed, QA harness 174 passed, Chromium with mocked services 11 passed, and Golden RAG met 13/13 gates. |
-| R6 handover | Live acceptance | Profile A passed text-PDF ingestion. Profile B passed 8/13 cases, including factual and citation checks and E1 refusal. E2 cited irrelevant text. X1, X2, I1 and I2 remain unexecuted. |
-| R6 handover | Live scanned PDFs | Textract jobs and terminal processing were verified in English and Vietnamese. The English page-quality gate failed before O1/O2 could run. Vietnamese OV1/OV2 were exploratory misses. Completed campaigns had verified cleanup. |
+| R6 handover | Offline regression | The recorded milestone had 554 backend passes and one expected E2 failure. Clean R6 had 542 backend passes. Frontend 128, QA 179 and Chromium with mocked services 11 passed. Golden RAG met 13/13 gates. |
+| R6 handover | Live document and answer acceptance | Profile A passed live text-PDF ingestion. Profile B closed at 11/13 verified PASS: F1–F4, C1–C3, E1, X1, I1 and I2. E2 remains a confirmed grounding defect. X2 failed the final attribution and supporting-citation check. The exact model error remains unconfirmed. |
+| R6 handover | English and Vietnamese OCR | Textract and API text extraction passed both pages of the improved 300 DPI English scan. The original 150 DPI fixture missed both page checks. O1 failed answer-level acceptance and O2 was not executed. Vietnamese OCR was an exploratory miss. |
+| R6 handover | Browser and cleanup | The full authenticated browser workflow on production remains unverified. Normal frontend upload was not fully verified in authenticated production E2E. All eight recent campaign cleanups were verified. All 56 evidence files were preserved. |
 
-The practice fixture in Labs 1 and 2 has the expected answer on **page 1**. The dated AWS receipt above used a different PDF and cites **page 2**. Treat the steps as a demonstration to perform. The evidence covers individual live steps and mocked browser workflows, and the complete authenticated production browser run remains open. The custom QA harness records project evidence.
+**Handover ready. Production acceptance is partial.** Live runs established AWS document processing, access isolation and page-level OCR extraction under the tested conditions. Answer correctness and supporting citations have separate acceptance checks. Earlier browser evidence covers opening a saved citation.
 
 For your own run, record the time, answer mode, PDF status, citation page, matching clause and pass or fail result. Use the sample PDF and hide account details if you capture the screen.
 
@@ -186,6 +187,6 @@ For your own run, record the time, answer mode, PDF status, citation page, match
 | Observation | The result you saw and the first step where it differed. |
 | Conclusion | Pass, fail, or not run, with the reason when applicable. |
 
-For the presentation, sign in, upload the text PDF, wait for **Sẵn sàng**, ask the supported warranty question, open the cited page, review the saved AI answer if authorized, then delete the sample and sign out. Use the optional missing-evidence exercise to explain why a citation needs to support the answer. Keep the unresolved E2 example in the limitations.
+For the handover demonstration, use the recorded text-PDF cases on `policy-standard.pdf`. **F1** shows the 30-day refund-request window on page 1. **C1** shows the seven-business-day processing clause on page 2. Open or show each supporting passage. Present the saved-citation browser proof as a separate recording. The one-page English PDF in Labs 1 and 2 is a practice sample.
 
 [Download the redacted evidence](/aws-internship-worklog/evidence/fcaj-final-citation.json) · [Application handover]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}}) · [FCAJ workshop reference](https://workshop-sample.awsfcaj.com/5-workshop/)
