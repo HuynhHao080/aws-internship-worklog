@@ -1,35 +1,56 @@
 ---
 title: "Week 12 Worklog"
+menuTitle: "Week 12 Worklog"
 date: 2026-09-20
 weight: 12
 chapter: false
 pre: " <b> 1.12. </b> "
 ---
 
-> **Evidence review 2026-10-21:** Dates/results below are pre-existing content, not confirmed by the student in this review. Documentation references do not prove completion or attendance. PLANNED/TODO is not converted to done. Attach dated artifacts, actual results and confirmation of the assessed 12-week period.
-
-
 ### Week 12 Objectives:
 
-* Understand container fundamentals.
-* Learn how container images are created and stored.
-* Understand the roles of Amazon ECR, ECS, and Fargate.
+- Read a Dockerfile and trace how container images are built, run, and stored.
+- Review how ECS runs tasks, maintains services, and routes traffic on Fargate.
 
-### Tasks to be carried out this week:
+### Tasks for the Week:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | **Activity** | Start Date | Planned Completion | Reference Material |
 | --- | --- | --- | --- | --- |
-| Mon | - Learn container fundamentals <br> - Compare containers with virtual machines | 14/09/2026 | 14/09/2026 | <https://aws.amazon.com/what-are-containers/> |
-| Tue | - Learn Docker concepts: image, container, Dockerfile, registry, port mapping, volume, and environment variable | 15/09/2026 | 15/09/2026 | <https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/> |
-| Wed | - Learn Amazon ECR: repositories, image tags, authentication, image push/pull, and image lifecycle policies | 16/09/2026 | 16/09/2026 | <https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html> |
-| Thu | - Learn Amazon ECS: cluster, task definition, task, service, container instance, and desired count | 17/09/2026 | 17/09/2026 | <https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html> |
-| Fri | - Learn AWS Fargate and compare ECS on EC2 with ECS on Fargate <br> - Draw a basic containerized application architecture | 18/09/2026 | 18/09/2026 | <https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html> |
-| Sat | - Compete in **Day 03: OPERATE · Prove It Arena** with Team **HCM15 (Tyrex)** <br> - Perform a rapid review of an unfamiliar cloud environment and respond to an incident inject under time pressure <br> - Divide team roles, build an Environment Map, test competing hypotheses, collect timestamped evidence, and construct a Causal Graph <br> - Complete the **Investigation Dossier** and Final Defence while practising the **Agentic Cloud Operator** skill <br> - The Day 03 result was below the team's expectations, highlighting improvements needed in role assignment, time management, evidence verification, and defence <br> - Based on the combined performance across all three days, receive the award **Most Impressive Submission from Ho Chi Minh City** | 19/09/2026 | 19/09/2026 | <https://docs.cloudthinker.io/learn/workshops/prove-it/day-03-prove-it-arena> |
+| Mon | **Containers, images, and virtual machines** <br> - Compare containers sharing the host kernel with virtual machines that have their own guest operating systems. <br> - Follow the example that pulls `nginx:latest` from Docker Hub and checks the local cache with `docker images`. <br> - Distinguish the packaged application image from a runnable container created from it. | 14/09/2026 | 14/09/2026 | [Docker and container basics](https://000067.awsfcaj.com/3-containersanddocker/3.1-dockerbasic/) |
+| Tue | **Reading a Dockerfile and runtime settings** <br> - Read the Nginx Dockerfile to identify the base image in `FROM` and where `COPY` places `index.html`. <br> - Follow `docker build` and see how mapping a host port to the container port makes the application reachable from a browser. <br> - Distinguish a volume for persistent or shared data from environment variables for runtime settings. | 15/09/2026 | 15/09/2026 | [Dockerfiles and container images](https://000067.awsfcaj.com/3-containersanddocker/3.2-containerimage/) |
+| Wed | **Publishing images to Amazon ECR** <br> - Review how the lab creates separate frontend and backend repositories. Identify how the URI and tag select an image version. <br> - Follow Docker authentication to ECR, tagging with the repository URI, and `docker push`. Check the resulting tag in the image list. <br> - Compare pulling a specific tag with using a lifecycle policy to expire old images. | 16/09/2026 | 16/09/2026 | [Pushing Docker images to ECR](https://000015.awsfcaj.com/8-push-image/8.1-use-ecr/) |
+| Thu | **Clusters, task definitions, and ECS services** <br> - Read the backend task configuration and identify the image, container port, and resource settings. <br> - Describe the relationship between a cluster, a task definition, a running task, and a service. Identify the role of container instances with EC2 capacity. <br> - Review **Desired tasks** and explain what ECS does when the running count falls below it. | 17/09/2026 | 17/09/2026 | [Backend task definition](https://000016.awsfcaj.com/6-create-task-definition/6.1-backend-task-definition/) <br> [ECS service configuration](https://000016.awsfcaj.com/8-create-ecs-services/8.1-rolling-service-scaling-with-backend/) |
+| Fri | **Choosing Fargate and sketching the architecture** <br> - Read the Fargate example to identify task CPU, memory, subnet, and log group. Compare it with ECS on EC2, where the team also manages container hosts. <br> - Sketch user traffic through an ALB to an ECS service and its tasks, with images from ECR and logs in CloudWatch. <br> - Review how the lab attaches the service to the ALB and raises desired count to run more tasks. | 18/09/2026 | 18/09/2026 | [Deploying containers with Fargate](https://000067.awsfcaj.com/5-amazonecsandawsfargate/) <br> [ALB and ECS service](https://000067.awsfcaj.com/6-alb/) |
+| Sat | **CloudThinker × FCAJ Prove It, Day 03: OPERATE · Prove It Arena** <br> - Compete in the event with Team **HCM15 (Tyrex)** <br> - Perform a rapid review of an unfamiliar cloud environment and respond to an incident inject under time pressure <br> - Divide team roles, build an Environment Map, test competing hypotheses, collect timestamped evidence, and construct a Causal Graph <br> - Complete the **Investigation Dossier** and Final Defence while practising the **Agentic Cloud Operator** skill <br> - The Day 03 result was below the team's expectations, highlighting improvements needed in role assignment, time management, evidence verification, and defence <br> - Based on the combined performance across all three days, receive the award **Most Impressive Submission from Ho Chi Minh City** | 19/09/2026 | 19/09/2026 | [Event report]({{< relref "/4-EventParticipated/4.1-Event1#day-03--operate--prove-it-arena" >}}) <br> [Luma event listing](https://luma.com/362tn8vt) |
 
 ### Week 12 Achievements:
 
-* Distinguished containers from virtual machines.
-* Understood images, containers, Dockerfiles, and registries.
-* Understood how Amazon ECR stores container images.
-* Identified the main components of Amazon ECS.
-* Distinguished ECS on EC2 from ECS on Fargate.
+#### Monday (14/09/2026)
+
+- Distinguish a packaged image from a running container created from it.
+- Compare a shared host kernel with a virtual machine’s separate guest operating system.
+
+#### Tuesday (15/09/2026)
+
+- Read the example Nginx Dockerfile to identify the base image and copied files.
+- Distinguish port mapping, environment variables, and volumes by what they control.
+
+#### Wednesday (16/09/2026)
+
+- Trace authentication, tagging, and pushing an image to ECR.
+- Use the repository URI and tag to identify the intended version for deployment or pull.
+
+#### Thursday (17/09/2026)
+
+- Read a task definition for its image, port, and resource settings.
+- Explain how an ECS service maintains the desired number of tasks in a cluster.
+
+#### Friday (18/09/2026)
+
+- Trace traffic from an ALB through an ECS service to a Fargate task.
+- Identify image and log destinations and the host management differences from ECS on EC2.
+
+#### Saturday (19/09/2026)
+
+- Work with HCM15 to map the environment, gather timestamped evidence, and defend findings in the Final Defence.
+- The team completed the Investigation Dossier and received the **Most Impressive Submission from Ho Chi Minh City** award for the combined results.

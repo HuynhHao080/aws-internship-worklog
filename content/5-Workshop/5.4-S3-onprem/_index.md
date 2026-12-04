@@ -4,6 +4,7 @@ date : 2024-01-01
 weight : 4
 chapter : false
 pre : " <b> 5.4. </b> "
+hidden: true
 ---
 
 > **FCAJ reference material — not the personal workshop or evidence of completed practice.** This page contains newly written concept notes linking to the source, rather than republishing its walkthrough or sample images.

@@ -6,65 +6,36 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-> Reconciled 2026-10-21: AWS learning and IoT Weather Platform activities are not automatically Policy Assistant evidence. See the Policy Assistant section. Future PLANNED entries remain plans.
+**On this page**, I document **24 weeks** of my internship in the First Cloud AI Journey program. The internship runs for **six months**, from **1 July 2026 to 31 December 2026**.
 
+In the first 13 weeks, I studied core AWS services and concepts, from IAM, EC2 and S3 to serverless architecture and CloudFormation. Weeks 14–24 cover infrastructure design plans, recorded **PolicyOS AI** deployment and testing milestones, and handover plans.
 
-**On this page**, you will need to introduce your worklog. **How** did you complete it? How many weeks did you take to complete the program? **What** did you do in those weeks?
+**Phase 1: Learning AWS foundations**
 
-Typically, and as a standard, a worklog is carried out over about 6 months (throughout the internship period) with weekly contents as follows:
+- **Week 1:** [Internship orientation and AWS account setup](1.1-week1/)
+- **Week 2:** [Cloud fundamentals and AWS global infrastructure](1.2-week2/)
+- **Week 3:** [IAM and least-privilege access](1.3-week3/)
+- **Week 4:** [Virtual servers with Amazon EC2 and EBS](1.4-week4/)
+- **Week 5:** [Amazon S3 and the AWS CLI](1.5-week5/)
+- **Week 6:** [AWS networking with Amazon VPC](1.6-week6/)
+- **Week 7:** [Databases with Amazon RDS and DynamoDB](1.7-week7/)
+- **Week 8:** [Serverless computing and AWS Lambda](1.8-week8/)
+- **Week 9:** [Monitoring, auditing and cost management](1.9-week9/)
+- **Week 10:** [Asynchronous integration with Amazon SQS and SNS](1.10-week10/)
+- **Week 11:** [Web APIs with Amazon API Gateway and EventBridge](1.11-week11/)
+- **Week 12:** [Containers with Docker, ECR, ECS and Fargate](1.12-week12/)
+- **Week 13:** [Infrastructure as code with AWS CloudFormation](1.13-week13/)
 
-**Week 1 (01/07–03/07):** [Orientation & AWS Account Setup](1.1-week1/)
+**Phase 2: Applying AWS and completing PolicyOS AI**
 
-**Week 2 (06/07–10/07):** [Cloud Fundamentals & AWS Global Infrastructure](1.2-week2/)
-
-**Week 3 (13/07–17/07):** [IAM Fundamentals: Users, Groups, Roles, Policies](1.3-week3/)
-
-**Week 4 (20/07–24/07):** [VPC & Networking Essentials](1.4-week4/)
-
-**Week 5 (27/07–31/07):** [EC2 Compute Essentials](1.5-week5/)
-
-**Week 6 (03/08–07/08):** [IAM Roles for EC2 & AWS Cloud9](1.6-week6/)
-
-**Week 7 (10/08–14/08):** [S3 Static Website Hosting](1.7-week7/)
-
-**Week 8 (17/08–21/08):** [RDS Database Essentials](1.8-week8/)
-
-**Week 9 (24/08–28/08):** [Lightsail & Container Basics](1.9-week9/)
-
-**Week 10 (31/08–04/09):** [Auto Scaling & CloudWatch Monitoring](1.10-week10/)
-
-**Week 11 (07/09–11/09):** [Route 53, AWS CLI & DynamoDB](1.11-week11/)
-
-**Week 12 (14/09–18/09):** [ElastiCache & Networking Workshop](1.12-week12/)
-
-**Week 13 (21/09–25/09):** [CloudFront, Lambda@Edge & CloudFormation IaC Review](1.13-week13/)
-
-**Week 14 (28/09–02/10):** [Project Kickoff: IoT Weather Platform Architecture Design](1.14-week14/)
-
-**Week 15 (05/10–09/10):** [VPC & Networking Setup for IoT Platform](1.15-week15/)
-
-**Week 16 (12/10–16/10):** [Serverless Backend: Lambda, API Gateway, DynamoDB](1.16-week16/)
-
-**Week 17 (19/10–23/10):** [Edge Computing: CloudFront & Lambda@Edge for IoT Data](1.17-week17/)
-
-**Week 18 (26/10–30/10):** [IoT Core & Device Management](1.18-week18/)
-
-**Week 19 (02/11–06/11):** [Data Pipeline: Kinesis, S3, Athena](1.19-week19/)
-
-**Week 20 (09/11–13/11):** [Monitoring & Alerting: CloudWatch, X-Ray](1.20-week20/)
-
-**Week 21 (16/11–20/11):** [Security Hardening: IAM, KMS, Secrets Manager](1.21-week21/)
-
-**Week 22 (23/11–27/11):** [CI/CD Pipeline: CodePipeline, CodeBuild, CodeDeploy](1.22-week22/)
-
-**Week 23 (30/11–04/12):** [Testing, Optimization & Cost Analysis](1.23-week23/)
-
-**Week 24 (07/12–11/12):** [Documentation & Knowledge Transfer](1.24-week24/)
-
-**Week 25 (14/12–31/12):** [Final Presentation & Wrap-up](1.25-week25/)
-
-## Project milestone — 25 October 2026
-
-[AWS Policy Assistant — AI Pilot Acceptance](1.26-policyassistantpilot/)
-
-A dated project checkpoint; this entry does not claim that internship week 26 is complete.
+- **Week 14:** [Defining the PolicyOS AI problem and scope](1.14-week14/)
+- **Week 15:** [Designing sign-in and access control](1.15-week15/)
+- **Week 16:** [Designing PDF upload and processing](1.16-week16/)
+- **Week 17:** [AWS TEST deployment and AI pilot acceptance](1.17-week17/)
+- **Week 18:** [Policy drafts and publication](1.18-week18/)
+- **Week 19:** [Public release and policy source checks](1.19-week19/)
+- **Week 20:** [Reviewing the PolicyOS AI handover](1.20-week20/)
+- **Week 21:** [Policy browsing and staging preparation](1.21-week21/)
+- **Week 22:** [Acceptance of the PDF workflow and cited answers](1.22-week22/)
+- **Week 23:** [Reviewing PolicyOS AI tests and cost estimates](1.23-week23/)
+- **Week 24:** [Completing the worklog, workshop and handover](1.24-week24/)

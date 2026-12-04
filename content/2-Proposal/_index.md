@@ -6,77 +6,139 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-{{< project-navigation >}}
+# PolicyOS AI — Policy lookup assistant for an accessories shop
+
+## 1. Executive summary
+
+PolicyOS AI helps customers look up return, warranty, shipping, and payment terms. Answers include a policy or PDF excerpt so customers can check the source. Administrators can draft and publish policies and handle support requests.
+
+[Open PolicyOS AI](https://djreo5eptvwk5.cloudfront.net/) · [Read the final workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
+
+### 1.1. Project goals
+
+- **Customers** Get an answer, the cited excerpt, and a link to its source in one place. They can open the original page to check eligibility and exceptions.
+- **Administrators** Prepare private drafts, compare changes with the current publication, and control effective dates. When a question requires order verification, staff receive a request the customer has reviewed before sending.
+- **Operators** Follow errors, document status, and usage at each step so they can determine whether to inspect the interface, API, queue, or AI service.
+
+## 2. Problem and scope
+
+The shop receives recurring questions such as how long returns are accepted and which warranty conditions apply. Customers need the relevant clause to check an answer and avoid relying on outdated terms.
+
+| User | Need | Application workflow |
+| --- | --- | --- |
+| Customer | Find an answer and check its basis | Choose published shop policies or an account-owned PDF, then open the excerpt and source page. Send a support request when staff verification is needed. |
+| Administrator | Manage content and customer support | Draft, publish, or archive policies, set effective dates, and track support requests. |
+
+The scope covers one shop. Staff handle order verification, warranty approval, and refund processing.
+
+### 2.1. Use cases
+
+1. **Look up a shop policy.** A customer asks how long returns are accepted. The app selects from published policies in effect and displays the clause for verification.
+2. **Ask about a private PDF.** The customer uploads a document to their library, waits for processing, and selects **Selected PDF only**. They can open a citation to see the page and excerpt.
+3. **Update a policy.** An administrator drafts the changes and checks the effective start and end dates. A published policy enters retrieval during its effective period. If an older version is needed, the administrator restores it to a draft for review.
+4. **Request staff assistance.** When order status or a product fault needs verification, the customer reviews the request and consents to send it. Staff can take ownership, reply, or hand it over.
+
+### 2.2. Assumptions and exclusions
+
+The design serves one shop. The person responsible for policy content needs to approve the material used for presentation. The handover covers documents, policy lookup, and in-app support. Order synchronization, payments, warranty decisions, and automatic refunds are outside the scope.
+
+## 3. Solution architecture
+
+### 3.1. Architecture diagram
+
+*Place for the PolicyOS AI architecture diagram.*
+
+### 3.2. Service layers
+
+| Workflow | Services and responsibilities |
+| --- | --- |
+| Open the application and sign in | CloudFront serves the frontend from a private S3 bucket through OAC. Cognito handles sign-in, API Gateway validates JWTs, and Lambda checks application permissions. |
+| Upload and process a PDF | The browser uploads directly to S3 using a presigned form. DynamoDB tracks the document and version. SQS delivers work to a Lambda worker. Textract supports text extraction for eligible scans. |
+| Answer with citations | The application ranks excerpts by keywords within the selected scope. In AI mode, Amazon Bedrock generates an answer from the selected excerpts. The application verifies cited sources before saving and links to the relevant PDF page. |
+| Monitor and recover | CloudWatch records logs and metrics. SQS dead-letter queues retain work for investigation. EventBridge schedules checks for stalled work. |
+
+### 3.3. PDF workflow from upload to citation
+
+1. **Create an upload session.** The browser requests a session. Lambda associates it with the signed-in account and returns a signed upload form. The browser sends the PDF to the private document bucket.
+2. **Confirm the version.** After the upload, the browser submits the file for processing. The API records the S3 object version and document status in DynamoDB. DynamoDB Streams sends the change to a dispatcher, which queues the work in SQS.
+3. **Process in the background.** The worker reads the recorded version, extracts text by page, and saves the result for the library. Eligible scans can use Textract. Persistent failures go to a dead-letter queue, and an EventBridge schedule checks for stalled work.
+4. **Select sources and answer.** The customer chooses shop policies, private PDFs, or both. The app ranks matching excerpts within the selected scope. In AI mode, Bedrock generates an answer from those excerpts. The API verifies the citations before saving, and opening a PDF citation checks account access before displaying the page.
+
+### 3.4. Deployment and operations
+
+AWS SAM describes application infrastructure so the template and Lambda builds can be checked with the source. Release records compare frontend files and Lambda packages before updating the public app. The public and R3 staging environments use separate stacks. The backend and storage run in Singapore. Workshop evidence records one Bedrock Global inference invocation processed outside Singapore. [Deployment and testing guide]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
+
+## 4. Security and acceptance criteria
+
+- **PDF access** Check that a different account is denied access to a private document. The backend checks the JWT identity against the stored owner.
+- **Eligible policy sources** Check that lookup uses published policies that are in effect. Administrators can review a separate draft before publishing it.
+- **Verifiable answers** Check the clause, excerpt, and page number. When the source lacks an answer, the application should report insufficient evidence.
+
+On **27 November 2026**, one AI answer on the public app cited **page 2** of an 11-page policy PDF correctly. On 28 November, reopening the saved answer displayed the highlighted excerpt and the full source page. [Verification record]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
+
+### 4.1. Acceptance cases and expected results
+
+| Check | Expected result | Reference |
+| --- | --- | --- |
+| Sign-in and API | Sign-in returns the user to the app. The account endpoint returns `401` without a session. | Connection check in the workshop. |
+| Document isolation | Account A can open its PDF. Account B cannot see it in the library or access it directly. | Ownership tests exist. Repeat with two authorized accounts on the public app. |
+| Selected source scope | Selected-PDF mode only uses that document. An out-of-scope question reports insufficient evidence. | Sample PDF and extract-only workshop exercise. |
+| Effective policy dates | Drafts, expired policies, and policies with future start dates are excluded from retrieval. | [Policy validity record]({{< relref "/5-Workshop/5.7-PolicyAssistant/PolicyValidity" >}}). |
+| Citations and history | Page and excerpt match the source. Reopening a saved answer still opens its source. | November 27–28 verification. |
+
+The November 28–29 record lists **490 passing Python tests and 123 passing frontend tests locally**. SAM built all six functions. Eleven live cases were skipped in that run.
+
+## 5. Cost estimate
+
+The documented estimate is **USD 7.10/month at baseline usage** and **USD 11.97/month at higher usage** under 30-day assumptions before credits and tax. Inputs include users, questions, tokens, OCR pages, and storage. The planning threshold is **USD 50/month**. The 29 November record shows an account-wide alert budget of **USD 100/month**. [Cost model and assumptions]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}})
+
+### 5.1. Cost assumptions
+
+| Input over 30 days | Baseline | Higher usage |
+| --- | ---: | ---: |
+| Monthly active users | 50 | 150 |
+| PDF uploads | 100 | 300 |
+| OCR pages | 200 | 600 |
+| Questions using AI | 1,000 | 2,000 |
+| Tokens per question | 8,000 input / 900 output | 8,000 input / 900 output |
+
+The estimate also includes API calls, background Lambda work, queues, S3 files and versions, DynamoDB, CloudFront, logs, and alerts. Compare actual OCR volume, model calls, and log storage against these assumptions once usage data is available. Budget alerts can arrive after charges accrue.
+
+## 6. Handover and risks
+
+| Deliverable | Contents |
+| --- | --- |
+| Application and source | Public application, reproduction instructions, and verification records scoped to each release. |
+| Bilingual workshop | Exercises for uploading a PDF, asking a question, opening a citation, checking access, and handling errors. |
+| Acceptance records | Test reports, PDF citation evidence with private details removed, and the cost estimate. |
+
+Before serving customers, the shop needs to approve its policy content and verify open operational cases, including scanned PDFs and document isolation between two accounts on the public app.
+
+### 6.1. Project and submission milestones
+
+| Milestone | Work recorded or scheduled |
+| --- | --- |
+| October 2026 | Defined scope, sign-in, document ownership, and PDF processing. Accepted one AI Pilot sample question and updated the admin draft and publishing workflow. |
+| Early November 2026 | Reviewed CloudFront releases, tested policy effective dates, and reviewed support, draft restoration, and follow-up questions. |
+| November 25–29, 2026 | Checked R3 staging, recorded public-app PDF citation evidence, and compiled the bilingual workshop. |
+| November 30, 2026 | Submission deadline. Check the worklog, workshop, diagram, estimate, and evidence before submitting. |
+
+### 6.2. Risks and mitigations
+
+| Risk | Handling |
+| --- | --- |
+| A source changes or lacks evidence | Limit retrieval to the selected scope, recheck citations before saving, and report insufficient evidence where needed. |
+| PDF processing stalls or fails | Show document status, check the stored S3 version, and inspect failed queue items to locate the stalled step. |
+| Two administrators edit at once | Reject stale writes using revision checks and reload the current draft before saving again. |
+| More users or scanned PDFs increase costs | Review usage and budget alerts before expanding the scope. |
+
+[Submission package]({{< relref "/5-Workshop/5.7-PolicyAssistant/Submission" >}}) · [Detailed design notes]({{< relref "/2-Proposal/CurrentSolution" >}}) · [Proposal history]({{< relref "/2-Proposal/History" >}})
+
+<details>
+<summary>Release synchronization notes</summary>
 
 <!-- policy-assistant-managed:begin -->
-## Primary application — documentation update, 6 November 2026
-
-**Primary application model:** Global Claude Haiku 5.5. The application ranks extracted PDF and policy text by keywords. Dated verification reports record their respective releases. [Model cutover evidence](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/haiku55-migration.md).
-
-**[Submission pack]({{< relref "/5-Workshop/5.7-PolicyAssistant/Submission" >}})**
-
-**The primary application is [Policy Assistant](https://djreo5eptvwk5.cloudfront.net/). October sections below describe another historical test environment.**
-
-- Read the [current proposal]({{< relref "/2-Proposal/CurrentSolution" >}}) for the problem, scope, architecture inputs for the student's diagram, delivery plan, COST inputs and risks. The [primary release guide]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}}) retains features and evidence from successive releases.
-- Implemented: public signup, private PDFs/text/OCR, cited answers, history, policy drafts/publication/effective dates, shop configuration, aggregate feedback and consented support. [Support collaboration]({{< relref "/5-Workshop/5.7-PolicyAssistant/SupportTeam" >}}) adds claims, handovers and internal notes; it does not create a restricted staff role or access to customers' private PDFs.
-- Latest recorded runtime snapshot: **322 Python passes, 11 live skips; 67 frontend passes; 20 HTTP checks passed**, three QA identities and the test ticket cleaned. Forty frontend files and six Lambda hashes matched. The 5 November UTC timestamp corresponds to 6 November in Vietnam; this is not a new run whenever the page is read. No model/PDF/OCR/email calls in that HTTP run. [Report](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/support-team-verification.md), [application CI](https://github.com/HuynhHao080/aws-policy-assistant/actions/runs/42072920395).
-- Shop content remains **DEMO**. Approved real policies and scoped browser/accuracy/load/restore/email checks remain pending. The USD 50 budget only alerts; the USD 6.63 estimate/USD 20 budget below belong to an older environment and do not price the current application.
-- Actually published blogs, office/event evidence, a student-drawn diagram, Pricing Calculator and video remain personal deliverables. Draft articles are not published posts. Do not invent internship dates, daily activities, photographs or grades.
-
-AI-assisted material requires student review, execution and explanation. DOM checks are not visual browser acceptance; artifacts/CI do not establish accuracy or SLA. Preserve previous failures, passes and images with their original environment.
-
-### Historical material below
+[Release records]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}})
 <!-- policy-assistant-managed:end -->
 
-## Verified status — 23 October 2026
-
-**B4 API/SDK: 19 PASS; original B5 browser: historical FAIL; B5-R7 browser: 10 PASS. GO for the accepted test-demo scope; NO-GO production.** B4 retained one browser NOT_RUN at that time; B5-R7 is separate browser evidence, not a rewrite of the historical result.
-
-The legacy Cognito identity was **disabled and globally signed out (D3-A)**. Containment did not change its password or prove instant revocation of every offline-validated JWT or absence of unauthorized access. **D11 published sanitized application history; its first CI run FAILED**. **D15 published the test fix: [GitHub Actions 19/19 steps PASS](https://github.com/HuynhHao080/aws-policy-assistant/actions/runs/39901988136), 0 FAIL/0 SKIPPED**. These are workflow steps, distinct from B4's 19 AWS API/SDK cases. The [D11 failed run](https://github.com/HuynhHao080/aws-policy-assistant/actions/runs/39899173855) remains historical evidence. D17 changes documentation only, with no deployment or AWS E2E rerun.
-
-Test demo: [https://d3ataim7dfsl7t.cloudfront.net/](https://d3ataim7dfsl7t.cloudfront.net/). Current public source: [a044936](https://github.com/HuynhHao080/aws-policy-assistant/tree/a04493682a417761f534954a1f8d38cc75d8a87b). New source/CI does not imply a new AWS deployment: the API uses the B5-R6 regional virtual-hosted S3 fix while Worker/Recovery retain their prior artifacts. IAM/CSP/CORS were not broadened. Keep local/mocked screenshots labelled accordingly.
-
-The configured **account-wide Budget is 20 USD/month** (Actual 80% = 16 USD, Actual 100% and Forecasted 100% = 20 USD); the **10 USD tag-filtered test Budget is PENDING**. Budgets are not hard spending caps and do not stop resources; email delivery remains unverified. The approximately 6.6306 USD/month test estimate is an assumed-load model, not an invoice or a current AWS forecast.
-
-The AWS test environment remains maintained: **no cleanup and no owner-approved demo end/cleanup date**. The C0 snapshot recorded 45 resources/4 Retain, approximately one diagnostic DLQ message/ALARM and zero SNS subscriptions; those are not freshly queried AWS metrics today. Retained resources can continue accruing charges. This is not production-ready.
-
-Public evidence: [B4](https://github.com/HuynhHao080/aws-policy-assistant/blob/a04493682a417761f534954a1f8d38cc75d8a87b/docs/aws-test-e2e-b4-result.md), [B5-R7](https://github.com/HuynhHao080/aws-policy-assistant/blob/a04493682a417761f534954a1f8d38cc75d8a87b/docs/aws-browser-b5r7-result.md), [C0](https://github.com/HuynhHao080/aws-policy-assistant/blob/a04493682a417761f534954a1f8d38cc75d8a87b/docs/cleanup-c0-inventory-and-acceptance.md). Containment is supported by filtered D3-A evidence without publishing the username/password/tokens. Git rewriting cannot erase old clones/caches. Student architecture authorship and attendance evidence remain student-confirmation tasks, not invented replacements.
-
-### Earlier snapshots — historical, not current status
-
-Pending/not-deployed/browser-incomplete statements and old security/publication gates below describe earlier plans/snapshots. Use the verified summary above for current reporting; keep the historical B5 FAIL. D17 does not publish the Worklog website.
-
-# Policy Assistant — MVP completion proposal
-
-## Problem and current scope
-
-Provide policy lookup and owner-isolated PDF intake with traceable internship evidence. Current local source includes Cognito JWT, policy/document APIs, versioned S3, SQS worker, DynamoDB metadata, frontend and test CI. Changes are not pushed or deployed. See the **Policy Assistant** section for current evidence and limitations.
-
-## Solution and priorities
-
-Use SAM HTTP API, Python 3.12 Lambda, Cognito, two DynamoDB tables, private versioned S3, SQS/DLQ and CloudWatch. Bind sessions to authorizer sub, freeze submitted versions and verify PDF bytes/SHA-256. Processing does not mean OCR or policy extraction.
-
-1. Resolve ownership, credential history and input validation.
-2. Verify retry/idempotency, immutable versions and lossless pagination.
-3. Finish polling, error handling and hash-checked browser download.
-4. Pass offline tests/build/lint; separately obtain authorized live AWS evidence.
-5. Reconcile documentation, internship activities and demo against actual evidence.
-
-## Acceptance and future work
-
-Record passing backend/frontend/browser checks and build/lint with environment details. With deployment authorization, verify live JWT, two-user isolation, CORS, worker/DLQ and SHA-256. Keep commit/date/environment traceability and explicit limits for Scan, nontransactional enqueue, pending recovery, S3 retention and local hosting.
-
-Bedrock/RAG, semantic search and cited answers are future work requiring demand, access, an evaluation dataset and budget. A dated assumed-load cost model is now available in Workshop 5.7; replace its assumptions with measured request/storage/log usage after approved deployment. IoT worklog activities and the S3/VPC Endpoint workshop remain independent material; do not relabel them as Policy Assistant achievements.
-
-## MVP v1 handover
-
-Delivered local source includes direct login, personal library, hash-checked upload/worker/download, failure/retry states, scheduled recovery, a complete offline demo, verification/packaging tools and HTTPS hosting definitions. CloudFront/Cognito/IAM/DLQ still require authorized live AWS acceptance. See the project evidence section and application runbook for scope and the legacy two-index upgrade.
-
-
-## Scope, timeline, cost and risks
-
-Scope: shared policy lookup/search, native login and private PDF byte/hash library; no AI/OCR or public signup. Acceptance includes success, two-user denial, no false success on timeout/hash mismatch and explicit SQS failure handling.
-
-This is a proposed 12-week organization plan, **not reconstructed historical achievement**: weeks 1–2 problem/account/budget; 3–4 catalogue/API/IaC; 5–6 identity/ownership/upload; 7–8 worker/version/recovery; 9–10 UI/testing/monitoring; 11 approved AWS demo; 12 student diagram, daily/blog/evidence reconciliation and presentation rehearsal. Student confirms actual dates.
-
-Official rates checked 2026-10-21 produce a gross planning scenario of 6.6306 USD/month, 34.7081 USD at 10× use; see Workshop 5.7 COST for quantities and paid marginal rates before allowances. Not measured usage or a created Calculator estimate. Risks include old credentials requiring rotation, unverified AWS behavior, two-step legacy GSI upgrade, coordinated POST/cache rollout, Scan/retained-version cost, database/DLQ operator intervention and missing student evidence. No unnecessary VPC/NAT/AI services are added. Draw and explain the submitted architecture personally using the worksheet.
+</details>

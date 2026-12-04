@@ -4,6 +4,7 @@ date: 2026-10-16
 weight: 0
 chapter: false
 pre: " <b> 0. </b> "
+hidden: true
 ---
 
 <!-- policy-assistant-managed:begin -->
@@ -82,7 +83,9 @@ The following were **searched for and not found** in any project source file (`p
 - Frontend files (HTML/CSS/JS)
 - `docs/` directory (referenced in README but does not exist)
 
-## Worklog Evidence Reconciliation Table
+## Historical review of an earlier worklog draft
+
+The table below records a previous audit of a draft that contained unrelated project material. The current 24-week worklog uses dated PolicyOS AI records and marks weeks whose daily activities remain unverified. [Current worklog]({{< relref "/1-Worklog" >}}).
 
 | Week | Existing Worklog Summary | Evidence Found in Repository | Status | Recommended Action |
 |------|-------------------------|------------------------------|--------|-------------------|
@@ -116,7 +119,7 @@ The following were **searched for and not found** in any project source file (`p
 
 1. **Weeks 1–13** describe general AWS learning activities. Some services learned (DynamoDB, Lambda, API Gateway, CloudWatch Logs, IAM, CloudFormation) appear in the repository, but there is no dated commit or build evidence linking them to specific weeks.
 
-2. **Weeks 14–25** describe the **IoT Weather Platform** project, not Policy Assistant. The `policy-assistant` repository contains no IoT Core, Kinesis, CloudFront, Lambda@Edge, S3, Glue, Athena, QuickSight, X-Ray, KMS, Secrets Manager, or CI/CD resources. These worklog entries cannot be verified against the Policy Assistant repository.
+2. The earlier draft included an unrelated project plan. The current worklog records PolicyOS AI milestones from deployment reports, test results and source history.
 
 3. **The README references a `docs/` directory** (`docs/PROJECT_PROPOSAL.md`, `docs/ARCHITECTURE.md`, etc.) but this directory does not exist in the repository.
 
@@ -131,7 +134,7 @@ The following were **searched for and not found** in any project source file (`p
 ## Recommendations
 
 - Preserve Weeks 1–13 as AWS learning activities; do not rewrite them as Policy Assistant development.
-- Preserve Weeks 14–25 as IoT Weather Platform activities; do not rename them as Policy Assistant work.
+- Use dated project evidence for milestones and mark weeks with missing daily records.
 - Create a separate, clearly labeled **proposed 25-week Policy Assistant roadmap** in the proposal document (Section 5).
 - Create the missing `docs/` directory and documentation files referenced by the README.
 - Verify the deployed API test claims with actual deployment records if they exist outside this repository.

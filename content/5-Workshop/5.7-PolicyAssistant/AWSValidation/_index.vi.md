@@ -2,6 +2,7 @@
 title: "AWS E2E — bằng chứng thực tế"
 date: 2026-10-21
 weight: 5
+hidden: true
 ---
 
 ## Hiện trạng đã xác minh — 23/10/2026

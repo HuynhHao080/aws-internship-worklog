@@ -1,5 +1,6 @@
 ---
 title: "Week 14 Worklog"
+menuTitle: "Week 14 Worklog"
 date: 2026-10-04
 weight: 14
 chapter: false
@@ -8,24 +9,42 @@ pre: " <b> 1.14. </b> "
 
 ### Week 14 Objectives:
 
-* Kick off the IoT Weather Platform project.
-* Design the overall serverless architecture for real-time weather monitoring.
-* Define project scope, milestones, and deliverables.
+- Identify the users and policy lookup needs of an accessories shop.
+- Define the source scope and criteria for checking an answer.
 
-### Tasks to be carried out this week:
+### Tasks for the Week:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | **Activity** | Start Date | Completion Date | Reference Material |
 | --- | --- | --- | --- | --- |
-| Mon | - Project kickoff meeting with mentor <br> - Review IoT Weather Platform requirements: edge devices, real-time ingestion, dashboard, alerting | 28/09/2026 | 28/09/2026 | Internal project brief |
-| Tue | - Design high-level architecture: IoT Core → Kinesis → Lambda → DynamoDB/S3 → CloudFront <br> - Identify AWS services for each component | 29/09/2026 | 29/09/2026 | <https://aws.amazon.com/iot-core/> |
-| Wed | - Define data model for weather telemetry (temperature, humidity, pressure, wind) <br> - Design DynamoDB table schema with partition/sort keys | 30/09/2026 | 30/09/2026 | <https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.CoreComponents.html> |
-| Thu | - Plan VPC networking: public/private subnets, VPC endpoints for S3/DynamoDB <br> - Create CloudFormation template skeleton for infrastructure | 01/10/2026 | 01/10/2026 | <https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html> |
-| Fri | - Document architecture decision records (ADRs) <br> - Set up Git repository with branch strategy <br> - Weekly sync with mentor | 02/10/2026 | 02/10/2026 | |
+| Mon | **Problem and users** <br> - List common questions about returns and warranties, such as return windows and warranty eligibility. <br> - Identify what customers need to find and what administrators need to update and publish. | 28/09/2026 | 28/09/2026 | [PolicyOS AI scope]({{< relref "/2-Proposal/CurrentSolution" >}}) |
+| Tue | **AWS Cloud & AI Day Vietnam 2026 Watch Party** <br> - Attended at the AWS office in Ho Chi Minh City. Followed the keynote streamed from Hanoi and the **Builders x AI** sessions on AI agents in software development. | 29/09/2026 | 29/09/2026 | [Event report and photos]({{< relref "/4-EventParticipated/4.2-Event2" >}}) |
+| Wed | **Source scope** <br> - Distinguish published shop policies from private PDFs uploaded by customers. <br> - Outline how to choose sources for a question. Use published policies for a general return question and the account's own PDF for a clause in that document. | 30/09/2026 | 30/09/2026 | [PolicyOS AI scope]({{< relref "/2-Proposal/CurrentSolution" >}}) |
+| Thu | **Citations and questions with insufficient evidence** <br> - Identify what customers need to verify an answer: the document name, the excerpt, and the page number for a PDF. <br> - Draft two cases, one with a matching clause and one with missing facts. In the second case, identify the missing information and direct the customer to staff for help. | 01/10/2026 | 01/10/2026 | [PolicyOS AI scope]({{< relref "/2-Proposal/CurrentSolution" >}}) |
+| Fri | **Fireside Chat with Dr. Werner Vogels** <br> - Attended the fireside chat at Bitexco Financial Tower and heard Dr. Werner Vogels discuss cloud computing, AI, and building systems at scale. | 02/10/2026 | 02/10/2026 | [Event report and photos]({{< relref "/4-EventParticipated/4.3-Event3" >}}) |
 
 ### Week 14 Achievements:
 
-* **PLANNED**: Define project scope: IoT Weather Platform for lab research with real-time dashboard.
-* **PLANNED**: Design serverless architecture using IoT Core, Kinesis, Lambda, DynamoDB, S3, CloudFront.
-* **PLANNED**: Create initial CloudFormation template structure.
-* **PLANNED**: Establish Git workflow and documentation standards.
-* **TODO**: Validate architecture with mentor and finalize technology choices.
+#### Monday (28/09/2026)
+
+- Clarify common customer questions about returns and warranties and administrators’ content needs.
+- Identify what customers need to verify a clause before asking for help.
+
+#### Tuesday (29/09/2026)
+
+- Attend the Watch Party at the AWS office in Ho Chi Minh City and follow the Hanoi live stream.
+- Relate the Builders x AI track to where an AI agent can support software development.
+
+#### Wednesday (30/09/2026)
+
+- Distinguish public policies from private PDFs uploaded by customers.
+- Identify when a question should search one selected PDF so its source scope remains consistent.
+
+#### Thursday (01/10/2026)
+
+- Identify how the document name, excerpt, and page number support answer verification.
+- When evidence is insufficient, identify the missing information and direct the customer to staff.
+
+#### Friday (02/10/2026)
+
+- Attend the fireside chat with Dr. Werner Vogels at Bitexco Financial Tower.
+- Connect the discussion of building and operating at scale to AWS architecture studies.

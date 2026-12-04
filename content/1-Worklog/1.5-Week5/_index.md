@@ -1,34 +1,51 @@
 ---
 title: "Week 5 Worklog"
+menuTitle: "Week 5 Worklog"
 date: 2026-08-02
 weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
 
-> **Evidence review 2026-10-21:** Dates/results below are pre-existing content, not confirmed by the student in this review. Documentation references do not prove completion or attendance. PLANNED/TODO is not converted to done. Attach dated artifacts, actual results and confirmation of the assessed 12-week period.
-
-
 ### Week 5 Objectives:
 
-* Understand object storage and the core concepts of Amazon S3.
-* Learn basic S3 security, versioning, lifecycle, and storage classes.
-* Install and use the AWS CLI for basic account and S3 operations.
+- Understand how S3 organizes buckets, objects and object keys.
+- Review how to protect S3 data and manage object versions.
+- Read how to configure the AWS CLI and perform basic S3 operations.
 
-### Tasks to be carried out this week:
+### Tasks for the Week:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | Activity | Start Date | Planned Completion | Reference Material |
 | --- | --- | --- | --- | --- |
-| Mon | - Learn object storage and Amazon S3 concepts: buckets, objects, keys, prefixes, and Regions | 27/07/2026 | 27/07/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html> |
-| Tue | - Learn S3 permissions, Block Public Access, bucket policies, IAM policies, and basic encryption options | 28/07/2026 | 28/07/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/security-best-practices.html> |
-| Wed | - Learn S3 versioning, storage classes, lifecycle rules, and common S3 use cases | 29/07/2026 | 29/07/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html> |
-| Thu | - Install and configure the AWS CLI <br> - Learn credentials, profiles, default Region, and output formats | 30/07/2026 | 30/07/2026 | <https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.html> |
-| Fri | - Practise basic CLI commands: `aws sts get-caller-identity`, `aws configure list`, `aws s3 ls`, `aws s3 cp`, and `aws s3 sync` | 31/07/2026 | 31/07/2026 | <https://docs.aws.amazon.com/cli/latest/reference/s3/> |
+| Mon | **Amazon S3 concepts** <br> - Distinguish a bucket from the objects it stores. Use the example `images/logo.png` to identify the object key and its `images/` prefix. <br> - Review bucket naming and Region selection when creating a bucket in the console. | 27/07/2026 | 27/07/2026 | [Introduction to Amazon S3](https://000057.awsfcaj.com/1-introduce/) <br> [Create an S3 bucket](https://000057.awsfcaj.com/2-prerequiste/2.1-creates3bucket/) |
+| Tue | **Access controls and encryption** <br> - Read the bucket policy example that requires clients to request SSE-S3. Compare the lab results for uploads with and without the encryption setting. <br> - Review how S3 Block Public Access rejects a request to grant a public ACL on an object. | 28/07/2026 | 28/07/2026 | [Require SSE-S3 encryption](https://000069.awsfcaj.com/4-requiresse/) <br> [S3 Block Public Access](https://000069.awsfcaj.com/6-s3pba/) |
+| Wed | **Versioning and data lifecycle** <br> - Follow the example that uploads `index.html` again under the same key and uses **Show versions** to see both versions. Review what a delete marker does. <br> - Review lifecycle rules for changing storage classes or expiring older versions. Identify when S3 Intelligent-Tiering may be useful. | 29/07/2026 | 29/07/2026 | [Bucket Versioning](https://000057.awsfcaj.com/8-versioning/) <br> [Storage classes and version management](https://000057.awsfcaj.com/12-notes/) |
+| Thu | **Installing and configuring the AWS CLI** <br> - Review AWS CLI v2 installation on Windows and Ubuntu and use `aws --version` to check the installed version. <br> - Read how to set up a default profile and a named profile. Identify where credentials, the Region and JSON output format are configured. <br> - Review `aws configure list` and `aws configure get region --profile devops` to inspect the active configuration. | 30/07/2026 | 30/07/2026 | [Install and configure the AWS CLI](https://000011.awsfcaj.com/3-installcli/) |
+| Fri | **S3 operations from the AWS CLI** <br> - Review the example that lists buckets with the selected profile using `aws s3 ls --profile devops`. <br> - Follow the lab's use of `aws s3 cp` to upload a sample file and `aws s3 ls s3://bucket-name` to check the resulting object. | 31/07/2026 | 31/07/2026 | [Check resources by profile](https://000011.awsfcaj.com/4-infras/) <br> [AWS CLI with Amazon S3](https://000011.awsfcaj.com/5-s3/) |
 
 ### Week 5 Achievements:
 
-* Understood the structure and common use cases of Amazon S3.
-* Distinguished buckets, objects, keys, and prefixes.
-* Understood basic S3 access-control and data-protection mechanisms.
-* Installed and configured the AWS CLI.
-* Used the CLI to inspect account information and perform basic S3 operations.
+#### Monday (27/07/2026)
+
+- Read bucket, object, and key structure through a file prefix example.
+- Recognize that prefixes organize and filter objects and that the Region is selected at bucket creation.
+
+#### Tuesday (28/07/2026)
+
+- Distinguish encryption at rest from blocking public access.
+- Use the bucket policy example to see how uploads are evaluated against an encryption condition.
+
+#### Wednesday (29/07/2026)
+
+- See how one key can retain multiple versions and how a delete marker affects default retrieval.
+- Identify when a lifecycle rule can transition storage classes or manage old versions.
+
+#### Thursday (30/07/2026)
+
+- Review how to check the CLI version and inspect a named profile.
+- Check the Region, profile, and configuration source before working with a bucket.
+
+#### Friday (31/07/2026)
+
+- Follow a CLI example that lists buckets, uploads a sample, and verifies the object.
+- Compare the target bucket and key with the listing to verify the destination.

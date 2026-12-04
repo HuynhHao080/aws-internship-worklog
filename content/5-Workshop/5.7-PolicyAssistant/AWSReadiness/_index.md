@@ -2,6 +2,7 @@
 title: "AWS readiness after B4"
 date: 2026-10-21
 weight: 2
+hidden: true
 ---
 
 ## Verified status — 23 October 2026

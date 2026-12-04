@@ -2,6 +2,7 @@
 title: "Time-bounded policies — controlling AI sources"
 date: 2026-11-05
 weight: 4
+hidden: true
 ---
 
 # A relevant source may no longer be applicable

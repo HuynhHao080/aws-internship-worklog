@@ -1,32 +1,31 @@
 ---
-title: "Worklog Tuần 21"
+title: "Nhật ký Tuần 21"
+menuTitle: "Nhật ký Tuần 21"
 date: 2026-11-22
 weight: 21
 chapter: false
 pre: " <b> 1.21. </b> "
 ---
 
-### Mục tiêu tuần 21:
+### Mục tiêu Tuần 21:
 
-* Tăng cường bảo mật: implement least-privilege IAM, encryption at rest/in transit.
-* Thiết lập AWS Secrets Manager cho credential rotation.
-* Cấu hình AWS KMS cho envelope encryption dữ liệu nhạy cảm.
+- Rà cách khách tra cứu chính sách đã công bố và cách quản trị viên xem trước thay đổi.
 
-### Các công việc cần triển khai trong tuần này:
+### Công việc trong tuần:
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Thứ | **Nội dung công việc** | Ngày bắt đầu | Hoàn thành | Tài liệu tham khảo |
 | --- | --- | --- | --- | --- |
-| 2 | - Audit tất cả IAM role/policy với IAM Access Analyzer <br> - Loại bỏ permission không dùng, áp dụng condition key (aws:SourceArn, aws:SourceAccount) | 16/11/2026 | 16/11/2026 | <https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer.html> |
-| 3 | - Tạo KMS Customer Managed Key cho: DynamoDB, S3, Firehose, CloudWatch Logs <br> - Bật automatic key rotation, định nghĩa key policy | 17/11/2026 | 17/11/2026 | <https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html> |
-| 4 | - Di chuyển hardcoded secret sang AWS Secrets Manager <br> - Cấu hình auto-rotation cho DB credential, API key (30 ngày) | 18/11/2026 | 18/11/2026 | <https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html> |
-| 5 | - Buộc TLS 1.2+ trên mọi endpoint: API Gateway, CloudFront, IoT Core <br> - Implement VPC Flow Logs đến CloudWatch cho network monitoring | 19/11/2026 | 19/11/2026 | <https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html> |
-| 6 | - Chạy AWS Security Hub foundational security best practices check <br> - Khắc phục finding HIGH/CRITICAL <br> - Viết tài liệu security posture và bằng chứng compliance | 20/11/2026 | 20/11/2026 | <https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-standards.html> |
+| 2 | **Tra cứu và đối chiếu chính sách** <br> - Rà luồng khách mở chính sách đã công bố. <br> - Đối chiếu bản đang công bố với bản trước và xem cảnh báo khi các điều khoản về thời hạn có thể mâu thuẫn. | 16/11/2026 | 16/11/2026 | [Hồ sơ phát hành]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}}) |
+| 3 | **Kiểm tra bản chuẩn bị staging** <br> - Ghi nhận 487 kiểm thử Python và 112 kiểm thử giao diện đạt trên máy. <br> - Rà quyền triển khai và tài nguyên thuộc phạm vi staging trước khi thực hiện thay đổi trên AWS. | 17/11/2026 | 17/11/2026 |  |
 
-### Kết quả đạt được trong tuần 21:
+### Kết quả Tuần 21:
 
-* **PLANNED**: Giảm ~40% permission IAM policy nhờ Access Analyzer.
-* **PLANNED**: Bật encryption at rest với CMK cho tất cả data store.
-* **PLANNED**: Di chuyển 12 secret sang Secrets Manager với auto-rotation.
-* **PLANNED**: Buộc TLS 1.2 tối thiểu trên mọi public endpoint.
-* **PLANNED**: Cải thiện Security Hub score từ 65% lên 92%.
-* **TODO**: Implement GuardDuty cho threat detection và Config rule cho drift detection.
+#### Thứ Hai (16/11/2026)
+
+- Rà luồng xem chính sách đã công bố của khách và cách quản trị viên so sánh với bản trước.
+- Đối chiếu tình huống hai điều khoản có mốc thời gian khác nhau để hiểu vai trò cảnh báo mâu thuẫn.
+
+#### Thứ Ba (17/11/2026)
+
+- Ghi nhận 487 ca Python và 112 ca giao diện đạt trên máy trong hồ sơ chuẩn bị staging.
+- Xác định quyền AWS và tài nguyên thuộc phạm vi cần xác minh trước bước triển khai.

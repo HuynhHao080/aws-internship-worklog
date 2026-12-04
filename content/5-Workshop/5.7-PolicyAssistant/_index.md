@@ -2,6 +2,8 @@
 title: "5.7 Policy Assistant — complete workshop"
 date: 2026-10-21
 weight: 7
+menuTitle: "PolicyOS AI"
+pre: " <b> 5.1. </b> "
 ---
 
 {{< project-navigation >}}

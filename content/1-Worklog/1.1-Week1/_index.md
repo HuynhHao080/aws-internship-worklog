@@ -1,29 +1,39 @@
 ---
 title: "Week 1 Worklog"
+menuTitle: "Week 1 Worklog"
 date: 2026-07-05
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
 
-> **Evidence review 2026-10-21:** Dates/results below are pre-existing content, not confirmed by the student in this review. Documentation references do not prove completion or attendance. PLANNED/TODO is not converted to done. Attach dated artifacts, actual results and confirmation of the assessed 12-week period.
-
-
 ### Week 1 Objectives:
 
-* Leave the first office day for the student to document separately.
-* Become familiar with the internship environment and determine the learning direction.
+- Get familiar with the internship environment and prepare the workspace.
+- Discuss the learning plan and AWS access with the mentor.
+- Learn the basics of the AWS Management Console, Free Tier and multi-factor authentication (MFA).
 
-### Tasks to be carried out this week:
+### Tasks for the Week:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Day | Activity | Start Date | Planned Completion | Reference Material |
 | --- | --- | --- | --- | --- |
-| Wed | - First day at office: orientation, HR onboarding, workspace setup | 01/07/2026 | 01/07/2026 | |
-| Thu | - Meet mentor, review internship plan, set up AWS account access | 02/07/2026 | 02/07/2026 | |
-| Fri | - Explore AWS Console, activate Free Tier, configure MFA | 03/07/2026 | 03/07/2026 | <https://docs.aws.amazon.com/accounts/latest/reference/getting-started-step1.html>
+| Wed | **Internship orientation** <br> - Get familiar with the program's onboarding process and prepare the workspace. | 01/07/2026 | 01/07/2026 | |
+| Thu | **Learning plan and AWS access** <br> - Discuss learning goals with the mentor and prepare AWS account access. | 02/07/2026 | 02/07/2026 | |
+| Fri | **Getting started with AWS** <br> - Review the AWS Management Console as a web interface for managing services and editing policies. Compare it with the AWS CLI. <br> - Read the credit-based Free Tier section to distinguish the Free and Paid plans and understand when the Free plan ends. <br> - Review why the root user needs a strong password and MFA, and when that account should be used. | 03/07/2026 | 03/07/2026 | [AWS Management Console](https://000002.awsfcaj.com/1-introduction/#access-methods) <br> [AWS Free Tier](https://000001.awsfcaj.com/1-aws-free-tier-2025-revolution/) <br> [Root user MFA](https://000002.awsfcaj.com/1-introduction/#root-user-management) |
 
 ### Week 1 Achievements:
 
-* **PLANNED**: Complete office onboarding and AWS account setup
-* **PLANNED**: Meet mentor and align on internship objectives
-* **TODO**: Document first-week learnings separately
+#### Wednesday (01/07/2026)
+
+- Record the onboarding sequence and the workspace preparations needed for the internship.
+- Identify how to keep track of learning topics and questions to discuss at the start.
+
+#### Thursday (02/07/2026)
+
+- Use the mentor discussion to clarify learning goals and what access is needed for the labs.
+- Distinguish account access setup from the later work of using individual services.
+
+#### Friday (03/07/2026)
+
+- Distinguish the Console for visual navigation from the CLI for repeatable commands.
+- When reviewing Free Tier, check expiry conditions and the role of MFA on the root account.

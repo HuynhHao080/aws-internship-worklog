@@ -2,6 +2,7 @@
 title: "Chính sách có thời hạn — kiểm soát nguồn AI"
 date: 2026-11-05
 weight: 4
+hidden: true
 ---
 
 # Nguồn có liên quan chưa chắc còn được áp dụng

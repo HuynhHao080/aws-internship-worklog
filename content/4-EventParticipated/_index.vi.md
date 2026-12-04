@@ -1,27 +1,13 @@
 ---
 title: "Các events đã tham gia"
+menuTitle: "Sự kiện đã tham gia"
 date: 2024-01-01
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
 ---
 
-> **Cần sinh viên xác nhận:** Thông tin cá nhân, thời gian, xếp loại, trải nghiệm mentor/phúc lợi và nội dung sự kiện có sẵn chưa được xác minh. Không coi văn bản mẫu hoặc ảnh có sẵn là minh chứng đủ 10 buổi office/3 sự kiện có check-in rõ mặt. Xem mục Audit để bổ sung dữ liệu thật.
-
-
-> Trong phần này, các bạn cần liệt kê và mô tả chi tiết các sự kiện (event) mà mình đã tham gia trong suốt quá trình thực tập hoặc làm việc. 
-> 
-> Mỗi sự kiện nên được trình bày theo định dạng Event 1, Event 2, Event 3…, kèm theo các thông tin:
-> * Tên sự kiện
-> * Thời gian tổ chức
-> * Địa điểm (nếu có)
-> * Vai trò của bạn trong sự kiện (người tham dự, hỗ trợ tổ chức, diễn giả, v.v.)
-> * Mô tả ngắn gọn nội dung và hoạt động chính trong sự kiện
-> * Kết quả hoặc giá trị đạt được (bài học, kỹ năng mới, đóng góp cho nhóm/dự án)
-> * Việc liệt kê này giúp thể hiện rõ sự tham gia thực tế của bạn, cũng như các kỹ năng mềm và kinh nghiệm bạn đã tích lũy qua từng sự kiện.
-
-
-Trong quá trình thực tập, em đã tham gia 2 events, với mỗi event là một trải nghiệm đáng nhớ với những kiến thức mới, hay và bổ ích, cùng với đó là nhứng món quà và những khoảnh khắc rất tuyệt vời.
+Trong kỳ thực tập, tôi tham dự đủ ba buổi **Prove It** cùng nhóm **HCM15 (Tyrex)**, **AWS Cloud & AI Day Vietnam 2026 Watch Party**, **Fireside Chat with Dr. Werner Vogels**, **AWS for Software & Financial Services Companies Day** và **FCAJ Community Day** tại TP.HCM.
 
 ### [Event 1](4.1-event1/)
 &emsp;**Tên sự kiện:** Prove It: Agentic Cloud Investigation Series
@@ -32,14 +18,38 @@ Trong quá trình thực tập, em đã tham gia 2 events, với mỗi event là
 
 &emsp;**Vai trò trong sự kiện:** Người tham dự và thành viên Team HCM15 (Tyrex)
 
-
+- [05/09/2026 · GOVERN · Observe Before You Act](4.1-event1/#day-01--govern--observe-before-you-act) · Agentic Cloud Review
+- [12/09/2026 · INVESTIGATE · From Signal to Root Cause](4.1-event1/#day-02--investigate--from-signal-to-root-cause) · Incident Report
+- [19/09/2026 · OPERATE · Prove It Arena](4.1-event1/#day-03--operate--prove-it-arena) · Investigation Dossier
 
 ### [Event 2](4.2-event2/)
-&emsp;**Tên sự kiện:** GenAI-powered App-DB Modernization workshop
 
-&emsp;**Thời gian:** 09:00 ngày 13/08/2025
+**AWS Cloud & AI Day Vietnam 2026 Watch Party**
 
-&emsp;**Địa điểm:** Tầng 26, tòa nhà Bitexco, số 02 đường Hải Triều, phường Sài Gòn, thành phố Hồ Chí Minh
+- **Thời gian** Thứ Ba, 29/09/2026
+- **Địa điểm** Văn phòng AWS TP.HCM
+- **Vai trò** Người tham dự trực tiếp
 
-&emsp;**Vai trò trong sự kiện:** Người tham dự 
+### [Event 3](4.3-event3/)
 
+**Fireside Chat with Dr. Werner Vogels**
+
+- **Thời gian** 08:30–12:00, thứ Sáu, 02/10/2026
+- **Địa điểm** Bitexco Financial Tower, số 2 Hải Triều, TP.HCM
+- **Vai trò** Người tham dự trực tiếp
+
+### [Event 4](4.4-event4/)
+
+**AWS for Software & Financial Services Companies Day**
+
+- **Thời gian** 09:00–18:00, thứ Năm, 08/10/2026
+- **Địa điểm** Sheraton Saigon Grand Opera Hotel, 88 Đồng Khởi, TP.HCM
+- **Vai trò** Người tham dự trực tiếp
+
+### [Event 5](4.5-event5/)
+
+**FCAJ Community Day**
+
+- **Thời gian** 09:00–12:00, thứ Bảy, 31/10/2026
+- **Địa điểm** Bitexco Financial Tower, số 2 Hải Triều, TP.HCM
+- **Vai trò** Người tham dự trực tiếp

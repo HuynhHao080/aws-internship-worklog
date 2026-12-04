@@ -1,12 +1,18 @@
 ---
 title: "COST — giá AWS chính thức"
 date: 2026-10-21
-weight: 1
+weight: 3
+menuTitle: "Chi phí AWS"
+pre: " <b> 5.1.3. </b> "
 ---
 
 {{< project-navigation >}}
 
 ## Dự toán bản chính · 12/11/2026
+
+{{% notice warning %}}
+**Hai mức ngân sách khác nhau.** **Ngưỡng kế hoạch của chủ dự án là 50 USD/tháng.** Lượt đọc `aws budgets describe-budgets` ngày 29/11/2026 cho thấy **budget đã cấu hình trên tài khoản là 100 USD** (`Monthly`, `My Monthly Cost Budget`), cùng với RI và Saving Plans budget. Budget cấp tài khoản không gắn theo stack và không chặn chi tiêu. Báo cáo hai con số riêng: **ngưỡng kế hoạch 50 USD**, **budget cấu hình 100 USD, toàn tài khoản**.
+{{% /notice %}}
 
 **Kịch bản cơ sở 7.10 USD/tháng, kịch bản tăng tải 11.97 USD/tháng.** Đây là mô hình giả định 30 ngày dùng đơn giá công khai trước miễn phí, credits và thuế. Các số dưới đây dùng để nhập AWS Pricing Calculator và đối chiếu với CloudWatch khi có tải thật. Tài nguyên vùng tính theo Singapore, CloudFront dùng một kịch bản edge châu Âu cho PriceClass_100. [AWS Price List API](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_GetProducts.html).
 
@@ -39,7 +45,7 @@ weight: 1
 
 - Lambda gồm 20.000/40.000 lượt API ở 512 MiB, với 1.000/2.000 lượt AI giả định 3 giây và các lượt còn lại 0,25 giây. Cộng 43.200 lượt recovery ở 256 MiB × 0,15 giây và 1.500/4.500 lượt nền ở 512 MiB × 0,6 giây. Lịch recovery giữ nguyên trong hai kịch bản. Các thời lượng là giả định.
 - DynamoDB tính RRU/WRU đã quy đổi cho Scan, giao dịch, index và retry. Dung lượng S3 bao gồm PDF, phiên bản, vùng chờ, văn bản trích xuất và tệp web. Egress trực tiếp của API/PDF tách khỏi lưu lượng CloudFront. SQS gồm polling và retry.
-- Bản AWS có chín alarm. Dự toán tính một dashboard, log theo GB và SNS thông báo email. Chi phí Lambda của quy tắc recovery đã tính ở dòng Lambda. Budget 50 USD là ngưỡng cảnh báo. Thuế, hỗ trợ trả phí và tải phát sinh ngoài kịch bản chưa được tính.
+- Bản AWS có chín alarm. Dự toán tính một dashboard, log theo GB và SNS thông báo email. Chi phí Lambda của quy tắc recovery đã tính ở dòng Lambda. Thuế, hỗ trợ trả phí và tải phát sinh ngoài kịch bản chưa được tính.
 - Khi tạo estimate trong [AWS Pricing Calculator](https://calculator.aws/), dùng đúng đơn vị ở bảng. Nếu không chọn được model/đơn vị OCR, cộng hai dòng token và dòng OCR bên ngoài, kiểm tra tránh tính trùng. [Bản đối chiếu AWS Pricing Calculator](https://calculator.aws/#/estimate?id=edb8950a7263f4b391e23fb3565f807c70be5781) hiển thị **2,55 USD/tháng** cho hai hạng mục: 2,25 USD cho 1.800 lượt Claude Haiku 5.5 Global và 0,30 USD cho 200 trang Textract. Calculator yêu cầu số nguyên ở hai ô lượt/phút và giờ/ngày. Bản đối chiếu dùng 1 lượt/phút trong 1 giờ/ngày, 8.000 token vào và 900 token ra mỗi lượt. Bảng 24 hạng mục phía trên dùng giả định tải riêng và vẫn chờ bản xuất Calculator đầy đủ.
 
 Nguồn công khai cho các dòng không dùng SKU gồm [CloudFront](https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/), [CloudWatch](https://aws.amazon.com/cloudwatch/pricing/), [SNS](https://aws.amazon.com/sns/faqs/) và [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/pricing/).

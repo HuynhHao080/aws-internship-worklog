@@ -2,6 +2,7 @@
 title: "Draft 3 — honest SQS failure handling"
 date: 2026-10-21
 weight: 6
+hidden: true
 ---
 
 <!-- policy-assistant-managed:begin -->

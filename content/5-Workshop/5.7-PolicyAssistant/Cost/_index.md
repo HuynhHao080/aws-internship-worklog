@@ -1,12 +1,18 @@
 ---
 title: "COST — official AWS rates"
-weight: 1
+weight: 3
 date: 2026-10-21
+menuTitle: "AWS costs"
+pre: " <b> 5.1.3. </b> "
 ---
 
 {{< project-navigation >}}
 
 ## Primary deployment estimate · 12 November 2026
+
+{{% notice warning %}}
+**Budget limits differ.** The owner's **planning ceiling is USD 50/month**. A direct `aws budgets describe-budgets` readback on 29 November 2026 found the **configured account budgets at USD 100** (`Monthly`, `My Monthly Cost Budget`), alongside RI and Saving Plans budgets. Account-wide budgets are not per-stack and do not cap spending. Report the two figures separately: **planning ceiling USD 50**, **configured budget USD 100, account-wide**.
+{{% /notice %}}
 
 **USD 7.10/month baseline and USD 11.97/month higher load.** This 30-day model uses assumed workloads and public rates before free allowances, credits and tax. Use these inputs for AWS Pricing Calculator and compare with CloudWatch after collecting real usage. Regional services use Singapore rates. CloudFront uses a Europe edge scenario for PriceClass_100. [AWS Price List API](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_pricing_GetProducts.html).
 
@@ -39,7 +45,7 @@ date: 2026-10-21
 
 - Lambda includes 20,000/40,000 API calls at 512 MiB. Assume 3 seconds for 1,000/2,000 AI calls and 0.25 seconds for the others. Add 43,200 recovery calls at 256 MiB × 0.15 seconds and 1,500/4,500 background calls at 512 MiB × 0.6 seconds. The recovery schedule stays constant. Durations are assumptions.
 - DynamoDB request units account for scans, transactions, indexes and retries. S3 storage includes PDFs, versions, quarantine, extracted text and web assets. Direct API/PDF egress is separate from CloudFront traffic. SQS includes polling and retries.
-- The deployed stack has nine alarms. The estimate includes one dashboard, log volume and SNS email deliveries. Recovery rule target invocations are included under Lambda. The USD 50 budget is an alert threshold. Taxes, paid support and workloads outside these scenarios are excluded.
+- The deployed stack has nine alarms. The estimate includes one dashboard, log volume and SNS email deliveries. Recovery rule target invocations are included under Lambda. Taxes, paid support and workloads outside these scenarios are excluded.
 - Enter the units above into [AWS Pricing Calculator](https://calculator.aws/). For unavailable model or OCR dimensions, add the two token rows and OCR row separately and check for double counting. [AWS Pricing Calculator cross-check](https://calculator.aws/#/estimate?id=edb8950a7263f4b391e23fb3565f807c70be5781) shows **USD 2.55/month** for two items: USD 2.25 for 1,800 Claude Haiku 5.5 Global requests and USD 0.30 for 200 Textract pages. Calculator requires whole numbers for requests/minute and hours/day. This entry uses 1 request/minute for 1 hour/day, with 8,000 input and 900 output tokens per request. The 24-item estimate above uses separate workload assumptions and still has no full Calculator export.
 
 Public sources for rows without a SKU are [CloudFront](https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/), [CloudWatch](https://aws.amazon.com/cloudwatch/pricing/), [SNS](https://aws.amazon.com/sns/faqs/) and [AWS Budgets](https://aws.amazon.com/aws-cost-management/aws-budgets/pricing/).

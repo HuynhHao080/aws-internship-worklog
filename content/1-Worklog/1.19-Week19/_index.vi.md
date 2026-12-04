@@ -1,32 +1,27 @@
 ---
-title: "Worklog Tuần 19"
+title: "Nhật ký Tuần 19"
+menuTitle: "Nhật ký Tuần 19"
 date: 2026-11-08
 weight: 19
 chapter: false
 pre: " <b> 1.19. </b> "
 ---
 
-### Mục tiêu tuần 19:
+### Mục tiêu Tuần 19:
 
-* Xây dựng pipeline data lake: Kinesis Data Firehose → S3 (Parquet) → Athena.
-* Triển khai truy vấn dữ liệu lịch sử và view aggregation.
-* Thiết lập chiến lược partitioning cho analytics tiết kiệm chi phí.
+- Đối chiếu bản phát hành PolicyOS AI với kết quả CI và các tệp đã kiểm tra trên AWS.
+- Kiểm tra chính sách nào được dùng làm nguồn tra cứu theo ngày hiệu lực và trạng thái công bố.
 
-### Các công việc cần triển khai trong tuần này:
+### Công việc trong tuần:
 
-| Thứ | Công việc | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu |
+| Thứ | **Nội dung công việc** | Ngày bắt đầu | Hoàn thành | Tài liệu tham khảo |
 | --- | --- | --- | --- | --- |
-| 2 | - Tạo Kinesis Data Firehose delivery stream: Kinesis → S3 <br> - Cấu hình chuyển đổi Parquet, nén GZIP, buffering 60s/64MB | 02/11/2026 | 02/11/2026 | <https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html> |
-| 3 | - Thiết kế S3 partitioning: s3://weather-data/year=YYYY/month=MM/day=DD/hour=HH/ <br> - Bật S3 Object Lock cho compliance (tùy chọn) | 03/11/2026 | 03/11/2026 | <https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html> |
-| 4 | - Tạo AWS Glue Database và Crawler cho dữ liệu Firehose <br> - Định nghĩa bảng Athena với partition projection để auto-discovery | 04/11/2026 | 04/11/2026 | <https://docs.aws.amazon.com/athena/latest/ug/partition-projection.html> |
-| 5 | - Xây dựng Athena view: daily_avg, hourly_max, device_health_summary <br> - Test query: xu hướng 30 ngày, phát hiện bất thường (temp > 40°C) | 05/11/2026 | 05/11/2026 | <https://docs.aws.amazon.com/athena/latest/ug/views.html> |
-| 6 | - Tích hợp Athena với QuickSight cho BI dashboard <br> - Tạo SPICE dataset với lịch refresh 1 giờ <br> - Viết tài liệu kiến trúc data lake và query pattern | 06/11/2026 | 06/11/2026 | <https://docs.aws.amazon.com/quicksight/latest/user/working-with-data-sources.html> |
+| 5 | **Phát hành và đối chiếu bản triển khai** <br> - Kiểm tra kết quả CI và xác nhận CloudFront đã làm mới bộ nhớ đệm sau khi cập nhật giao diện. <br> - Đối chiếu dấu kiểm tra của các tệp frontend và gói Lambda với bản đã kiểm tra. Hồ sơ mở rộng ngày 05/11 ghi nhận 37 tệp frontend và 6 gói Lambda khớp. <br><br> **Kiểm tra hiệu lực và cách ly bản nháp** <br> - Đối chiếu ngày bắt đầu và kết thúc theo giờ Việt Nam (UTC+7). Nguồn chưa đến ngày áp dụng, đã hết hạn hoặc có ngày không hợp lệ bị loại khỏi tra cứu. <br> - Kiểm tra việc lưu bản nháp không đổi bản đã công bố. Trước khi lưu câu trả lời, hệ thống kiểm tra lại nguồn được dẫn để phát hiện thay đổi. | 05/11/2026 | 05/11/2026 | [Hồ sơ phát hành và bàn giao]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}}) <br> [Kiểm tra hiệu lực chính sách]({{< relref "/5-Workshop/5.7-PolicyAssistant/PolicyValidity" >}}) |
 
-### Kết quả đạt được trong tuần 19:
+### Kết quả Tuần 19:
 
-* **PLANNED**: Deploy Firehose delivery stream với output Parquet lên S3.
-* **PLANNED**: Triển khai partitioning kiểu Hive cho tối ưu time-series.
-* **PLANNED**: Tạo bảng Glue Catalog với Athena partition projection.
-* **PLANNED**: Xây dựng view phân tích cho aggregation daily/hourly.
-* **PLANNED**: Kết nối QuickSight cho trực quan hóa business intelligence.
-* **TODO**: Implement data lifecycle policy (chuyển IA sau 30 ngày, Glacier sau 365).
+#### Thứ Năm (05/11/2026)
+
+- Đối chiếu kết quả CI, trạng thái làm mới CloudFront và hồ sơ 37 tệp frontend cùng 6 gói Lambda của bản mở rộng.
+- Kiểm tra ngày hiệu lực theo UTC+7 và xác nhận bản nháp riêng không đổi nguồn công bố mà khách đang tra cứu.
+- Hồ sơ ghi 16 ca API trên AWS đạt, tập trung vào quyền, tra cứu và lưu bản nháp.

@@ -6,79 +6,139 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-{{< project-navigation >}}
+# PolicyOS AI — Trợ lý tra cứu chính sách cho shop phụ kiện
+
+## 1. Tóm tắt đề xuất
+
+PolicyOS AI giúp khách tra cứu điều khoản đổi trả, bảo hành, giao hàng và thanh toán. Khi trả lời, ứng dụng đính kèm đoạn trích từ chính sách hoặc PDF để khách đối chiếu. Quản trị viên có thể soạn bản nháp, công bố chính sách và xử lý yêu cầu hỗ trợ.
+
+[Mở ứng dụng PolicyOS AI](https://djreo5eptvwk5.cloudfront.net/) · [Xem workshop cuối kỳ]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
+
+### 1.1. Mục tiêu và giá trị sử dụng
+
+- **Với khách hàng** Rút ngắn quá trình tìm điều khoản bằng cách đưa câu trả lời, đoạn trích và đường dẫn đến nguồn vào cùng một màn hình. Khách có thể mở trang gốc để xem điều kiện áp dụng và ngoại lệ.
+- **Với quản trị viên** Chuẩn bị thay đổi trong bản nháp, đối chiếu với bản đang công bố và chọn thời điểm áp dụng. Khi câu hỏi cần kiểm tra đơn hàng, nhân viên tiếp nhận yêu cầu có nội dung do khách xem lại trước khi gửi.
+- **Với người vận hành** Theo dõi lỗi, trạng thái tài liệu và mức sử dụng theo từng bước để biết nên kiểm tra giao diện, API, hàng đợi hay dịch vụ AI.
+
+## 2. Bài toán và phạm vi
+
+Shop thường nhận các câu hỏi lặp lại như “Đổi hàng trong bao lâu?” hoặc “Điều kiện bảo hành là gì?”. Khi câu trả lời không chỉ ra điều khoản, khách khó tự kiểm tra và dễ áp dụng nhầm nội dung đã hết hiệu lực.
+
+| Người dùng | Nhu cầu | Cách ứng dụng đáp ứng |
+| --- | --- | --- |
+| Khách hàng | Tìm câu trả lời và kiểm tra căn cứ | Chọn chính sách của shop hoặc PDF thuộc tài khoản, mở đoạn trích và trang nguồn. Khi thiếu căn cứ, có thể gửi yêu cầu để nhân viên xác minh thêm. |
+| Quản trị viên | Quản lý nội dung và hỗ trợ khách | Soạn bản nháp, công bố hoặc ngừng công bố, đặt ngày hiệu lực và theo dõi yêu cầu hỗ trợ. |
+
+Phạm vi hiện tại là một shop. Việc xác minh đơn hàng, phê duyệt bảo hành và xử lý hoàn tiền do nhân viên đảm nhiệm.
+
+### 2.1. Các tình huống sử dụng
+
+1. **Tra cứu chính sách chung.** Khách hỏi thời hạn đổi hàng. Ứng dụng chọn trong các chính sách đang công bố và còn hiệu lực, sau đó hiển thị điều khoản để khách tự đối chiếu.
+2. **Hỏi từ PDF riêng.** Khách tải tài liệu lên thư viện của mình, chờ xử lý rồi chọn **Chỉ PDF đã chọn**. Khi câu trả lời có nguồn, khách bấm vào dẫn nguồn để mở đúng trang và xem đoạn trích.
+3. **Cập nhật chính sách.** Quản trị viên soạn bản nháp và kiểm tra ngày bắt đầu, ngày kết thúc. Sau khi công bố, tài liệu chỉ đi vào truy hồi trong khoảng hiệu lực. Nếu cần dùng lại bản trước, quản trị viên khôi phục nội dung vào bản nháp để rà soát trước.
+4. **Yêu cầu nhân viên hỗ trợ.** Khi cần xác minh tình trạng đơn hoặc nguyên nhân hỏng, khách xem lại nội dung yêu cầu và đồng ý gửi. Nhân viên có thể nhận việc, phản hồi hoặc bàn giao cho người xử lý tiếp.
+
+### 2.2. Giả định và giới hạn
+
+Phương án được xây dựng cho một shop. Chính sách dùng khi trình bày cần có người phụ trách nội dung rà duyệt. Phạm vi bàn giao tập trung vào tài liệu, tra cứu và hỗ trợ trong ứng dụng. Đồng bộ đơn hàng, thanh toán, xác định quyền lợi bảo hành và tự hoàn tiền nằm ngoài phạm vi.
+
+## 3. Kiến trúc giải pháp
+
+### 3.1. Sơ đồ kiến trúc
+
+*Vị trí chèn sơ đồ kiến trúc PolicyOS AI.*
+
+### 3.2. Các lớp dịch vụ
+
+| Luồng | Dịch vụ và vai trò |
+| --- | --- |
+| Mở ứng dụng và đăng nhập | CloudFront phục vụ giao diện từ bucket S3 riêng qua OAC. Cognito xác thực tài khoản, API Gateway kiểm tra JWT và Lambda kiểm tra quyền nghiệp vụ. |
+| Tải và xử lý PDF | Trình duyệt tải PDF trực tiếp lên S3 qua biểu mẫu có chữ ký. DynamoDB theo dõi tài liệu và phiên bản. SQS chuyển tác vụ cho Lambda worker. Textract hỗ trợ nhận dạng văn bản trên bản scan đủ điều kiện. |
+| Hỏi đáp và dẫn nguồn | Ứng dụng xếp hạng các đoạn theo từ khóa trong phạm vi đã chọn. Ở chế độ AI, Amazon Bedrock tạo câu trả lời từ các đoạn được đưa vào. Ứng dụng kiểm tra nguồn trước khi lưu và liên kết tới trang PDF tương ứng. |
+| Giám sát và xử lý lỗi | CloudWatch ghi log và theo dõi chỉ số. SQS dùng hàng đợi lỗi để giữ tác vụ cần điều tra. EventBridge lên lịch kiểm tra tác vụ bị kẹt. |
+
+### 3.3. Luồng PDF từ tải lên đến dẫn nguồn
+
+1. **Tạo phiên tải.** Trình duyệt gửi yêu cầu tới API. Lambda gắn phiên tải với tài khoản đang đăng nhập và trả biểu mẫu tải có chữ ký. Trình duyệt dùng biểu mẫu để gửi PDF vào bucket tài liệu riêng.
+2. **Xác nhận phiên bản.** Sau khi tải xong, trình duyệt báo đã gửi tệp. API ghi nhận phiên bản đối tượng S3 cùng trạng thái tài liệu trong DynamoDB. DynamoDB Streams đưa thay đổi tới dispatcher, rồi dispatcher gửi việc vào SQS.
+3. **Xử lý nền.** Worker đọc đúng phiên bản PDF, trích văn bản theo trang và lưu kết quả để thư viện hiển thị. PDF scan đủ điều kiện có thể đi qua Textract. Tác vụ lỗi kéo dài được giữ trong hàng đợi lỗi. Lịch EventBridge kiểm tra việc bị kẹt để có thể khôi phục xử lý.
+4. **Chọn nguồn và trả lời.** Người dùng chọn chính sách chung, PDF riêng hoặc cả hai. Hệ thống ưu tiên các đoạn khớp từ khóa trong nguồn được phép. Ở chế độ AI, Bedrock dùng đoạn đã chọn để tạo câu trả lời. API đối chiếu các nguồn trước khi lưu lịch sử. Khi bấm nguồn PDF, ứng dụng mở trang sau khi kiểm tra quyền của tài khoản.
+
+### 3.4. Triển khai và vận hành
+
+AWS SAM mô tả hạ tầng ứng dụng để có thể kiểm tra template và build các Lambda cùng mã nguồn. Hồ sơ phát hành đối chiếu tệp giao diện và gói Lambda trước khi cập nhật bản công khai. Bản công khai và staging R3 có stack riêng. Backend và lưu trữ đặt ở Singapore. Hồ sơ workshop ghi nhận một lượt suy luận Bedrock dùng hồ sơ Global được xử lý ở vùng ngoài Singapore. [Hướng dẫn triển khai và kiểm thử]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
+
+## 4. Bảo mật và tiêu chí nghiệm thu
+
+- **Quyền truy cập PDF** Dùng tài khoản khác để kiểm tra tài liệu riêng bị từ chối. Backend đối chiếu danh tính từ JWT với chủ sở hữu đã lưu.
+- **Nguồn chính sách hợp lệ** Kiểm tra tra cứu chỉ dùng bản đã công bố và còn hiệu lực. Lưu bản nháp riêng để quản trị viên rà trước khi công bố.
+- **Câu trả lời kiểm tra được** Đối chiếu điều khoản, đoạn trích và số trang. Khi nguồn không đủ, ứng dụng cần báo thiếu căn cứ.
+
+Ngày **27/11/2026**, một câu hỏi AI trên bản công khai dẫn đúng **trang 2** của PDF chính sách 11 trang. Ngày 28/11, câu trả lời đã lưu mở được đoạn đánh dấu và toàn bộ trang nguồn. [Hồ sơ kiểm chứng]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
+
+### 4.1. Ca kiểm tra và dấu hiệu đạt
+
+| Ca kiểm tra | Dấu hiệu đạt | Căn cứ |
+| --- | --- | --- |
+| Đăng nhập và API | Người dùng quay về ứng dụng sau khi đăng nhập. Route hồ sơ trả `401` khi thiếu phiên. | Kiểm tra kết nối trong workshop. |
+| Cách ly tài liệu | Tài khoản A mở được PDF của mình. PDF của A không xuất hiện với B và truy cập trực tiếp bị từ chối. | Có ca kiểm thử theo quyền sở hữu. Cần xác nhận lại với hai tài khoản được cấp phép trên bản công khai. |
+| Tra cứu trong phạm vi | Chế độ chỉ dùng PDF đã chọn lấy nguồn từ tài liệu đó. Câu hỏi ngoài nội dung báo thiếu căn cứ. | Bài thực hành PDF mẫu và chế độ trích nguồn. |
+| Hiệu lực chính sách | Bản nháp, bản đã hết hạn hoặc chưa đến ngày áp dụng được loại khỏi nguồn tra cứu. | [Hồ sơ kiểm tra ngày hiệu lực]({{< relref "/5-Workshop/5.7-PolicyAssistant/PolicyValidity" >}}). |
+| Dẫn nguồn và lịch sử | Trang và đoạn trích khớp tài liệu. Câu trả lời đã lưu mở lại được nguồn. | Lượt xác nhận ngày 27–28/11. |
+
+Đợt 28–29/11 ghi **490 kiểm thử Python và 123 kiểm thử giao diện đạt trên máy**, cùng kết quả SAM build sáu hàm. Hồ sơ ghi 11 ca kiểm thử trực tiếp được bỏ qua trong đợt này.
+
+## 5. Dự toán chi phí
+
+Bảng dự toán ghi **7,10 USD/tháng ở tải cơ sở** và **11,97 USD/tháng ở tải tăng**, theo giả định 30 ngày trước ưu đãi và thuế. Các đầu vào gồm số người dùng, số lượt hỏi, lượng token, số trang OCR và dung lượng lưu trữ. Ngưỡng kế hoạch là **50 USD/tháng**. Hồ sơ ngày 29/11 ghi cấu hình cảnh báo cấp tài khoản là **100 USD/tháng**. [Bảng dự toán và giả định]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}})
+
+### 5.1. Giả định tính chi phí
+
+| Đầu vào trong 30 ngày | Tải cơ sở | Tải tăng |
+| --- | ---: | ---: |
+| Người dùng hoạt động | 50 | 150 |
+| PDF tải lên | 100 | 300 |
+| Trang qua OCR | 200 | 600 |
+| Lượt hỏi dùng AI | 1.000 | 2.000 |
+| Token trên mỗi lượt hỏi | 8.000 vào / 900 ra | 8.000 vào / 900 ra |
+
+Mô hình còn tính API, Lambda xử lý nền, hàng đợi, tệp và phiên bản lưu trên S3, DynamoDB, CloudFront, log và cảnh báo. Khi có số liệu dùng thật, đối chiếu riêng số trang OCR, lượt gọi mô hình và dung lượng log với các giả định trên. Cảnh báo ngân sách có thể đến trễ so với thời điểm phát sinh chi phí.
+
+## 6. Bàn giao và rủi ro
+
+| Hạng mục | Nội dung bàn giao |
+| --- | --- |
+| Ứng dụng và mã nguồn | Bản công khai, hướng dẫn tái lập và kiểm tra theo phạm vi từng bản phát hành. |
+| Workshop Việt–Anh | Thực hành tải PDF, hỏi đáp, mở nguồn, rà quyền truy cập và xử lý tình huống lỗi. |
+| Hồ sơ nghiệm thu | Báo cáo kiểm thử, bằng chứng dẫn nguồn đã lọc thông tin riêng và bảng dự toán. |
+
+Trước khi phục vụ khách thật, shop cần duyệt nội dung chính sách và xác nhận các tình huống vận hành còn mở, gồm PDF scan và cách ly tài liệu giữa hai tài khoản trên bản công khai.
+
+### 6.1. Các mốc dự án và chốt hồ sơ
+
+| Mốc | Nội dung |
+| --- | --- |
+| Tháng 10/2026 | Định hình phạm vi, luồng đăng nhập, quyền sở hữu và xử lý PDF. Nghiệm thu một câu hỏi mẫu trên AI Pilot, sau đó cập nhật quy trình quản trị bản nháp và công bố. |
+| Đầu tháng 11/2026 | Đối chiếu các bản phát hành qua CloudFront, kiểm tra chính sách theo ngày hiệu lực và rà luồng hỗ trợ, khôi phục bản nháp, hỏi tiếp từ lịch sử. |
+| 25–29/11/2026 | Kiểm tra staging R3, ghi bằng chứng dẫn nguồn PDF trên bản công khai và tổng hợp workshop Việt–Anh. |
+| 30/11/2026 | Hạn nộp hồ sơ. Đối chiếu nhật ký, workshop, sơ đồ, dự toán và bằng chứng trước khi nộp. |
+
+### 6.2. Rủi ro và cách xử lý
+
+| Rủi ro | Cách xử lý |
+| --- | --- |
+| Nguồn thay đổi hoặc không đủ để trả lời | Giới hạn truy hồi theo phạm vi, kiểm tra lại nguồn trước khi lưu và báo thiếu căn cứ khi cần. |
+| PDF xử lý chậm hoặc lỗi | Hiển thị trạng thái theo tài liệu, đối chiếu phiên bản S3 và kiểm tra hàng đợi lỗi để tìm bước bị kẹt. |
+| Hai quản trị viên sửa cùng lúc | Dùng mã phiên bản chỉnh sửa để từ chối thao tác dựa trên bản cũ. Tải lại nội dung trước khi lưu tiếp. |
+| Chi phí tăng khi thêm người dùng hoặc PDF scan | Theo dõi lượng dùng thực tế và ngưỡng cảnh báo trước khi tăng phạm vi. |
+
+[Hồ sơ nộp]({{< relref "/5-Workshop/5.7-PolicyAssistant/Submission" >}}) · [Tài liệu thiết kế chi tiết]({{< relref "/2-Proposal/CurrentSolution" >}}) · [Lịch sử đề xuất]({{< relref "/2-Proposal/History" >}})
+
+<details>
+<summary>Ghi chú đồng bộ hồ sơ</summary>
 
 <!-- policy-assistant-managed:begin -->
-## Bản chính — cập nhật tài liệu 06/11/2026
-
-**Model của bản chính:** Global Claude Haiku 5.5. Ứng dụng xếp hạng từ khóa trên văn bản PDF và chính sách. Các báo cáo kiểm thử có ngày bên dưới ghi lại từng bản đã nghiệm thu. [Bằng chứng chuyển model](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/haiku55-migration.md).
-
-**[Bộ hồ sơ nộp]({{< relref "/5-Workshop/5.7-PolicyAssistant/Submission" >}})**
-
-**Bản chính là [Policy Assistant](https://djreo5eptvwk5.cloudfront.net/). Các phần tháng 10 bên dưới là lịch sử của môi trường test khác.**
-
-- Đọc [đề xuất hiện tại]({{< relref "/2-Proposal/CurrentSolution" >}}) để xem bài toán, phạm vi, kiến trúc cần tự vẽ, kế hoạch chốt, đầu vào COST và rủi ro. [Chương bản chính]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}}) giữ danh mục và bằng chứng qua từng release.
-- Đã có đăng ký công khai, PDF riêng/text/OCR, hỏi đáp có nguồn, lịch sử, draft/publish/hiệu lực chính sách, thông tin shop, đánh giá tổng hợp và hỗ trợ có consent. [Phối hợp hỗ trợ]({{< relref "/5-Workshop/5.7-PolicyAssistant/SupportTeam" >}}) bổ sung nhận việc/bàn giao/ghi chú nội bộ; không tự tạo quyền nhân viên hạn chế hoặc quyền đọc PDF khách.
-- Snapshot runtime gần nhất: **322 Python đạt, 11 live bỏ qua; 67 frontend đạt; 20 HTTP checks đạt**, ba tài khoản QA và yêu cầu thử đã dọn. 40 tệp frontend và 6 Lambda khớp artifact. Timestamp UTC 05/11 tương ứng 06/11 Việt Nam; không phải lần chạy mới khi mở trang. Không gọi model/PDF/OCR/email trong đợt HTTP này. [Báo cáo](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/support-team-verification.md), [CI ứng dụng](https://github.com/HuynhHao080/aws-policy-assistant/actions/runs/42072920395).
-- Nội dung shop vẫn **DEMO**; còn chờ chính sách thật được phê duyệt, browser/accuracy/tải/restore/email theo phạm vi. Budget 50 USD chỉ cảnh báo; dự toán 6,63 USD/budget 20 USD bên dưới thuộc môi trường cũ, không dùng làm giá bản hiện tại.
-- Ba blog đã đăng, minh chứng office/sự kiện, sơ đồ tự vẽ, Pricing Calculator và video còn chờ evidence cá nhân. Bản thảo kỹ thuật không phải bài đã đăng. Không sửa ngày thực tập, daily worklog hoặc tạo ảnh/điểm thay sinh viên.
-
-Nội dung có AI hỗ trợ; sinh viên phải tự rà soát, thực hiện và giải thích. Kết quả DOM không phải visual browser; artifact/CI không phải accuracy hoặc SLA. Giữ nguyên mọi FAIL/PASS và ảnh lịch sử đúng môi trường.
-
-### Tài liệu lịch sử bên dưới
+[Hồ sơ từng bản phát hành]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}})
 <!-- policy-assistant-managed:end -->
 
-## Hiện trạng đã xác minh — 23/10/2026
-
-**B4 API/SDK: 19 PASS; B5 browser: FAIL lịch sử; B5-R7 browser: 10 PASS. GO demo test trong phạm vi đã nghiệm thu; NO-GO production.** B4 còn một ca browser NOT_RUN tại thời điểm B4; B5-R7 là đợt browser riêng, không sửa kết quả lịch sử thành PASS.
-
-Legacy Cognito identity đã **disabled và global sign-out (D3-A)**. Không đổi mật khẩu trong containment; không khẳng định mọi JWT kiểm offline hết hiệu lực tức thì hoặc đã loại trừ truy cập trái phép. **D11 đã publish lịch sử ứng dụng sanitized; CI đầu tiên FAIL**. **D15 đã publish bản sửa test CI: [GitHub Actions 19/19 steps PASS](https://github.com/HuynhHao080/aws-policy-assistant/actions/runs/39901988136), 0 FAIL/0 SKIPPED**. Đây là 19 bước CI, khác 19 ca AWS API/SDK B4. [Run FAIL D11](https://github.com/HuynhHao080/aws-policy-assistant/actions/runs/39899173855) vẫn là bằng chứng lịch sử; D17 chỉ sửa tài liệu, không deploy hoặc chạy lại AWS E2E.
-
-Ứng dụng demo test: [https://d3ataim7dfsl7t.cloudfront.net/](https://d3ataim7dfsl7t.cloudfront.net/). Source public hiện tại: [a044936](https://github.com/HuynhHao080/aws-policy-assistant/tree/a04493682a417761f534954a1f8d38cc75d8a87b). Source/CI mới không đồng nghĩa một lần triển khai AWS mới; API dùng artifact sửa regional virtual-hosted S3 từ B5-R6, Worker/Recovery giữ artifact cũ. Không mở rộng IAM/CSP/CORS. Local/mocked screenshots vẫn phải ghi đúng nhãn.
-
-Budget thực tế **20 USD/tháng toàn account** (Actual 80% = 16 USD, Actual 100% và Forecasted 100% = 20 USD); **Budget test 10 USD theo tag: PENDING**. Budget không phải hard spending cap, không tự dừng tài nguyên; email delivery chưa có bằng chứng. Dự toán test khoảng 6,6306 USD/tháng là mô hình tải giả định, không phải hóa đơn hoặc forecast AWS hiện tại.
-
-AWS test stack vẫn duy trì, **chưa cleanup; chủ dự án chưa phê duyệt ngày kết thúc demo/cleanup**. Snapshot C0 ghi 45 resources/4 Retain, khoảng 1 diagnostic message trong DLQ/ALARM và SNS topic 0 subscriptions; đây không phải số liệu AWS được đọc mới hôm nay. Retain có thể tiếp tục tính phí. Chưa production-ready.
-
-Evidence public: [B4](https://github.com/HuynhHao080/aws-policy-assistant/blob/a04493682a417761f534954a1f8d38cc75d8a87b/docs/aws-test-e2e-b4-result.md), [B5-R7](https://github.com/HuynhHao080/aws-policy-assistant/blob/a04493682a417761f534954a1f8d38cc75d8a87b/docs/aws-browser-b5r7-result.md), [C0](https://github.com/HuynhHao080/aws-policy-assistant/blob/a04493682a417761f534954a1f8d38cc75d8a87b/docs/cleanup-c0-inventory-and-acceptance.md). Containment dùng hồ sơ D3-A đã lọc thông tin; không đưa username, mật khẩu hoặc token vào site. Git rewrite không xóa được các clones/caches cũ. Sơ đồ kiến trúc và minh chứng chuyên cần vẫn cần chính sinh viên xác nhận, không tạo minh chứng thay thế.
-
-### Các snapshot cũ — lịch sử, không phải trạng thái hiện tại
-
-Các đoạn pending/not-deployed/browser-incomplete hoặc yêu cầu security/publication cũ dưới đây là kế hoạch/snapshot trước các đợt tương ứng. Dùng phần hiện trạng phía trên khi báo cáo; giữ nguyên B5 FAIL lịch sử. Website Worklog chưa được publish trong D17.
-
-# Policy Assistant — đề xuất hoàn thiện MVP
-
-## Bài toán và trạng thái
-
-Xây dựng ứng dụng tra cứu chính sách và tiếp nhận PDF có phân quyền, có bằng chứng kiểm thử cho FCAJ. Mã local hiện có policy lookup/search, Cognito JWT, document API, S3 versioning, SQS worker, DynamoDB metadata, frontend và CI kiểm thử. Sửa đổi chưa push hoặc triển khai. Xem mục **Policy Assistant** để đọc bằng chứng và giới hạn cập nhật.
-
-## Giải pháp và ưu tiên
-
-Giữ kiến trúc SAM: HTTP API, Lambda Python 3.12, Cognito, hai bảng DynamoDB, S3 private versioned, SQS/DLQ và CloudWatch. Gắn upload session với JWT sub, chốt version S3 và xác minh byte PDF/SHA-256. Không coi `processed` là OCR hoặc trích xuất nội dung.
-
-1. Bảo mật: chủ sở hữu, credential trong lịch sử Git, kiểm tra đầu vào.
-2. Tính đúng đắn: retry, idempotency, version và cursor.
-3. Demo: polling, HTTP lỗi, tải file và đối chiếu hash.
-4. Evidence: tests và build/lint local; tách kiểm chứng AWS thật sau khi được phép.
-5. Hồ sơ: tài liệu khớp code, nhật ký có bằng chứng và kịch bản trình bày.
-
-## Tiêu chí nghiệm thu
-
-Tests backend/frontend/browser và build/lint pass trong môi trường được ghi nhận. Sau khi được phép triển khai, kiểm chứng JWT, phân quyền hai người dùng, CORS, worker/DLQ và SHA-256 trên AWS. Tài liệu ghi đúng commit/ngày/môi trường, không có bí mật hoặc số liệu bịa đặt. Ghi rõ giới hạn Scan, enqueue không transactional, pending khi lỗi kéo dài, retention và hosting local.
-
-## AI/RAG và ngân sách
-
-Bedrock, embeddings, semantic search và câu trả lời có trích dẫn chưa triển khai; chỉ xem xét sau khi có nhu cầu, quyền truy cập, dataset đánh giá và ngân sách. Đã bổ sung kịch bản giả định có thông số công khai: 6,6306 USD/tháng trước ưu đãi, giá AWS kiểm 21/10/2026; xem COST trong Workshop 5.7. Chưa phải lượng dùng đo thật hoặc estimate Calculator đã tạo. Nhật ký IoT và workshop S3/VPC Endpoint là nội dung độc lập, không tự coi là kết quả Policy Assistant.
-
-## Sản phẩm bàn giao MVP v1
-
-Ứng dụng có đăng nhập trực tiếp, thư viện tài liệu, upload/worker/download có hash và trạng thái lỗi, recovery theo lịch, demo full-stack offline, công cụ nghiệm thu/đóng gói và cấu hình hosting HTTPS. Mã và bằng chứng local đã được bổ sung; CloudFront/Cognito/IAM/DLQ vẫn cần kiểm chứng trên AWS sau khi được phép. Xem mục Policy Assistant và runbook ứng dụng để biết giới hạn và cách nâng cấp hai GSI trên bảng cũ.
-
-
-## Phạm vi, thời gian và rủi ro
-
-Phạm vi chốt: policy lookup/search, login và thư viện PDF riêng có xác minh byte/hash; không AI/OCR hoặc tự đăng ký public. Tiêu chí demo gồm luồng thành công, từ chối user khác, không báo thành công khi timeout/hash sai và xử lý lỗi SQS rõ ràng.
-
-Timeline bên dưới là kế hoạch tổ chức 12 tuần để sinh viên đối chiếu, **không ghi thành đã thực hiện trong quá khứ**: tuần 1–2 xác nhận bài toán/tài khoản/ngân sách; 3–4 catalogue/API/IaC; 5–6 identity/ownership/upload; 7–8 worker/version/recovery; 9–10 UI/test/monitoring; 11 chuẩn bị demo AWS sau duyệt; 12 tự vẽ kiến trúc, đối soát nhật ký/blog/minh chứng và luyện trình bày. Ngày thực tế cần sinh viên xác nhận.
-
-Rủi ro: credentials cũ chưa thu hồi; AWS chưa nghiệm thu; GSI cũ cần hai bước; client cache cần phối hợp POST rollout; Scan/retained version tăng phí; DLQ/database outage cần operator; thiếu minh chứng làm mất điểm dù code tốt. Có cost model khoảng 6,6306 USD/tháng gross, stress 10× khoảng 34,7081 USD; không tự thêm VPC/NAT/AI. Tự vẽ kiến trúc theo worksheet, không nộp sơ đồ AI làm thiết kế của sinh viên.
+</details>

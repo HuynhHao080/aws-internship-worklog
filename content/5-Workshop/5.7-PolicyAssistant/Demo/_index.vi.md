@@ -1,7 +1,9 @@
 ---
 title: "Demo — 5 đến 7 phút"
 date: 2026-10-21
-weight: 3
+weight: 4
+menuTitle: "Demo"
+pre: " <b> 5.1.4. </b> "
 ---
 
 <!-- policy-assistant-managed:begin -->
