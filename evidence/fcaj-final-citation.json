@@ -1,0 +1,27 @@
+{
+  "owner_submitted_ai_request": {
+    "verified_at_utc": "2026-11-27T11:31:31.134577+00:00",
+    "user_submitted": true,
+    "ai_mode": true,
+    "answer_received": true,
+    "answer_matches_source_clause": true,
+    "citation_count": 1,
+    "pdf_page": 2,
+    "pdf_pages": 11,
+    "recent_cloud_api_post_ask_200": true,
+    "latest_api_post_ask_200_at_utc": "2026-11-27T11:30:32.552000+00:00"
+  },
+  "saved_answer_browser_check": {
+    "verified_at_utc": "2026-11-28T14:25:35.5217506Z",
+    "bundle": "app-HX67CEJJ.js",
+    "signed_in": true,
+    "saved_ai_answer_loaded": true,
+    "submitted_new_ai_question": false,
+    "source_page": 2,
+    "pages": 11,
+    "exact_question_marker_sentence_highlighted": true,
+    "full_excerpt_expands": true,
+    "full_page_expands_with_highlight": true,
+    "frontend_tests_passed": 123
+  }
+}
