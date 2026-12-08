@@ -8,6 +8,8 @@ pre: " <b> 5.1.1. </b> "
 
 {{< project-navigation >}}
 
+**Final handover · 8 December 2026 ICT.** R7-RC2 was deployed with partial production acceptance. For a review without additional cloud requests, show the public guest view from the recorded smoke evidence and replay the historical R6 synthetic examples F1 (30 days, page 1) and C1 (seven business days, page 2). Use the hands-on steps only with a separately authorized environment and synthetic documents. The one-page download below is practice material, separate from the three-page acceptance fixture.
+
 ## 1. Overview
 
 **Allow about 20 minutes.** You will act as a customer of an accessories shop, upload a warranty policy and answer a question by finding the relevant clause in the PDF. By the end, you can show the clause and page, confirm which document was searched, and explain what the app does when it cannot find support for an answer.
@@ -46,7 +48,7 @@ You can demonstrate the core flow after completing the lookup stage. Read the ev
 | Ask and cite | The app ranks passages in the selected scope. In AI mode, Lambda sends selected passages to Bedrock and validates the citations before saving the answer. Open a citation to read the PDF page your account is authorized to see. |
 | Observe | CloudWatch collects logs and metrics, and SNS carries alerts. The dispatcher and worker flows have separate dead-letter queues so operators can tell dispatch failures from processing failures. |
 
-The verified public stack is `policy-assistant` in `ap-southeast-1`, with the R6 API Lambda and five QUEST 15 functions, 68 resources and 57 routes. Cognito JWTs protect 56 routes. The public route is `GET /health`. The exercises use the public app and its Cognito accounts. R3 staging uses a separate stack.
+The 8 December 2026 ICT deployment record shows stack `policy-assistant` in `ap-southeast-1` with the RC2 API and Worker, four QUEST 15 functions, 68 unchanged physical resource identities, 57 routes and 57 integrations. Cognito JWT protects 56 routes, including the strict submit route. `GET /health` is public. Scheduled recovery runs on a one-minute rule. R3 staging is a separate stack.
 
 {{% notice warning %}}
 **Bedrock can process requests outside Singapore.** The app calls `global.anthropic.claude-haiku-5-5` from Singapore. CloudTrail Event History recorded `inferenceRegion = eu-west-1` for one application `Converse` call at **18:30:32 ICT on 27 November 2026**. The global profile can select a commercial AWS Region that supports the model for each request. [AWS cross-Region inference documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html).
@@ -157,6 +159,8 @@ The project uses **USD 50/month** as its planning ceiling. Before a paid exercis
 
 ## 8. Cleanup
 
+The unexecuted API acceptance plan reserved an estimated USD 2. It incurred no campaign charge. Keep all AWS detection, inference and destructive cleanup separate from the presentation. If a future exercise is approved, verify terminal document and account deletion and absence of versions or delete markers for the tested prefixes. Review actual billing separately.
+
 When cleanup is approved, open **Tài liệu của tôi**, confirm the sample PDF's filename and choose **Xóa** (Delete) on its row. In **Lịch sử hỏi đáp**, you can remove the practice answer using **Xóa cuộc hỏi đáp** (Delete conversation). For an isolated environment, inventory the exact stack, retained or versioned S3 objects, DynamoDB tables, log groups, queues, alarms, artifacts and DNS before preparing a cleanup plan. Apply data retention and backup rules and recheck billing after any separately approved cleanup. Preserve the public evaluation URL and its storage during review.
 
 After the sample disappears from your library, sign out and confirm that navigating back does not display your private workspace. The library is a user-facing check. Separate cleanup evidence verifies terminal deletion, S3 versions and disposable account removal.
@@ -168,10 +172,11 @@ After the sample disappears from your library, sign out and confirm that navigat
 | 27 November 2026 | The project owner submitted one AI question on AWS against an authorized real policy PDF | The API returned HTTP 200 and one correct citation to page 2 of an 11-page PDF. |
 | 28 November 2026 | The signed-in user reopened the saved answer | The matching sentence was highlighted. Both the full excerpt and full page could be expanded without another AI request. |
 | 28–29 November 2026 | Local application checks | The report recorded 490 Python tests passed, 11 live cases skipped and 123 frontend tests passed. SAM built all six functions. |
-| R6 handover | Offline regression | The recorded milestone had 554 backend passes and one expected E2 failure. Clean R6 had 542 backend passes. Frontend 128, QA 179 and Chromium with mocked services 11 passed. Golden RAG met 13/13 gates. |
-| R6 handover | Live document and answer acceptance | Profile A passed live text-PDF ingestion. Profile B closed at 11/13 verified PASS: F1–F4, C1–C3, E1, X1, I1 and I2. E2 remains a confirmed grounding defect. X2 failed the final attribution and supporting-citation check. The exact model error remains unconfirmed. |
-| R6 handover | English and Vietnamese OCR | Textract and API text extraction passed both pages of the improved 300 DPI English scan. The original 150 DPI fixture missed both page checks. O1 failed answer-level acceptance and O2 was not executed. Vietnamese OCR was an exploratory miss. |
-| R6 handover | Browser and cleanup | The full authenticated browser workflow on production remains unverified. Normal frontend upload was not fully verified in authenticated production E2E. All eight recent campaign cleanups were verified. All 56 evidence files were preserved. |
+| R6 historical | Live document and answer acceptance | Profile A passed. Profile B verified 11/13. E2 failed grounding and X2 failed final attribution; the precise X2 model error was not established. I1/I2 passed and all eight completed campaign cleanups were verified. |
+| R6 historical | OCR | The 300-DPI English fixture passed text extraction on both pages. O1 failed the answer gate, O2 was unexecuted and Vietnamese OCR missed in exploratory testing. |
+| R7-RC2 · 8 December 2026 ICT | Deployment and public smoke | API and Worker updated, 68/68 physical resource identities preserved. CloudFront publication and invalidation completed. Public GETs passed 12/12 and health returned HTTP 200 with `status=healthy`. |
+| R7-RC2 · offline | Regression and mock acceptance | Backend 637 PASS / 11 live SKIP; frontend 138 PASS; Golden RAG 13/13; integrated QA 250 PASS; final focused QA 28 PASS. The integrated mock counted 119 submissions, six synthetic answers and terminal cleanup for four documents and two accounts. Suites may overlap. |
+| R7-RC2 · production acceptance | Partial | E2, X2, O1, O2, F1 and C1 were not accepted live on RC2. The API-only runner was blocked by scope and recovery limits. Authenticated browser and ordinary UI upload remain unverified. Runtime delivery through both DLQs, scheduled recovery execution and SNS email delivery remain unverified. |
 
 **Handover ready. Production acceptance is partial.** Live runs established AWS document processing, access isolation and page-level OCR extraction under the tested conditions. Answer correctness and supporting citations have separate acceptance checks. Earlier browser evidence covers opening a saved citation.
 
