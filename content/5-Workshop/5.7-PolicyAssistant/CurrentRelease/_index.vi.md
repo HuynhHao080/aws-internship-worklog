@@ -8,6 +8,12 @@ pre: " <b> 5.1.2. </b> "
 
 {{< project-navigation >}}
 
+## Bàn giao cuối R7-RC2 · 08/12/2026 ICT
+
+**Đã triển khai, nghiệm thu production một phần.** API và Worker RC2 đã lên stack public. Public smoke đạt 12/12 và health healthy. [Workshop cuối]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) ghi triển khai, test ngoại tuyến và trình bày bằng F1/C1 lịch sử. Profile B R6 giữ 11/13. Sáu ca API RC2, browser có đăng nhập và upload UI thông thường chưa nghiệm thu live. Hồ sơ nộp cục bộ có bộ SS1 gốc và báo cáo bổ sung as-built.
+
+Các phần bên dưới giữ ngày và bằng chứng của bản phát hành trước.
+
 
 **Xem văn bản PDF.** Trong thư viện chọn **Xem văn bản**, hoặc mở trích dẫn để tới đúng trang. Có thể tìm không dấu, tô kết quả, nhảy trang và tải TXT. API thật đã qua chín ca với PDF hai trang giả lập và tài khoản thử đã dọn. [Bằng chứng](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/pdf-text-verification.md).
 
@@ -63,7 +69,7 @@ Frontend S3 private qua CloudFront HTTPS; Cognito cấp identity, API Gateway ki
 
 Stack, lưu trữ và OCR ở Singapore. Global Claude Haiku 5.5 có thể xử lý câu hỏi và đoạn trích ở các vùng AWS khác.
 
-**Sơ đồ cuối cùng vẫn chưa có.** Sinh viên tự thiết kế/vẽ với [icon AWS chính thức](https://aws.amazon.com/architecture/icons/), đánh dấu trust boundary, dữ liệu riêng/chung, sync/async, retry/DLQ và liên vùng. Mỗi mũi tên cần tự giải thích payload, quyền và xử lý lỗi; không nộp worksheet AI làm sơ đồ tự thiết kế.
+**Ghi chú lịch sử tháng 11.** Sơ đồ SS1 gốc hiện có trong bộ nộp cuối. Phần sau giữ checklist thiết kế của mốc trước. Sinh viên tự thiết kế/vẽ với [icon AWS chính thức](https://aws.amazon.com/architecture/icons/), đánh dấu trust boundary, dữ liệu riêng/chung, sync/async, retry/DLQ và liên vùng. Mỗi mũi tên cần tự giải thích payload, quyền và xử lý lỗi; không nộp worksheet AI làm sơ đồ tự thiết kế.
 
 ## Kiểm chứng đã ghi nhận — không phải chạy mới khi build worklog
 

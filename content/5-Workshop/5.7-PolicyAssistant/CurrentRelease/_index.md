@@ -8,6 +8,12 @@ pre: " <b> 5.1.2. </b> "
 
 {{< project-navigation >}}
 
+## Final R7-RC2 handover · 8 December 2026 ICT
+
+**Deployed with partial production acceptance.** API and Worker RC2 were deployed to the public stack. Public smoke passed 12/12 and health was healthy. The [final workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) records the deployment, offline verification and demonstration using historical F1/C1. R6 Profile B remains 11/13. The final RC2 six-case API campaign, authenticated browser and ordinary UI upload have no live acceptance. The current SS1 originals and supplementary as-built report are in the local submission package.
+
+The sections below retain their original release dates and describe earlier evidence.
+
 
 **PDF text reader.** Open extracted text from the library or jump directly from a citation. Find terms without accents, highlight matches, jump to a page and download TXT. Nine live API checks passed with a synthetic two-page PDF, and the test account was removed. [Verification](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/pdf-text-verification.md).
 
@@ -63,7 +69,7 @@ A private frontend S3 origin is served through CloudFront HTTPS. Cognito supplie
 
 Storage and OCR are in Singapore. Global Claude Haiku 5.5 may process questions and excerpts in other AWS Regions.
 
-**The final diagram is still missing.** Personally design/draw it with [official AWS icons](https://aws.amazon.com/architecture/icons/). Mark trust boundaries, private/shared data, synchronous/asynchronous calls, retries/DLQs and cross-region excerpts. Explain payload, authorization and failure handling for each arrow. An AI worksheet is not a student-designed final architecture.
+**Historical November note.** The authoritative SS1 diagram is now in the final submission. The original design checklist follows. Personally design/draw it with [official AWS icons](https://aws.amazon.com/architecture/icons/). Mark trust boundaries, private/shared data, synchronous/asynchronous calls, retries/DLQs and cross-region excerpts. Explain payload, authorization and failure handling for each arrow. An AI worksheet is not a student-designed final architecture.
 
 ## Recorded verification — not rerun by building this worklog
 

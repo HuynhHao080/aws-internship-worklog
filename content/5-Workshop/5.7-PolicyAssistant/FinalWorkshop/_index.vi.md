@@ -8,6 +8,8 @@ pre: " <b> 5.1.1. </b> "
 
 {{< project-navigation >}}
 
+**Bàn giao cuối · 08/12/2026 ICT.** R7-RC2 đã triển khai và nghiệm thu production một phần. Để trình bày mà không phát sinh lượt gọi cloud, dùng bằng chứng public smoke của màn hình khách và trình chiếu ca tổng hợp R6 F1 (30 ngày, trang 1), C1 (7 ngày làm việc, trang 2). Chỉ thực hành các bước tương tác trong môi trường được duyệt riêng và dùng tài liệu tổng hợp. Bản tải một trang dưới đây là tài liệu thực hành, khác với fixture nghiệm thu ba trang.
+
 ## 1. Tổng quan
 
 **Thời lượng khoảng 20 phút.** Bạn sẽ đóng vai khách hàng của một cửa hàng phụ kiện, tải lên một chính sách bảo hành và trả lời câu hỏi bằng điều khoản trong PDF. Khi kết thúc, bạn có thể chỉ ra câu quy định, số trang, phạm vi tài liệu đã chọn và cách ứng dụng xử lý khi thiếu căn cứ.
@@ -46,7 +48,7 @@ Bạn có thể dừng sau chặng tra cứu để trình bày luồng chính. K
 | Hỏi và mở nguồn | Ứng dụng xếp hạng các đoạn trong phạm vi đã chọn. Ở chế độ AI, Lambda gửi đoạn đã chọn cho Bedrock và kiểm tra nguồn trong câu trả lời trước khi lưu. Bấm dẫn nguồn để mở đúng trang PDF theo quyền tài khoản. |
 | Giám sát | CloudWatch theo dõi log và chỉ số, SNS chuyển cảnh báo. Luồng dispatcher và hàng đợi worker có hàng đợi lỗi riêng để phân biệt lỗi chuyển việc và lỗi xử lý. |
 
-Stack công khai đã xác minh là `policy-assistant` tại `ap-southeast-1`, gồm Lambda API R6, năm hàm QUEST 15, 68 tài nguyên và 57 route. Cognito JWT bảo vệ 56 route. Route công khai là `GET /health`. Các bài thực hành dùng ứng dụng và tài khoản Cognito của bản công khai. R3 staging dùng stack riêng.
+Biên bản ngày 08/12/2026 ICT ghi stack `policy-assistant` tại `ap-southeast-1` có API và Worker RC2, bốn hàm QUEST 15, 68 định danh tài nguyên giữ nguyên, 57 route và 57 integration. Cognito JWT bảo vệ 56 route, gồm strict submit. `GET /health` công khai. Rule recovery được cấu hình mỗi phút. R3 staging dùng stack riêng.
 
 {{% notice warning %}}
 **Bedrock có thể xử lý câu hỏi ngoài Singapore.** Ứng dụng gọi `global.anthropic.claude-haiku-5-5` từ Singapore. CloudTrail Event History ghi nhận `inferenceRegion = eu-west-1` cho một lượt `Converse` của ứng dụng lúc **18:30:32 ngày 27/11/2026 (giờ Việt Nam)**. Global profile chọn vùng AWS thương mại có hỗ trợ mô hình cho mỗi lượt. [Tài liệu AWS về suy luận đa vùng](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html).
@@ -155,6 +157,8 @@ Một ví dụ ghi nhận có thể gồm thời điểm, PDF mẫu một trang,
 
 ## 8. Dọn tài nguyên
 
+Chiến dịch API chưa chạy có dự trù USD 2, không phát sinh chi phí từ chiến dịch đó. Tách mọi lượt OCR, inference và xóa tài nguyên AWS khỏi phần trình bày. Khi có bài thực hành được duyệt sau này, xác minh document và account đã xóa ở trạng thái cuối, cùng version hoặc delete marker đã hết ở các prefix được thử. Đối chiếu hóa đơn thực tế riêng.
+
 Khi đã đối chiếu xong và được phép dọn, mở **Tài liệu của tôi**, kiểm tra đúng tên PDF mẫu và chọn **Xóa** trên hàng của tệp. Có thể xóa riêng lượt hỏi thực hành trong **Lịch sử hỏi đáp** bằng **Xóa cuộc hỏi đáp**. Với môi trường riêng, kiểm kê chính xác stack, đối tượng S3 giữ lại hoặc có phiên bản, bảng DynamoDB, log, hàng đợi, cảnh báo, artifact và DNS trước khi lập phương án dọn. Áp dụng yêu cầu sao lưu và lưu giữ, rồi kiểm tra hóa đơn sau khi có duyệt riêng. Giữ URL công khai và kho dữ liệu phục vụ chấm điểm.
 
 Khi PDF mẫu biến mất khỏi thư viện, đăng xuất và kiểm tra thao tác quay lại không hiển thị dữ liệu riêng. Đây là bước kiểm tra trên giao diện. Bằng chứng cleanup riêng xác minh trạng thái xóa cuối, phiên bản S3 và việc xóa tài khoản thử.
@@ -166,10 +170,11 @@ Khi PDF mẫu biến mất khỏi thư viện, đăng xuất và kiểm tra thao
 | 27/11/2026 | Chủ dự án gửi một câu hỏi AI trên AWS bằng một PDF chính sách thật đã được phép dùng | API trả HTTP 200, có một dẫn nguồn đúng trang 2 của PDF 11 trang. |
 | 28/11/2026 | Mở lại câu trả lời đã lưu bằng phiên đăng nhập | Câu khớp được đánh dấu. Có thể mở cả đoạn trích và toàn bộ trang mà không gửi lượt hỏi AI mới. |
 | 28–29/11/2026 | Kiểm thử ứng dụng trên máy | Báo cáo ghi 490 kiểm thử Python đạt, 11 ca live bỏ qua và 123 kiểm thử giao diện đạt. SAM build thành công 6 hàm. |
-| Bàn giao R6 | Hồi quy ngoại tuyến | Mốc đã ghi nhận có 554 ca backend đạt và một ca E2 thất bại dự kiến. Riêng bản R6 sạch có 542 ca backend đạt. Frontend 128, QA 179 và Chromium với dịch vụ mô phỏng 11 ca đạt. Golden RAG đạt 13/13 cổng. |
-| Bàn giao R6 | Nghiệm thu tài liệu và câu trả lời | Profile A đạt xử lý PDF có lớp chữ trên production. Profile B chốt 11/13 ca đã xác minh đạt, gồm F1–F4, C1–C3, E1, X1, I1 và I2. E2 là lỗi trả lời thiếu căn cứ đã xác nhận. X2 không đạt kiểm tra gán điều khoản cho đúng nguồn và đoạn dẫn hỗ trợ. Chưa xác định lỗi cụ thể của mô hình. |
-| Bàn giao R6 | OCR tiếng Anh và tiếng Việt | Textract và API trích xuất đạt cả hai trang của bản quét tiếng Anh cải tiến ở 300 DPI. Bản gốc 150 DPI không đạt kiểm tra hai trang. O1 không đạt nghiệm thu câu trả lời, O2 chưa chạy. OCR tiếng Việt không đạt trên mẫu thăm dò. |
-| Bàn giao R6 | Trình duyệt và dọn dẹp | Chưa xác minh toàn bộ luồng trình duyệt có đăng nhập trên production. Luồng tải PDF qua giao diện thông thường chưa được xác minh đầy đủ trong lượt E2E có đăng nhập trên production. Đã xác minh dọn dẹp cả tám chiến dịch gần nhất. Giữ nguyên toàn bộ 56 tệp bằng chứng. |
+| R6 lịch sử | Nghiệm thu tài liệu và câu trả lời | Profile A đạt. Profile B xác minh 11/13. E2 lỗi grounding và X2 trượt quy nguồn cuối, chưa xác định lỗi cụ thể của mô hình ở X2. I1/I2 đạt và tám chiến dịch đã xác minh dọn dẹp. |
+| R6 lịch sử | OCR | Fixture Anh 300 DPI đạt trích xuất cả hai trang. O1 trượt mức câu trả lời, O2 chưa chạy và mẫu tiếng Việt không đạt ở mức thăm dò. |
+| R7-RC2 · 08/12/2026 ICT | Triển khai và public smoke | API và Worker cập nhật, giữ 68/68 định danh tài nguyên. CloudFront phát hành và invalidation hoàn tất. Public GET đạt 12/12, health HTTP 200 với `status=healthy`. |
+| R7-RC2 · offline | Hồi quy và mô phỏng | Backend 637 PASS / 11 SKIP live, frontend 138 PASS, Golden RAG 13/13, QA tích hợp 250 PASS, QA tập trung 28 PASS. Mock có 119 lượt gửi, sáu câu trả lời tổng hợp và cleanup terminal bốn PDF, hai tài khoản. Các bộ test có thể chồng lấn. |
+| R7-RC2 · nghiệm thu production | Một phần | E2, X2, O1, O2, F1 và C1 chưa nghiệm thu live trên RC2. Campaign API-only đóng do giới hạn runner và phục hồi. Browser có đăng nhập và upload UI thông thường chưa xác minh. Chưa xác minh vận hành hai DLQ, lượt recovery theo lịch và nhận email SNS. |
 
 **Sẵn sàng bàn giao. Nghiệm thu production đạt một phần.** Các lượt chạy live đã xác minh tích hợp xử lý tài liệu trên AWS, cách ly quyền truy cập và trích xuất OCR theo trang trong phạm vi đã thử. Độ chính xác câu trả lời và điều khoản hỗ trợ có tiêu chí nghiệm thu riêng. Bằng chứng trình duyệt trước đó xác minh việc mở dẫn nguồn của một câu trả lời đã lưu.
 
