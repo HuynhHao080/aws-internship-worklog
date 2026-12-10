@@ -8,6 +8,11 @@ pre: " <b> 5.1.2. </b> "
 
 {{< project-navigation >}}
 
+## December 2026 submission status
+
+**R7-RC2 deployed, partial production acceptance.** Strict SS1 score: **60/63**. The **63/63 offline candidate** and its final **56-route / 55-JWT** contract remain frozen. The transitional Change Set was prepared and left unexecuted. Missing legacy PUT outcome or durable ownership-bound reconciliation evidence blocks migration. Historical authenticated, browser, OCR and answer results remain bounded to the specific releases and fixtures tested.
+
+
 ## Final R7-RC2 handover · 8 December 2026 ICT
 
 **Deployed with partial production acceptance.** API and Worker RC2 were deployed to the public stack. Public smoke passed 12/12 and health was healthy. The [final workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) records the deployment, offline verification and demonstration using historical F1/C1. R6 Profile B remains 11/13. The final RC2 six-case API campaign, authenticated browser and ordinary UI upload have no live acceptance. The current SS1 originals and supplementary as-built report are in the local submission package.
@@ -38,9 +43,9 @@ The application release passed 341 local Python tests and 86 frontend tests. Ele
 
 > Publication follow-up,5November2026, after explicit owner approval: application commit`82f37d2` was pushed and [CI passed](https://github.com/HuynhHao080/aws-policy-assistant/actions/runs/42050386735); worklog commit`a48cd06` [deployed to GitHub Pages successfully](https://github.com/HuynhHao080/aws-internship-worklog/actions/runs/42049972955). The primary AWS frontend was republished and invalidated;31frontend files and6Lambda hashes match the release artifact. CloudFormation reported no backend updates to perform. No service, budget/quota or model increase occurred. This is not new model, visual-browser, load or restore acceptance. Earlier local/unpublished statements describe the pre-publication snapshot. [Publication report](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/PUBLICATION-2026-11-05.md).
 
-Application: [Policy Assistant](https://djreo5eptvwk5.cloudfront.net/). Application repository: `HuynhHao080/aws-policy-assistant`, canonical folder `C:\Users\accli\Documents\Project\policy-assistant`. Separate worklog: `HuynhHao080/aws-internship-worklog`. Unpushed local source is not automatically available in the public repository. This guide is AI-assisted review material, not a record of the student's personal execution or FCAJ approval.
+Application: [Policy Assistant](https://djreo5eptvwk5.cloudfront.net/). Application repository: `HuynhHao080/aws-policy-assistant`, canonical folder `[local checkout]`. Separate worklog: `HuynhHao080/aws-internship-worklog`. Unpushed local source is not automatically available in the public repository. This guide is AI-assisted review material, not a record of the student's personal execution or FCAJ approval.
 
-On5November the student requested local synchronization into `C:\Users\accli\Documents\Project\policy-assistant-github`. This is a second checkout of the same application GitHub repository, not the worklog or a new AWS target. Local synchronization does not commit/push or publish a website; historical evidence and environment-specific configuration are retained/backed up as recorded in the synchronization report.
+On5November the student requested local synchronization into `[local checkout]`. This is a second checkout of the same application GitHub repository, not the worklog or a new AWS target. Local synchronization does not commit/push or publish a website; historical evidence and environment-specific configuration are retained/backed up as recorded in the synchronization report.
 
 ## Problem and product boundaries
 
@@ -91,9 +96,9 @@ Use Python 3.12, Node 26 and AWS SAM CLI. Follow the application README: install
 
 ```powershell
 # Application repo: read-only drift check, no AWS/Git/site writes
-python scripts/sync_fcaj_worklog.py --worklog C:/Users/accli/Documents/Project/aws-internship-worklog
+python scripts/sync_fcaj_worklog.py --worklog [local checkout]
 # Apply managed technical notes, backing up every changed destination
-python scripts/sync_fcaj_worklog.py --worklog C:/Users/accli/Documents/Project/aws-internship-worklog --apply
+python scripts/sync_fcaj_worklog.py --worklog [local checkout]
 # Worklog repo, exact extended Hugo version used in CI
 hugo --minify
 ```

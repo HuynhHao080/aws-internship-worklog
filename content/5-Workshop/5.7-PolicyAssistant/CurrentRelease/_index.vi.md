@@ -8,6 +8,11 @@ pre: " <b> 5.1.2. </b> "
 
 {{< project-navigation >}}
 
+## Trạng thái bộ nộp tháng 12/2026
+
+**R7-RC2 đã triển khai, nghiệm thu production một phần.** Điểm strict SS1 **60/63**. Ứng viên **63/63 ngoại tuyến** cùng hợp đồng cuối **56 tuyến / 55 JWT** vẫn đóng băng. Change Set chuyển tiếp đã chuẩn bị và chưa thực thi. Migration chờ kết quả PUT legacy hoặc hồ sơ đối soát bền có căn cứ sở hữu. Bằng chứng đăng nhập, trình duyệt, OCR và trả lời giữ đúng phạm vi bản phát hành và fixture đã kiểm.
+
+
 ## Bàn giao cuối R7-RC2 · 08/12/2026 ICT
 
 **Đã triển khai, nghiệm thu production một phần.** API và Worker RC2 đã lên stack public. Public smoke đạt 12/12 và health healthy. [Workshop cuối]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) ghi triển khai, test ngoại tuyến và trình bày bằng F1/C1 lịch sử. Profile B R6 giữ 11/13. Sáu ca API RC2, browser có đăng nhập và upload UI thông thường chưa nghiệm thu live. Hồ sơ nộp cục bộ có bộ SS1 gốc và báo cáo bổ sung as-built.
@@ -38,9 +43,9 @@ Bản ứng dụng đạt 341 kiểm thử Python cục bộ và 86 kiểm thử
 
 > Công bố 05/11/2026 sau khi chủ dự án cho phép push/deploy: mã ứng dụng `82f37d2` đã lên GitHub và [CI đạt](https://github.com/HuynhHao080/aws-policy-assistant/actions/runs/42050386735); worklog `a48cd06` đã [deploy GitHub Pages thành công](https://github.com/HuynhHao080/aws-internship-worklog/actions/runs/42049972955). Frontend bản chính AWS đã xuất bản lại, invalidation hoàn tất; 31 file frontend và 6 Lambda khớp hash artifact. CloudFormation báo không có cập nhật backend cần thực hiện; không tạo thêm dịch vụ hoặc tăng budget/quota/model. Đây không phải lượt kiểm thử model, visual browser, tải hoặc phục hồi mới. Các nhận định “chưa push/local” trong phần lịch sử mô tả thời điểm trước công bố. [Báo cáo công bố](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/PUBLICATION-2026-11-05.md).
 
-Ứng dụng: [Policy Assistant](https://djreo5eptvwk5.cloudfront.net/). Repo ứng dụng: `HuynhHao080/aws-policy-assistant`, thư mục làm việc `C:\Users\accli\Documents\Project\policy-assistant`. Repo worklog riêng: `HuynhHao080/aws-internship-worklog`. Mã local chưa push không tự xuất hiện trong source public. Hướng dẫn này có AI hỗ trợ; không phải nhật ký sinh viên đã tự thực hiện hoặc quyết định nghiệm thu của FCAJ.
+Ứng dụng: [Policy Assistant](https://djreo5eptvwk5.cloudfront.net/). Repo ứng dụng: `HuynhHao080/aws-policy-assistant`, thư mục làm việc `[local checkout]`. Repo worklog riêng: `HuynhHao080/aws-internship-worklog`. Mã local chưa push không tự xuất hiện trong source public. Hướng dẫn này có AI hỗ trợ; không phải nhật ký sinh viên đã tự thực hiện hoặc quyết định nghiệm thu của FCAJ.
 
-Ngày 05/11, người dùng yêu cầu đồng bộ checkout `C:\Users\accli\Documents\Project\policy-assistant-github` từ mã nguồn ứng dụng chính. Đây là thư mục checkout thứ hai của cùng repo GitHub, không phải worklog hoặc đích AWS mới. Đồng bộ local không tự commit/push hay công bố site; các tài liệu lịch sử và config riêng được giữ/sao lưu theo báo cáo đồng bộ.
+Ngày 05/11, người dùng yêu cầu đồng bộ checkout `[local checkout]` từ mã nguồn ứng dụng chính. Đây là thư mục checkout thứ hai của cùng repo GitHub, không phải worklog hoặc đích AWS mới. Đồng bộ local không tự commit/push hay công bố site; các tài liệu lịch sử và config riêng được giữ/sao lưu theo báo cáo đồng bộ.
 
 ## Bài toán và giới hạn sản phẩm
 
@@ -91,9 +96,9 @@ Dùng Python 3.12, Node 26, AWS SAM CLI. Trong repo ứng dụng, thực hiện 
 
 ```powershell
 # Repo ứng dụng: kiểm tra drift, không ghi vào AWS/Git/site
-python scripts/sync_fcaj_worklog.py --worklog C:/Users/accli/Documents/Project/aws-internship-worklog
+python scripts/sync_fcaj_worklog.py --worklog [local checkout]
 # Áp dụng phần kỹ thuật có quản lý; backup trước mọi lần sửa
-python scripts/sync_fcaj_worklog.py --worklog C:/Users/accli/Documents/Project/aws-internship-worklog --apply
+python scripts/sync_fcaj_worklog.py --worklog [local checkout]
 # Repo worklog, Hugo extended đúng phiên bản CI
 hugo --minify
 ```

@@ -8,6 +8,13 @@ pre: " <b> 5.1.1. </b> "
 
 {{< project-navigation >}}
 
+## Bộ nộp cuối FCAJ / DNTU · tháng 12/2026
+
+R7-RC2 đã triển khai, đạt **60/63** theo đối chiếu strict SS1 với **57 tuyến, 56 JWT**. Ứng viên đóng băng **63/63 ngoại tuyến** có **56 tuyến, 55 JWT**. Mỗi bản có một tuyến health công khai. Nghiệm thu runtime một phần: 26 đã xác minh theo phạm vi ghi nhận, 24 một phần, 13 chưa xác minh. Migration chờ bằng chứng về các lượt ghi legacy bị ảnh hưởng.
+
+Demo dùng bằng chứng R6 tổng hợp: F1 = 30 ngày (trang 1), C1 = 7 ngày làm việc (trang 2). PDF mẫu là tài liệu thực hành riêng.
+
+
 **Bàn giao cuối · 08/12/2026 ICT.** R7-RC2 đã triển khai và nghiệm thu production một phần. Để trình bày mà không phát sinh lượt gọi cloud, dùng bằng chứng public smoke của màn hình khách và trình chiếu ca tổng hợp R6 F1 (30 ngày, trang 1), C1 (7 ngày làm việc, trang 2). Chỉ thực hành các bước tương tác trong môi trường được duyệt riêng và dùng tài liệu tổng hợp. Bản tải một trang dưới đây là tài liệu thực hành, khác với fixture nghiệm thu ba trang.
 
 ## 1. Tổng quan
