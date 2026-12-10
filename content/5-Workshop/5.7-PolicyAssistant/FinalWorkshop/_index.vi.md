@@ -203,4 +203,6 @@ Khi bàn giao, dùng hai ca text-PDF đã ghi nhận trên `policy-standard.pdf`
 
 ### Chuẩn bị nghiệm thu trước hạn QUEST 26
 
-Ứng viên đóng băng 19d15c0 đã được triển khai trên stack nghiệm thu riêng. Sau bốn lần rollback, CloudFormation giữ tài nguyên đã tạo thành công và khôi phục tại chỗ stage API. Đã xác minh 56 tuyến, 55 JWT, sáu Lambda, bảy bảng, hai DLQ và chín alarm. Frontend công khai, health, cách ly tenant và hai trang OCR tiếng Anh đạt. E1 và E2 từ chối đúng. F1, C1, O1 và O2 vẫn trả lời từ chối trong lượt kiểm thử ứng viên, nên nghiệm thu AI đầu cuối còn một phần. R7-RC2 giữ mức strict 60/63. Demo dùng bằng chứng F1 và C1 lịch sử của bản R7-RC2.
+Ứng viên đóng băng 19d15c0 đã được triển khai trên stack nghiệm thu riêng. Sau bốn lần rollback, CloudFormation giữ tài nguyên đã tạo thành công và khôi phục tại chỗ stage API. Đã xác minh 56 tuyến, 55 JWT, sáu Lambda, bảy bảng, hai DLQ và chín alarm. Frontend công khai, health, cách ly tenant và hai trang OCR tiếng Anh đạt. E1 và E2 từ chối đúng. F1, C1, O1 và O2 vẫn trả lời từ chối trong lượt kiểm thử ứng viên, nên nghiệm thu AI đầu cuối còn một phần. R7-RC2 giữ mức strict 60/63. Demo dùng bằng chứng F1 và C1 lịch sử của R6.
+
+Chromium xác minh riêng PKCE S256, tải PDF qua giao diện, đăng xuất và bố cục desktop/mobile. Đã quan sát luồng xử lý từ stream đến Worker, Parser và S3, khôi phục lease và đối soát PUT mất xác nhận. Native Dispatch DLQ đạt. Native Document DLQ đạt sau ba lần Worker timeout. Đã quan sát alarm gửi action tới SNS. Việc nhận email vẫn chưa xác minh.
