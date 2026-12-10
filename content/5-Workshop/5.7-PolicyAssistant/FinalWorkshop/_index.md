@@ -8,6 +8,13 @@ pre: " <b> 5.1.1. </b> "
 
 {{< project-navigation >}}
 
+## FCAJ / DNTU final submission · December 2026
+
+R7-RC2 is deployed with **60/63 strict SS1 conformance** and **57 routes, 56 JWT**. The frozen **63/63 offline candidate** specifies **56 routes, 55 JWT**. One health route is public in both. Runtime acceptance is partial: 26 verified at their recorded scope, 24 partial and 13 unverified. Migration remains frozen pending evidence for the affected legacy writes.
+
+Use historical R6 synthetic evidence for the workshop demonstration: F1 = 30 days (page 1); C1 = 7 business days (page 2). The linked sample PDF remains a separate practice asset.
+
+
 **Final handover · 8 December 2026 ICT.** R7-RC2 was deployed with partial production acceptance. For a review without additional cloud requests, show the public guest view from the recorded smoke evidence and replay the historical R6 synthetic examples F1 (30 days, page 1) and C1 (seven business days, page 2). Use the hands-on steps only with a separately authorized environment and synthetic documents. The one-page download below is practice material, separate from the three-page acceptance fixture.
 
 ## 1. Overview
