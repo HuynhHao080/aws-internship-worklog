@@ -136,3 +136,17 @@ Bản mã nguồn đã được đóng gói, kiểm manifest/checksum và giải
 Đây là nghiệm thu local mới, gồm 22 kiểm thử công cụ đồng bộ/đóng gói bổ sung; không thay số 251/54/15 của release cloud lịch sử phía trên. Dùng toolchain hệ thống và cache tải package chung, không phải máy/container/account AWS mới. Không chạy model hoặc kiểm thử AWS trực tiếp. Mã source được đóng gói bằng `scripts/source_bundle.py`, loại config thật, credentials, build/dependency và Git history; pattern scan không phải kiểm toán bí mật đầy đủ. Hướng dẫn và báo cáo trong repo ứng dụng: `docs/reproducibility/README.md`, `VERIFICATION-2026-11-05.md`, `requirements-verified-2026-11-05.txt`. CI đã thêm bước kiểm tra archive local; chưa có lần chạy GitHub CI mới hoặc xuất bản công khai.
 
 Ba blog 3.4–3.6 là bản nháp; cần tự rà soát kỹ thuật, bổ sung đóng góp thật, đăng rồi lưu URL/ngày. Minh chứng office/sự kiện, ngày thực tập, sơ đồ tự vẽ, Calculator và video demo phải có evidence thật. Không tạo ngày/ảnh/điểm tự đánh giá thay sinh viên. Đọc [quy định workshop](https://hcm-rules.awsfcaj.com/3-project/) và [tiêu chí chấm](https://hcm-rules.awsfcaj.com/5-scoring/) trước nộp; không suy ra điểm hoặc eligibility từ test counts.
+
+### Chuẩn bị nghiệm thu trước hạn QUEST 26
+
+Ứng viên đóng băng 19d15c0 đã được triển khai trên stack nghiệm thu riêng. Sau bốn lần rollback, CloudFormation giữ tài nguyên đã tạo thành công và khôi phục tại chỗ stage API. Đã xác minh 56 tuyến, 55 JWT, sáu Lambda, bảy bảng, hai DLQ và chín alarm. Frontend công khai, health, cách ly tenant và hai trang OCR tiếng Anh đạt. E1 và E2 từ chối đúng. F1, C1, O1 và O2 vẫn trả lời từ chối trong lượt kiểm thử ứng viên, nên nghiệm thu AI đầu cuối còn một phần. R7-RC2 giữ mức strict 60/63. Demo dùng bằng chứng F1 và C1 lịch sử của R6.
+
+Chromium xác minh riêng PKCE S256, tải PDF qua giao diện, đăng xuất và bố cục desktop/mobile. Đã quan sát luồng xử lý từ stream đến Worker, Parser và S3, khôi phục lease và đối soát PUT mất xác nhận. Native Dispatch DLQ đạt. Native Document DLQ đạt sau ba lần Worker timeout. Đã quan sát alarm gửi action tới SNS. Việc nhận email vẫn chưa xác minh.
+
+### Kết quả runtime · 11/12/2026
+
+Commit `3c4de49` chạy trên stack nghiệm thu riêng sau hai cập nhật chỉ đổi mã API Lambda. 68 ID tài nguyên giữ nguyên, với 56 tuyến và 55 JWT. Ứng dụng có xác thực xác nhận C1 trang 2 và O2 trang 1. E1/E2 từ chối đúng. F1 gốc nêu điều kiện hóa đơn. Một điều khoản tổng hợp ghi rõ hạn nộp đã cho câu trả lời 30 ngày, dẫn trang 1. O1 vẫn từ chối sau lần cập nhật OCR. Mở dẫn nguồn trong trình duyệt, OTP đăng ký và email SNS còn chờ xác minh. Đã chạy phản hồi, trả lời của nhân viên hỗ trợ và xuất bản chính sách với dữ liệu tổng hợp. R7-RC2 production giữ nguyên.
+
+### Bằng chứng nghiệm thu cuối · 11/12/2026
+
+Commit `8d52458` chạy trên stack nghiệm thu, giữ 68 ID tài nguyên, 56 tuyến và 55 JWT. Ma trận 63 dòng ghi 63 PASS, 0 PARTIAL, 0 FAIL. Đăng ký công khai, OTP qua email và bộ đếm Signup Guard đã xác minh. Trình duyệt mở đúng trang trích dẫn và khớp phiên bản, checksum cùng kiểm tra cách ly tenant. Fixture F1 gốc quy định điều kiện hóa đơn. Fixture riêng ghi rõ hạn nộp và xác nhận đáp án 30 ngày. O1 đạt sau xử lý phần trích dẫn lặp của mô hình. Người nhận đã xác nhận email SNS khớp mã của cảnh báo CloudWatch trên stack nghiệm thu. QUEST 26 hoàn tất 63/63. Stack production giữ nguyên.

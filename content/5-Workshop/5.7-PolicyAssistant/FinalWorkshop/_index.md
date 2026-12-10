@@ -202,3 +202,17 @@ For your own run, record the time, answer mode, PDF status, citation page, match
 For the handover demonstration, use the recorded text-PDF cases on `policy-standard.pdf`. **F1** shows the 30-day refund-request window on page 1. **C1** shows the seven-business-day processing clause on page 2. Open or show each supporting passage. Present the saved-citation browser proof as a separate recording. The one-page English PDF in Labs 1 and 2 is a practice sample.
 
 [Download the redacted evidence](/aws-internship-worklog/evidence/fcaj-final-citation.json) · [Application handover]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}}) · [FCAJ workshop reference](https://workshop-sample.awsfcaj.com/5-workshop/)
+
+### QUEST 26 deadline recovery
+
+The frozen 19d15c0 candidate was deployed to a separate acceptance stack. After the first four rollbacks, CloudFormation preserved successful resources and completed an in-place retry of the failed API stage. Readback verified 56 routes, 55 JWT protections, six Lambdas, seven tables, two DLQs and nine alarms. Public delivery and health, tenant isolation and two pages of English OCR passed. E1 and E2 correctly abstained. F1, C1, O1 and O2 returned refusals in the candidate run, so end-to-end AI acceptance remains partial. Production R7-RC2 stays at 60/63 strict. The demonstration uses historical F1 and C1 evidence from R6.
+
+Separate Chromium checks verified PKCE S256, ordinary upload, logout, and desktop/mobile layout. Runtime evidence covers the stream-to-Worker, Parser and S3 flow, stale-lease recovery, and S3 PUT reconciliation after a lost receipt. The native Dispatch DLQ passed. The native Document DLQ received the message after three Worker timeouts. The alarm action reached SNS. Email delivery remains unverified.
+
+### Runtime closure update · 11 December 2026
+
+Commit `3c4de49` runs on the separate acceptance stack after two API-code-only updates. All 68 resource identities remain stable, with 56 routes and 55 JWT protections. Authenticated application checks confirmed C1 on page 2 and O2 on page 1. E1/E2 abstained correctly. The original F1 source describes invoice eligibility. An independently authored clause with a filing deadline supported the 30-day answer on page 1. O1 still abstained after the OCR update. Browser citation-navigation acceptance and mailbox confirmation for signup OTP and SNS are open. Feedback, staff replies and policy publication were exercised with synthetic users. Existing R7-RC2 production remains unchanged.
+
+### Final acceptance evidence · 11 December 2026
+
+Commit `8d52458` runs on the acceptance stack with 68 unchanged resource identities, 56 routes and 55 JWT protections. The 63-row matrix records 63 PASS, 0 PARTIAL, 0 FAIL. Cognito public signup, email OTP and the Signup Guard counters were verified. The browser opened the cited page from the original answer, and the pinned versions, file checksum and tenant rejection matched. The original F1 fixture describes an invoice condition, while the separate filing-deadline fixture supports the 30-day answer. O1 passed after secure normalization of redundant model quotations. The recipient confirmed the SNS email matching the controlled CloudWatch alarm. QUEST 26 closed with 63/63 verified on the isolated stack. The production stack remains unchanged.
