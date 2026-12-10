@@ -202,3 +202,7 @@ For your own run, record the time, answer mode, PDF status, citation page, match
 For the handover demonstration, use the recorded text-PDF cases on `policy-standard.pdf`. **F1** shows the 30-day refund-request window on page 1. **C1** shows the seven-business-day processing clause on page 2. Open or show each supporting passage. Present the saved-citation browser proof as a separate recording. The one-page English PDF in Labs 1 and 2 is a practice sample.
 
 [Download the redacted evidence](/aws-internship-worklog/evidence/fcaj-final-citation.json) · [Application handover]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}}) · [FCAJ workshop reference](https://workshop-sample.awsfcaj.com/5-workshop/)
+
+### QUEST 26 deadline recovery
+
+Commit 19d15c0 remains the 63/63 offline SS1 candidate. On 10 December 2026, CloudFormation executed four separate CREATE change sets with 68 additions each. All four rolled back. The last attempt imported the API and stopped when CloudFormation lacked permission to tag the Prod stage. No candidate acceptance endpoint was verified. R7-RC2 retains its 60/63 strict score, with historical F1 and C1 evidence used for the demonstration.

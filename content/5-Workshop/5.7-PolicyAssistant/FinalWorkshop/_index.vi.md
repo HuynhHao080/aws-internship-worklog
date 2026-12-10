@@ -200,3 +200,7 @@ Khi thực hành, ghi lại thời gian, chế độ hỏi, trạng thái PDF, s
 Khi bàn giao, dùng hai ca text-PDF đã ghi nhận trên `policy-standard.pdf`. **F1** cho thấy thời hạn yêu cầu hoàn tiền **30 ngày ở trang 1**. **C1** cho thấy điều khoản xử lý trong **7 ngày làm việc ở trang 2**. Mở hoặc trình chiếu từng điều khoản làm căn cứ. Trình bày minh chứng mở dẫn nguồn đã lưu như một lượt riêng. PDF tiếng Anh một trang trong Bài 1 và 2 là tài liệu thực hành.
 
 [Tải bằng chứng đã lọc thông tin riêng](/aws-internship-worklog/evidence/fcaj-final-citation.json) · [Bản bàn giao]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}}) · [Workshop tham khảo của FCAJ](https://workshop-sample.awsfcaj.com/5-workshop/)
+
+### Chuẩn bị nghiệm thu trước hạn QUEST 26
+
+Commit 19d15c0 giữ mức 63/63 SS1 ngoại tuyến. Ngày 10/12/2026, CloudFormation đã thực thi bốn Change Set CREATE riêng, mỗi bản gồm 68 Add. Cả bốn lần đều rollback. Lần cuối đã import API và dừng ở quyền gắn tag cho stage Prod. Chưa có endpoint nghiệm thu được xác minh cho ứng viên. R7-RC2 giữ mức 60/63 strict và demo dùng F1, C1 theo bằng chứng lịch sử.
