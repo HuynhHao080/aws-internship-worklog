@@ -146,3 +146,7 @@ Chromium xác minh riêng PKCE S256, tải PDF qua giao diện, đăng xuất v�
 ### Kết quả runtime · 11/12/2026
 
 Commit `3c4de49` chạy trên stack nghiệm thu riêng sau hai cập nhật chỉ đổi mã API Lambda. 68 ID tài nguyên giữ nguyên, với 56 tuyến và 55 JWT. Ứng dụng có xác thực xác nhận C1 trang 2 và O2 trang 1. E1/E2 từ chối đúng. F1 gốc nêu điều kiện hóa đơn. Một điều khoản tổng hợp ghi rõ hạn nộp đã cho câu trả lời 30 ngày, dẫn trang 1. O1 vẫn từ chối sau lần cập nhật OCR. Mở dẫn nguồn trong trình duyệt, OTP đăng ký và email SNS còn chờ xác minh. Đã chạy phản hồi, trả lời của nhân viên hỗ trợ và xuất bản chính sách với dữ liệu tổng hợp. R7-RC2 production giữ nguyên.
+
+### Bằng chứng nghiệm thu cuối · 11/12/2026
+
+Commit `8d52458` chạy trên stack nghiệm thu, giữ 68 ID tài nguyên, 56 tuyến và 55 JWT. Ma trận 63 dòng ghi 62 PASS, 1 PARTIAL, 0 FAIL. Đăng ký công khai, OTP qua email và bộ đếm Signup Guard đã xác minh. Trình duyệt mở đúng trang trích dẫn và khớp phiên bản, checksum cùng kiểm tra cách ly tenant. Fixture F1 gốc quy định điều kiện hóa đơn. Fixture riêng ghi rõ hạn nộp và xác nhận đáp án 30 ngày. O1 đạt sau xử lý phần trích dẫn lặp của mô hình. Email SNS còn chờ xác nhận đăng ký và thư đến. Stack production giữ nguyên.

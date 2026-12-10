@@ -212,3 +212,7 @@ Separate Chromium checks verified PKCE S256, ordinary upload, logout, and deskto
 ### Runtime closure update · 11 December 2026
 
 Commit `3c4de49` runs on the separate acceptance stack after two API-code-only updates. All 68 resource identities remain stable, with 56 routes and 55 JWT protections. Authenticated application checks confirmed C1 on page 2 and O2 on page 1. E1/E2 abstained correctly. The original F1 source describes invoice eligibility. An independently authored clause with a filing deadline supported the 30-day answer on page 1. O1 still abstained after the OCR update. Browser citation-navigation acceptance and mailbox confirmation for signup OTP and SNS are open. Feedback, staff replies and policy publication were exercised with synthetic users. Existing R7-RC2 production remains unchanged.
+
+### Final acceptance evidence · 11 December 2026
+
+Commit `8d52458` runs on the acceptance stack with 68 unchanged resource identities, 56 routes and 55 JWT protections. The 63-row matrix records 62 PASS, 1 PARTIAL, 0 FAIL. Cognito public signup, email OTP and the Signup Guard counters were verified. The browser opened the cited page from the original answer, and the pinned versions, file checksum and tenant rejection matched. The original F1 fixture describes an invoice condition, while the separate filing-deadline fixture supports the 30-day answer. O1 passed after secure normalization of redundant model quotations. SNS email awaits the subscriber confirmation and mailbox receipt. The production stack remains unchanged.
