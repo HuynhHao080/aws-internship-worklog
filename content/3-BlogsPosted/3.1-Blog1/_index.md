@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 3.1. </b> "
 ---
 
+Published December 13, 2026 · [Read the post in AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/posts/2369825047115787)
+
 A user uploads a PDF and wants to know when they can ask a question. If reading the file takes a few minutes, should the browser wait for the result or show the job’s progress? AWS’s announcement of a 30-minute limit for Lambda Event Functions made me revisit that design decision.
 
 ## What does the new limit change?

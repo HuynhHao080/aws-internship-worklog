@@ -6,6 +6,8 @@ chapter: false
 pre: " <b> 3.1. </b> "
 ---
 
+Đăng ngày 13/12/2026 · [Xem bài viết trên AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/posts/2369825047115787)
+
 Một người dùng vừa tải PDF lên và muốn biết khi nào có thể đặt câu hỏi. Nếu bước đọc tài liệu mất vài phút, ứng dụng nên trả kết quả ngay hay để người dùng theo dõi trạng thái? Bài công bố của AWS về giới hạn 30 phút cho Lambda Event Functions khiến tôi nhìn lại câu hỏi này.
 
 ## Giới hạn mới thay đổi điều gì?
