@@ -1,6 +1,6 @@
 ---
 title: "What changes when a Node.js web server runs directly on Lambda?"
-date: 2024-01-01
+lastmod: 2026-12-13
 weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
@@ -85,6 +85,10 @@ I would feed identical state changes to both interfaces. The test would include 
 | Can users see progress for the correct documents? | Use two accounts with separate test documents and verify access through both the read endpoint and the SSE stream. |
 
 I would decide based on the difference users can perceive and the effort required to operate it. Saving a brief wait may provide little value compared with maintaining connections and handling reconnects. If users routinely watch the status page and need several quick updates, the measurements may support using SSE on that page.
+
+## What I took back to PolicyOS AI
+
+The current document page polls an API for status. SSE is the alternative proposed in this article. I would run the same PDF job through both approaches and measure the delay from the Worker update to the visible status. I would also test reconnecting after a network interruption and requesting another account's private document status.
 
 ## References
 

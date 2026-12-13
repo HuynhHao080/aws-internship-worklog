@@ -1,17 +1,27 @@
 ---
-title: "Bản chính — chức năng, kiểm chứng và bàn giao"
+title: "Bản bàn giao PolicyOS AI"
 date: 2026-11-04
 weight: 2
 menuTitle: "Bản bàn giao"
 pre: " <b> 5.1.2. </b> "
+disableToc: true
 ---
 
 {{< project-navigation >}}
 
-## Trạng thái bộ nộp tháng 12/2026
+## Kết quả theo môi trường
 
-**R7-RC2 đã triển khai, nghiệm thu production một phần.** Điểm strict SS1 **60/63**. Ứng viên **63/63 ngoại tuyến** cùng hợp đồng cuối **56 tuyến / 55 JWT** vẫn đóng băng. Change Set chuyển tiếp đã chuẩn bị và chưa thực thi. Migration chờ kết quả PUT legacy hoặc hồ sơ đối soát bền có căn cứ sở hữu. Bằng chứng đăng nhập, trình duyệt, OCR và trả lời giữ đúng phạm vi bản phát hành và fixture đã kiểm.
+| Môi trường | Kết quả trong hồ sơ |
+| --- | --- |
+| R7-RC2 công khai · 08/12/2026 | Public smoke **12/12**, `/health` HTTP 200 với `status=healthy`, 57 tuyến và 56 tuyến JWT. Đối chiếu nghiêm ngặt với SS1 đạt **60/63**. |
+| SS1 nghiệm thu riêng · 10–11/12/2026 | Commit `8d52458`, **63 PASS**, 56 tuyến và 55 tuyến JWT. Hồ sơ xác nhận luồng trình duyệt, hỏi đáp có dẫn nguồn, OCR, redrive, Recovery và thư cảnh báo SNS trong môi trường này. |
 
+[Mở biên bản triển khai]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop#9-bằng-chứng-để-đối-chiếu" >}}) · [Đối chiếu từng yêu cầu SS1](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv)
+
+<details>
+<summary>Tài liệu lịch sử</summary>
+
+Giữ lại các ghi chép và liên kết của những bản trước để đối chiếu theo ngày.
 
 ## Bàn giao cuối R7-RC2 · 08/12/2026 ICT
 
@@ -43,9 +53,9 @@ Bản ứng dụng đạt 341 kiểm thử Python cục bộ và 86 kiểm thử
 
 > Công bố 05/11/2026 sau khi chủ dự án cho phép push/deploy: mã ứng dụng `82f37d2` đã lên GitHub và [CI đạt](https://github.com/HuynhHao080/aws-policy-assistant/actions/runs/42050386735); worklog `a48cd06` đã [deploy GitHub Pages thành công](https://github.com/HuynhHao080/aws-internship-worklog/actions/runs/42049972955). Frontend bản chính AWS đã xuất bản lại, invalidation hoàn tất; 31 file frontend và 6 Lambda khớp hash artifact. CloudFormation báo không có cập nhật backend cần thực hiện; không tạo thêm dịch vụ hoặc tăng budget/quota/model. Đây không phải lượt kiểm thử model, visual browser, tải hoặc phục hồi mới. Các nhận định “chưa push/local” trong phần lịch sử mô tả thời điểm trước công bố. [Báo cáo công bố](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/PUBLICATION-2026-11-05.md).
 
-Ứng dụng: [Policy Assistant](https://djreo5eptvwk5.cloudfront.net/). Repo ứng dụng: `HuynhHao080/aws-policy-assistant`, thư mục làm việc `[local checkout]`. Repo worklog riêng: `HuynhHao080/aws-internship-worklog`. Mã local chưa push không tự xuất hiện trong source public. Hướng dẫn này có AI hỗ trợ; không phải nhật ký sinh viên đã tự thực hiện hoặc quyết định nghiệm thu của FCAJ.
+Ứng dụng: [Policy Assistant](https://djreo5eptvwk5.cloudfront.net/). Repo ứng dụng: `HuynhHao080/aws-policy-assistant`, thư mục làm việc thư mục repo ứng dụng. Repo worklog riêng: `HuynhHao080/aws-internship-worklog`. Mã local chưa push không tự xuất hiện trong source public. Hướng dẫn này có AI hỗ trợ; không phải nhật ký sinh viên đã tự thực hiện hoặc quyết định nghiệm thu của FCAJ.
 
-Ngày 05/11, người dùng yêu cầu đồng bộ checkout `[local checkout]` từ mã nguồn ứng dụng chính. Đây là thư mục checkout thứ hai của cùng repo GitHub, không phải worklog hoặc đích AWS mới. Đồng bộ local không tự commit/push hay công bố site; các tài liệu lịch sử và config riêng được giữ/sao lưu theo báo cáo đồng bộ.
+Ngày 05/11, người dùng yêu cầu đồng bộ checkout repo ứng dụng thứ hai từ mã nguồn ứng dụng chính. Đây là thư mục checkout thứ hai của cùng repo GitHub, không phải worklog hoặc đích AWS mới. Đồng bộ local không tự commit/push hay công bố site; các tài liệu lịch sử và config riêng được giữ/sao lưu theo báo cáo đồng bộ.
 
 ## Bài toán và giới hạn sản phẩm
 
@@ -96,9 +106,9 @@ Dùng Python 3.12, Node 26, AWS SAM CLI. Trong repo ứng dụng, thực hiện 
 
 ```powershell
 # Repo ứng dụng: kiểm tra drift, không ghi vào AWS/Git/site
-python scripts/sync_fcaj_worklog.py --worklog [local checkout]
+python scripts/sync_fcaj_worklog.py --worklog "<worklog-checkout>"Documents/Project/aws-internship-worklog
 # Áp dụng phần kỹ thuật có quản lý; backup trước mọi lần sửa
-python scripts/sync_fcaj_worklog.py --worklog [local checkout]
+python scripts/sync_fcaj_worklog.py --worklog "<worklog-checkout>"Documents/Project/aws-internship-worklog --apply
 # Repo worklog, Hugo extended đúng phiên bản CI
 hugo --minify
 ```
@@ -136,3 +146,5 @@ Bản mã nguồn đã được đóng gói, kiểm manifest/checksum và giải
 Đây là nghiệm thu local mới, gồm 22 kiểm thử công cụ đồng bộ/đóng gói bổ sung; không thay số 251/54/15 của release cloud lịch sử phía trên. Dùng toolchain hệ thống và cache tải package chung, không phải máy/container/account AWS mới. Không chạy model hoặc kiểm thử AWS trực tiếp. Mã source được đóng gói bằng `scripts/source_bundle.py`, loại config thật, credentials, build/dependency và Git history; pattern scan không phải kiểm toán bí mật đầy đủ. Hướng dẫn và báo cáo trong repo ứng dụng: `docs/reproducibility/README.md`, `VERIFICATION-2026-11-05.md`, `requirements-verified-2026-11-05.txt`. CI đã thêm bước kiểm tra archive local; chưa có lần chạy GitHub CI mới hoặc xuất bản công khai.
 
 Ba blog 3.4–3.6 là bản nháp; cần tự rà soát kỹ thuật, bổ sung đóng góp thật, đăng rồi lưu URL/ngày. Minh chứng office/sự kiện, ngày thực tập, sơ đồ tự vẽ, Calculator và video demo phải có evidence thật. Không tạo ngày/ảnh/điểm tự đánh giá thay sinh viên. Đọc [quy định workshop](https://hcm-rules.awsfcaj.com/3-project/) và [tiêu chí chấm](https://hcm-rules.awsfcaj.com/5-scoring/) trước nộp; không suy ra điểm hoặc eligibility từ test counts.
+
+</details>

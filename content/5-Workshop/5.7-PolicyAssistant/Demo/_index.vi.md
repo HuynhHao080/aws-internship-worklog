@@ -1,10 +1,34 @@
 ---
-title: "Demo — 5 đến 7 phút"
+title: "Demo PolicyOS AI"
 date: 2026-10-21
 weight: 4
 menuTitle: "Demo"
 pre: " <b> 5.1.4. </b> "
+disableToc: true
 ---
+
+{{< project-navigation >}}
+
+## Kịch bản trình bày 5–7 phút
+
+Mở sẵn [bài thực hành dẫn nguồn]({{< relref "/5-Workshop/5.5-Exercises/Citations" >}}), [sơ đồ kiến trúc]({{< relref "/5-Workshop/5.3-Architecture" >}}) và [bảng minh chứng]({{< relref "/5-Workshop/5.8-Evidence" >}}). Mỗi tab trả lời một câu hỏi của người xem: người dùng thao tác thế nào, dữ liệu đi qua đâu và phần nào đã được kiểm chứng.
+
+| Thời gian | Nội dung và tài liệu mở |
+| --- | --- |
+| 0:00–0:45 | Nêu bài toán: khách cần biết một điều khoản có áp dụng cho mình và đọc được trang gốc. |
+| 0:45–2:00 | Dùng [sơ đồ SS1](/aws-internship-worklog/images/2-Proposal/policyos-ai-ss1-architecture.png) để đi từ Cognito, API và S3 qua SQS, Worker tới trang nguồn. |
+| 2:00–4:20 | Mở ảnh local của PDF mẫu và chỉ câu **30 ngày ở trang 1**, sau đó mở ảnh câu hỏi phí giao hàng nhận phản hồi thiếu căn cứ. Khi dẫn hồ sơ SS1, nói rõ **30 ngày ở trang 1** là ca đối chứng có điều khoản rõ và **7 ngày làm việc ở trang 2** là C1. F1 gốc báo thiếu căn cứ. |
+| 4:20–5:30 | Trình bày [ảnh Console và kết quả nghiệm thu]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop#9-bằng-chứng-để-đối-chiếu" >}}). Giải thích JWT xác thực người dùng và API kiểm quyền sở hữu PDF. |
+| 5:30–6:30 | Giải thích giả định của [dự toán AWS]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}}) và phạm vi riêng của R7-RC2 so với SS1. |
+
+Dùng ảnh và kết quả đã lưu khi trình bày theo kịch bản này. Có thể mở [video ghi sẵn từ nghiệm thu SS1]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) khi trình bày ngoại tuyến. Các thao tác đăng nhập, tải PDF hoặc gửi câu hỏi thuộc bài thực hành khi có môi trường và tài khoản được duyệt.
+
+Nếu cần giải thích ba luồng còn lại, dùng [bảng năm luồng nghiệp vụ]({{< relref "/5-Workshop/5.8-Evidence#đối-chiếu-năm-luồng-nghiệp-vụ" >}}). Nêu một điểm kiểm cho mỗi luồng: đánh giá gắn với đúng câu trả lời, hỗ trợ có xác nhận chia sẻ, và bản nháp chỉ xuất hiện với khách sau khi công bố và đến hiệu lực.
+
+<details>
+<summary>Tài liệu lịch sử</summary>
+
+Giữ lại các ghi chép và liên kết của những bản trước để đối chiếu theo ngày.
 
 <!-- policy-assistant-managed:begin -->
 ## Bản chính — cập nhật tài liệu 06/11/2026
@@ -19,7 +43,7 @@ pre: " <b> 5.1.4. </b> "
 - Đã có đăng ký công khai, PDF riêng/text/OCR, hỏi đáp có nguồn, lịch sử, draft/publish/hiệu lực chính sách, thông tin shop, đánh giá tổng hợp và hỗ trợ có consent. [Phối hợp hỗ trợ]({{< relref "/5-Workshop/5.7-PolicyAssistant/SupportTeam" >}}) bổ sung nhận việc/bàn giao/ghi chú nội bộ; không tự tạo quyền nhân viên hạn chế hoặc quyền đọc PDF khách.
 - Snapshot runtime gần nhất: **322 Python đạt, 11 live bỏ qua; 67 frontend đạt; 20 HTTP checks đạt**, ba tài khoản QA và yêu cầu thử đã dọn. 40 tệp frontend và 6 Lambda khớp artifact. Timestamp UTC 05/11 tương ứng 06/11 Việt Nam; không phải lần chạy mới khi mở trang. Không gọi model/PDF/OCR/email trong đợt HTTP này. [Báo cáo](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/support-team-verification.md), [CI ứng dụng](https://github.com/HuynhHao080/aws-policy-assistant/actions/runs/42072920395).
 - Nội dung shop vẫn **DEMO**; còn chờ chính sách thật được phê duyệt, browser/accuracy/tải/restore/email theo phạm vi. Budget 50 USD chỉ cảnh báo; dự toán 6,63 USD/budget 20 USD bên dưới thuộc môi trường cũ, không dùng làm giá bản hiện tại.
-- Ba blog đã đăng, minh chứng office/sự kiện, sơ đồ tự vẽ, Pricing Calculator và video còn chờ evidence cá nhân. Bản thảo kỹ thuật không phải bài đã đăng. Không sửa ngày thực tập, daily worklog hoặc tạo ảnh/điểm thay sinh viên.
+- Liên kết ba bài đăng nhóm, minh chứng office/sự kiện, sơ đồ tự vẽ, Pricing Calculator và video còn chờ evidence cá nhân. Bản thảo kỹ thuật không phải bài đã đăng. Không sửa ngày thực tập, daily worklog hoặc tạo ảnh/điểm thay sinh viên.
 
 Nội dung có AI hỗ trợ; sinh viên phải tự rà soát, thực hiện và giải thích. Kết quả DOM không phải visual browser; artifact/CI không phải accuracy hoặc SLA. Giữ nguyên mọi FAIL/PASS và ảnh lịch sử đúng môi trường.
 
@@ -68,3 +92,5 @@ Tải [icon AWS chính thức](https://aws.amazon.com/architecture/icons/), đ�
 ## Budget và quyền thao tác
 
 Budget toàn account 20 USD/tháng không phải hard spending cap; Budget test 10 USD theo tag PENDING. Dùng evidence đã lưu cho retry/DLQ. Không tạo message hoặc xóa dữ liệu để làm đẹp alarm; mọi cleanup/Retain cần phê duyệt riêng.
+
+</details>

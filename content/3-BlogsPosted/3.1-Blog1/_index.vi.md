@@ -1,6 +1,6 @@
 ---
 title: "Lambda chạy được 30 phút rồi, có nên bỏ SQS khi xử lý PDF?"
-date: 2024-01-01
+lastmod: 2026-12-13
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
@@ -88,6 +88,10 @@ Tôi sẽ chia bộ PDF mẫu thành nhóm có lớp chữ và nhóm scan. Mỗi
 Trong báo cáo thử nghiệm, tôi sẽ lấy một tài liệu bị chậm và ghi lại trình tự từ khi tải lên đến lúc người dùng thấy kết quả. Mỗi dòng chỉ cần mã công việc, phiên bản, thời điểm và trạng thái. Nếu phải xử lý lại, ghi thêm số lần nhận và nguyên nhân mà worker nhìn thấy. Một ví dụ có trình tự đầy đủ sẽ giúp kiểm tra bảng tổng hợp. Chẳng hạn, cùng một tệp xuất hiện ở hai lượt xử lý có thể bị đếm thành hai tệp hoàn thành nếu số liệu được nhóm theo lần chạy thay vì theo phiên bản tài liệu.
 
 Tôi sẽ chọn cấu hình sau khi so cả nhóm chạy nhanh lẫn nhóm chạy chậm. Nếu người dùng thấy tài liệu sẵn sàng sớm hơn nhưng số tác vụ xử lý lặp hoặc lỗi xuất hiện nhiều hơn, tôi sẽ xem đó là dấu hiệu cần điều tra tiếp. Độ trễ, tỷ lệ hoàn tất và khả năng giải thích một lỗi đều là kết quả của bài thử.
+
+## Bài học cho PolicyOS AI
+
+Tôi giữ SQS để tách lúc người dùng gửi PDF khỏi lúc Worker xử lý và để lần theo các lượt nhận khi có lỗi. Trong môi trường nghiệm thu SS1, ca Worker hết thời gian chạy ghi nhận ba lần timeout và thông điệp tương ứng trong Document DLQ. Ca đó xác minh đường đi khi hết lượt xử lý theo cấu hình nghiệm thu. Mốc 30 phút trong bài là giới hạn được AWS công bố. [Ma trận SS1, mục 31](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv).
 
 ## Nguồn tham khảo
 

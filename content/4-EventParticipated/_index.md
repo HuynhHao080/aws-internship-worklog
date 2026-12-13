@@ -1,54 +1,57 @@
 ---
 title: "Events Participated"
-date: 2024-01-01
+lastmod: 2026-12-13
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
 ---
 
-During the internship, I attended all three **Prove It** sessions with **Team HCM15 (Tyrex)**, the **AWS Cloud & AI Day Vietnam 2026 Watch Party**, the **Fireside Chat with Dr. Werner Vogels**, **AWS for Software & Financial Services Companies Day**, and **FCAJ Community Day** in Ho Chi Minh City.
+During my First Cloud AI Journey (FCAJ) internship, I took part in one hands-on series and five community events in Ho Chi Minh City. The pages below record what I followed, what I learned and photos from each event.
 
-### [Event 1](4.1-event1/)
-&emsp;**Event Name:** Prove It: Agentic Cloud Investigation Series
+## 4.1. [Prove It: Agentic Cloud Investigation Series](4.1-event1/)
 
-&emsp;**Date & Time:** 09:00–12:00, September 5, 12, and 19, 2026
+- **Date and time** September 5, 12 and 19, 2026, 09:00–12:00
+- **Venue** AWS office, 26th floor, Bitexco Financial Tower, Ho Chi Minh City
+- **Role** Member of Team HCM15 (Tyrex), attended all three sessions
 
-&emsp;**Location:** AWS Office, 26th Floor, Bitexco Financial Tower, 2 Hai Trieu Street, Saigon Ward, Ho Chi Minh City
+My team practiced limiting an AI agent’s permissions, testing hypotheses during an incident and defending our conclusions with evidence.
 
-&emsp;**Role:** Participant and Team HCM15 (Tyrex) member
+## 4.2. [AWS Cloud & AI Day Vietnam 2026 Watch Party](4.2-event2/)
 
-- [05/09/2026 · GOVERN · Observe Before You Act](4.1-event1/#day-01--govern--observe-before-you-act) · Agentic Cloud Review
-- [12/09/2026 · INVESTIGATE · From Signal to Root Cause](4.1-event1/#day-02--investigate--from-signal-to-root-cause) · Incident Report
-- [19/09/2026 · OPERATE · Prove It Arena](4.1-event1/#day-03--operate--prove-it-arena) · Investigation Dossier
+- **Date** September 29, 2026
+- **Venue** AWS office, Ho Chi Minh City
+- **Role** In-person attendee at the local watch party
 
-### [Event 2](4.2-event2/)
+I followed the keynote streamed from Hanoi and the Builders x AI track on giving AI agents specific tasks in a software development workflow.
 
-**AWS Cloud & AI Day Vietnam 2026 Watch Party**
+## 4.3. [Fireside Chat with Dr. Werner Vogels](4.3-event3/)
 
-- **Date** Tuesday, September 29, 2026
-- **Venue** AWS Office, Ho Chi Minh City
+- **Date and time** October 2, 2026, 08:30–12:00
+- **Venue** Bitexco Financial Tower, 2 Hai Trieu Street, Ho Chi Minh City
 - **Role** In-person attendee
 
-### [Event 3](4.3-event3/)
+The conversation about cloud, AI and large-scale systems made me pay more attention to how an application can be monitored after deployment.
 
-**Fireside Chat with Dr. Werner Vogels**
+## 4.4. [AWS for Software & Financial Services Companies Day](4.4-event4/)
 
-- **Date** Friday, October 2, 2026, 08:30–12:00
-- **Location** Bitexco Financial Tower, 2 Hai Trieu Street, Ho Chi Minh City
+- **Date and time** October 8, 2026, 09:00–18:00
+- **Venue** Sheraton Saigon Grand Opera Hotel, 88 Dong Khoi Street, Ho Chi Minh City
 - **Role** In-person attendee
 
-### [Event 4](4.4-event4/)
+I noted how the program used Kiro and Amazon Bedrock AgentCore to illustrate different parts of building and operating an AI application.
 
-**AWS for Software & Financial Services Companies Day**
+## 4.5. [FCAJ Community Day](4.5-event5/)
 
-- **Date & Time** Thursday, October 8, 2026, 09:00–18:00
-- **Location** Sheraton Saigon Grand Opera Hotel, 88 Dong Khoi Street, Ho Chi Minh City
+- **Date and time** October 31, 2026, 09:00–12:00
+- **Venue** Bitexco Financial Tower, 2 Hai Trieu Street, Ho Chi Minh City
 - **Role** In-person attendee
 
-### [Event 5](4.5-event5/)
+The talks on AWS Lambda Web Functions and Amazon SQS helped me understand how to separate web responses from background PDF processing in PolicyOS AI.
 
-**FCAJ Community Day**
+## 4.6. [AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City](4.6-event6/)
 
-- **Date & Time** Saturday, October 31, 2026, 09:00–12:00
-- **Location** Bitexco Financial Tower, 2 Hai Trieu Street, Ho Chi Minh City
+- **Date and time** December 5, 2026, 09:00–12:00
+- **Venue** AWS office, 26th floor, Bitexco Financial Tower, Ho Chi Minh City
 - **Role** In-person attendee
+
+The event revisited Kiro highlights from AWS re:Invent 2026 and included a 90-minute full-stack build challenge.

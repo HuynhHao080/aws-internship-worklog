@@ -8,14 +8,7 @@ pre: " <b> 5.1.1. </b> "
 
 {{< project-navigation >}}
 
-## FCAJ / DNTU final submission · December 2026
-
-R7-RC2 is deployed with **60/63 strict SS1 conformance** and **57 routes, 56 JWT**. The frozen **63/63 offline candidate** specifies **56 routes, 55 JWT**. One health route is public in both. Runtime acceptance is partial: 26 verified at their recorded scope, 24 partial and 13 unverified. Migration remains frozen pending evidence for the affected legacy writes.
-
-Use historical R6 synthetic evidence for the workshop demonstration: F1 = 30 days (page 1); C1 = 7 business days (page 2). The linked sample PDF remains a separate practice asset.
-
-
-**Final handover · 8 December 2026 ICT.** R7-RC2 was deployed with partial production acceptance. For a review without additional cloud requests, show the public guest view from the recorded smoke evidence and replay the historical R6 synthetic examples F1 (30 days, page 1) and C1 (seven business days, page 2). Use the hands-on steps only with a separately authorized environment and synthetic documents. The one-page download below is practice material, separate from the three-page acceptance fixture.
+**Choose how to follow the workshop.** For a walkthrough with saved evidence, use the [demo script]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}}) and the evidence in section 9. Use a browser, the sample PDF and an approved test account for the hands-on steps. Public R7-RC2 and the separate SS1 acceptance environment have their own verification records.
 
 ## 1. Overview
 
@@ -25,7 +18,7 @@ Use historical R6 synthetic evidence for the workshop demonstration: F1 = 30 day
 
 ![Policy Assistant before sign-in](/aws-internship-worklog/images/policy-assistant/fcaj-final-public-start.png)
 
-This is the guest screen of the hosted CloudFront app. **Đăng nhập / Đăng ký** opens Cognito sign-in. Cognito returns you to the app after authentication.
+This saved capture shows the public guest screen. In the approved lab environment, **Đăng nhập / Đăng ký** opens Cognito. After returning to the app, open **My documents** to check the session and confirm the correct test account.
 
 ### Exercise map
 
@@ -41,25 +34,45 @@ You can demonstrate the core flow after completing the lookup stage. Read the ev
 ## 2. Prerequisites
 
 - Use a browser and an account authorized for the application. The main exercise uses a standard account. The role check requires two authorized accounts.
-- [Download the one-page sample warranty policy](/aws-internship-worklog/workshop/policyos-warranty-sample.pdf). This is a fictional policy written in English. You can also use a text-based PDF you are allowed to share. The app lists a 10 MiB limit, with up to 100 text pages or 10 scanned pages.
+- [Download the one-page sample warranty policy](/aws-internship-worklog/workshop/policyos-warranty-sample.pdf). This is a fictional policy written in English. Use this file to check the **30-day clause on page 1**. Verify the download against the [checksum in the preparation chapter]({{< relref "/5-Workshop/5.2-Preparation" >}}) if needed.
 - Select **Trích nguồn không dùng AI** before submitting a question to skip the model call. Uploading and processing PDFs still use AWS resources. For a presentation, you can open an authorized saved answer or use the evidence in section 9.
 
 ## 3. Architecture and data flow
+
+[![PolicyOS AI SS1 architecture diagram](/aws-internship-worklog/images/2-Proposal/policyos-ai-ss1-architecture.png)](/aws-internship-worklog/images/2-Proposal/policyos-ai-ss1-architecture.png)
+
+*SS1 architecture at acceptance. Select the image to view it at full size.*
 
 | Step | What to follow |
 |---|---|
 | Open and sign in | CloudFront reads the private frontend S3 origin through Origin Access Control (OAC). Cognito handles login. API Gateway validates JWTs, and Lambda checks the account's role and ownership. |
 | Upload from the web app | `POST /documents/upload-session` returns a presigned form. The browser uploads directly to the private versioned S3 document bucket, then calls the existing `POST /documents/submit` route to queue processing. |
-| Optional strict API upload | A client requests `require_version=true`, reads the uploaded S3 `VersionId`, then calls `POST /documents/submit-versioned` with the expected version and SHA-256. The API checks that exact object before recording metadata for processing. The current web app uses the route in the row above. |
+| Source and version binding | R7-RC2 retains `/documents/submit-versioned` as a compatibility route. SS1 keeps `/documents/submit` as its document submission route. In SS1, the API records the object's version, checks integrity and the Worker processes the recorded version. |
 | Process | DynamoDB Streams sends metadata changes to the dispatcher, which queues work in SQS. The worker calls an isolated PDF parser and can use Textract for eligible scans. The worker stores the PDF and extracted text in S3. EventBridge invokes a recovery Lambda every minute to check for stalled work. |
 | Ask and cite | The app ranks passages in the selected scope. In AI mode, Lambda sends selected passages to Bedrock and validates the citations before saving the answer. Open a citation to read the PDF page your account is authorized to see. |
 | Observe | CloudWatch collects logs and metrics, and SNS carries alerts. The dispatcher and worker flows have separate dead-letter queues so operators can tell dispatch failures from processing failures. |
 
-The 8 December 2026 ICT deployment record shows stack `policy-assistant` in `ap-southeast-1` with the RC2 API and Worker, four QUEST 15 functions, 68 unchanged physical resource identities, 57 routes and 57 integrations. Cognito JWT protects 56 routes, including the strict submit route. `GET /health` is public. Scheduled recovery runs on a one-minute rule. R3 staging is a separate stack.
+The 8 December 2026 deployment record gives public R7-RC2 in `ap-southeast-1` **57 routes and 56 JWT-protected routes**, with all 68 resource identities preserved. The separate SS1 acceptance environment used commit `8d52458`, with **56 routes and 55 JWT-protected routes**. Only `GET /health` is public. [Deployment records for both environments](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/DEPLOYMENT.md)
 
 {{% notice warning %}}
 **Bedrock can process requests outside Singapore.** The app calls `global.anthropic.claude-haiku-5-5` from Singapore. CloudTrail Event History recorded `inferenceRegion = eu-west-1` for one application `Converse` call at **18:30:32 ICT on 27 November 2026**. The global profile can select a commercial AWS Region that supports the model for each request. [AWS cross-Region inference documentation](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html).
 {{% /notice %}}
+
+### AWS Console evidence for SS1
+
+These redacted captures come from the SS1 acceptance environment in Singapore.
+
+[![API Gateway JWT authorization for POST documents submit](/aws-internship-worklog/images/policy-assistant/ss1-console/a2-api-jwt.jpg)](/aws-internship-worklog/images/policy-assistant/ss1-console/a2-api-jwt.jpg)
+
+**API Gateway → Authorization.** `POST /documents/submit` uses a JWT authorizer. The API Lambda checks document ownership.
+
+[![Document Queue dead-letter configuration with a maximum of three receives](/aws-internship-worklog/images/policy-assistant/ss1-console/a4-sqs-redrive.jpg)](/aws-internship-worklog/images/policy-assistant/ss1-console/a4-sqs-redrive.jpg)
+
+**Amazon SQS → Dead-letter queue.** The Document Queue points to the Document DLQ with `Maximum receives = 3`. SS1 acceptance tested message transfer after Worker timeouts separately.
+
+[![CloudWatch alarm history showing the state change and action](/aws-internship-worklog/images/policy-assistant/ss1-console/a8-cloudwatch-alarm-history.jpg)](/aws-internship-worklog/images/policy-assistant/ss1-console/a8-cloudwatch-alarm-history.jpg)
+
+**CloudWatch → Alarms → History.** The history shows `OK → ALARM` and a successful SNS action at **19:10:40 UTC on 10 December 2026**. The acceptance record correlates that action with separate confirmation from the recipient's mailbox. [SS1 matrix, requirements 27 and 31](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv)
 
 ### Follow one PDF through the services
 
@@ -77,6 +90,8 @@ When opening a citation, check the document as well as the page. Two files can b
 
 ## 4. Build and deploy
 
+Use an approved environment for the browser lab. The steps below are for readers reproducing the build or deploying to an approved lab account.
+
 1. Start from a reviewed source snapshot. Keep its SHA-256 and the intended stack, account, region, parameter set and artifact versions in the release record.
 2. Install Python 3.12, Node.js and AWS SAM CLI. Put Python 3.12 first on `PATH` in the PowerShell session. Run the commands in order from the application root and resolve any error before continuing.
 
@@ -93,11 +108,10 @@ When opening a citation, check the document as well as the page. Two files can b
    sam validate --lint --region ap-southeast-1
    ```
 
-3. For an authorized release only, review the version-pinned template and CloudFormation change set against the deployed stack. Preserve the user pool, data stores and public distribution. The reviewed public release uses one scoped API Gateway invocation permission for the main Lambda. Do not rerun the staging recovery or deploy an old template over either stack.
-4. After approval and backend verification, publish the built frontend assets to the intended existing origin. Verify the fingerprints and public runtime configuration, then update the entry page and invalidate its CloudFront cache. Retain existing hashed assets for rollback.
-5. Use Hugo 0.167.0 in the separate worklog checkout. Run `hugo server` to preview the documentation locally.
+3. To review or reproduce deployment, follow [section 5.4]({{< relref "/5-Workshop/5.4-Deployment" >}}). It shows where the build outputs go, which Change Set details to compare, and how to configure the API, Cognito and frontend from the same lab stack. Check the guest screen and `/health` before running authenticated cases.
+4. Use Hugo 0.167.0 in the separate worklog checkout. Run `hugo server` to preview the documentation locally.
 
-For the full source procedure and guardrails, use the [reproduction guide](https://github.com/HuynhHao080/aws-policy-assistant/tree/main/docs/reproducibility) alongside the reviewed local submission deployment guide.
+[Source reproduction guide at the recorded revision](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/reproducibility/README.md)
 
 ## 5. Exercises and checkpoints
 
@@ -141,6 +155,12 @@ Summarize the result in one sentence before marking it as passed. For the sample
 - **Permissions with two authorized accounts.** Use separate browser profiles. Account A verifies its PDF in its library. Account B verifies that A's PDF does not appear in B's library. A standard account sees its permitted customer controls. If an assigned staff account is available, open its existing **Quản trị** (Administration) view to check role-specific visibility. This exercise checks what each account sees. Direct access denial is covered separately by the test suite.
 - **Connectivity.** The public API returns `200` for `GET /health` and `401` for an anonymous `GET /me`. These responses verify the connection and the profile route's sign-in requirement.
 
+### Role-based extension labs
+
+- [5.5.4 Rate a saved answer]({{< relref "/5-Workshop/5.5-Exercises/Feedback" >}}) using a saved synthetic record.
+- [5.5.5 Send a support request]({{< relref "/5-Workshop/5.5-Exercises/Support" >}}) with a draft and an explicit sharing check.
+- [5.5.6 Draft, review and publish a policy]({{< relref "/5-Workshop/5.5-Exercises/Publication" >}}) while checking what the customer can see at each stage.
+
 ## 6. Monitoring and troubleshooting
 
 | Signal | Check |
@@ -160,13 +180,13 @@ A useful issue record includes the time, one-page sample PDF, extraction mode, e
 
 ## 7. Cost estimation and optimization
 
-The [official AWS Pricing Calculator](https://calculator.aws/#/estimate?id=3db741ab8ea57119cfcc0625e23fc9a0b67e57bb) estimates **USD 4.40/month** for 11 services, including Claude Haiku 5.5 Global in Singapore. Assumptions include 20,000 API requests and 200 OCR pages per month. The calculator uses a scheduled-delivery proxy and rounds DynamoDB PITR to 1 GB. Actual charges can differ. The [previous cost chapter]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}}) preserves the earlier cross-check.
+The [official AWS Pricing Calculator](https://calculator.aws/#/estimate?id=3db741ab8ea57119cfcc0625e23fc9a0b67e57bb) estimates **USD 4.40/month** for 11 services, including Claude Haiku 5.5 Global in Singapore. Assumptions include 20,000 API requests and 200 OCR pages per month. The calculator uses a scheduled-delivery proxy and rounds DynamoDB PITR to 1 GB. Actual charges can differ. The Proposal figures of **USD 7.10 and 11.97/month** use the two scenarios in a separate workload model. [Compare the assumptions in the cost chapter]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}}).
 
 The project uses **USD 50/month** as its planning ceiling. Before a paid exercise, the project owner checks account-wide spending and forecast. AWS Budgets alerts can lag behind usage. Compare actual OCR pages, model tokens and log volume against the estimate. [AWS Budgets update behavior](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html).
 
 ## 8. Cleanup
 
-The unexecuted API acceptance plan reserved an estimated USD 2. It incurred no campaign charge. Keep all AWS detection, inference and destructive cleanup separate from the presentation. If a future exercise is approved, verify terminal document and account deletion and absence of versions or delete markers for the tested prefixes. Review actual billing separately.
+After the lab, the authorized operator checks that test data was removed within the approved scope. Test account and AWS resource cleanup follow a separate procedure that verifies terminal deletion and object versions where applicable.
 
 When cleanup is approved, open **Tài liệu của tôi**, confirm the sample PDF's filename and choose **Xóa** (Delete) on its row. In **Lịch sử hỏi đáp**, you can remove the practice answer using **Xóa cuộc hỏi đáp** (Delete conversation). For an isolated environment, inventory the exact stack, retained or versioned S3 objects, DynamoDB tables, log groups, queues, alarms, artifacts and DNS before preparing a cleanup plan. Apply data retention and backup rules and recheck billing after any separately approved cleanup. Preserve the public evaluation URL and its storage during review.
 
@@ -184,8 +204,9 @@ After the sample disappears from your library, sign out and confirm that navigat
 | R7-RC2 · 8 December 2026 ICT | Deployment and public smoke | API and Worker updated, 68/68 physical resource identities preserved. CloudFront publication and invalidation completed. Public GETs passed 12/12 and health returned HTTP 200 with `status=healthy`. |
 | R7-RC2 · offline | Regression and mock acceptance | Backend 637 PASS / 11 live SKIP; frontend 138 PASS; Golden RAG 13/13; integrated QA 250 PASS; final focused QA 28 PASS. The integrated mock counted 119 submissions, six synthetic answers and terminal cleanup for four documents and two accounts. Suites may overlap. |
 | R7-RC2 · production acceptance | Partial | E2, X2, O1, O2, F1 and C1 were not accepted live on RC2. The API-only runner was blocked by scope and recovery limits. Authenticated browser and ordinary UI upload remain unverified. Runtime delivery through both DLQs, scheduled recovery execution and SNS email delivery remain unverified. |
+| Separate SS1 environment · 10–11 December 2026 | SS1 architecture acceptance | **63 PASS / 0 PARTIAL / 0 FAIL** at commit `8d52458`. The record verifies public signup, authenticated browser flow, citations, OCR, both DLQs, Recovery and SNS email in this environment. [Acceptance matrix](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv) |
 
-**Handover ready. Production acceptance is partial.** Live runs established AWS document processing, access isolation and page-level OCR extraction under the tested conditions. Answer correctness and supporting citations have separate acceptance checks. Earlier browser evidence covers opening a saved citation.
+The downloadable PDF for Labs 1–2 contains a **30-day clause on page 1**. The 27–28 November check used a different PDF and cited page 2. In SS1, the original F1 was correctly refused because its document did not state a filing deadline. A separate control case verified an explicit 30-day clause. The table attributes browser results to the environment where they were observed.
 
 For your own run, record the time, answer mode, PDF status, citation page, matching clause and pass or fail result. Use the sample PDF and hide account details if you capture the screen.
 
@@ -199,6 +220,6 @@ For your own run, record the time, answer mode, PDF status, citation page, match
 | Observation | The result you saw and the first step where it differed. |
 | Conclusion | Pass, fail, or not run, with the reason when applicable. |
 
-For the handover demonstration, use the recorded text-PDF cases on `policy-standard.pdf`. **F1** shows the 30-day refund-request window on page 1. **C1** shows the seven-business-day processing clause on page 2. Open or show each supporting passage. Present the saved-citation browser proof as a separate recording. The one-page English PDF in Labs 1 and 2 is a practice sample.
+For the presentation, use the sample PDF and recorded evidence to explain the clause, its source page and the insufficient-evidence response. [See the walkthrough order]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}}).
 
 [Download the redacted evidence](/aws-internship-worklog/evidence/fcaj-final-citation.json) · [Application handover]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}}) · [FCAJ workshop reference](https://workshop-sample.awsfcaj.com/5-workshop/)

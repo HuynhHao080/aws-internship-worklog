@@ -8,14 +8,7 @@ pre: " <b> 5.1.1. </b> "
 
 {{< project-navigation >}}
 
-## Bộ nộp cuối FCAJ / DNTU · tháng 12/2026
-
-R7-RC2 đã triển khai, đạt **60/63** theo đối chiếu strict SS1 với **57 tuyến, 56 JWT**. Ứng viên đóng băng **63/63 ngoại tuyến** có **56 tuyến, 55 JWT**. Mỗi bản có một tuyến health công khai. Nghiệm thu runtime một phần: 26 đã xác minh theo phạm vi ghi nhận, 24 một phần, 13 chưa xác minh. Migration chờ bằng chứng về các lượt ghi legacy bị ảnh hưởng.
-
-Demo dùng bằng chứng R6 tổng hợp: F1 = 30 ngày (trang 1), C1 = 7 ngày làm việc (trang 2). PDF mẫu là tài liệu thực hành riêng.
-
-
-**Bàn giao cuối · 08/12/2026 ICT.** R7-RC2 đã triển khai và nghiệm thu production một phần. Để trình bày mà không phát sinh lượt gọi cloud, dùng bằng chứng public smoke của màn hình khách và trình chiếu ca tổng hợp R6 F1 (30 ngày, trang 1), C1 (7 ngày làm việc, trang 2). Chỉ thực hành các bước tương tác trong môi trường được duyệt riêng và dùng tài liệu tổng hợp. Bản tải một trang dưới đây là tài liệu thực hành, khác với fixture nghiệm thu ba trang.
+**Chọn cách thực hành.** Để xem demo bằng dữ liệu đã lưu, dùng [kịch bản trình bày]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}}) và bảng minh chứng ở mục 9. Để thao tác, dùng trình duyệt, PDF mẫu và tài khoản thử đã được duyệt. Bản công khai R7-RC2 và môi trường nghiệm thu SS1 có kết quả riêng.
 
 ## 1. Tổng quan
 
@@ -25,7 +18,7 @@ Demo dùng bằng chứng R6 tổng hợp: F1 = 30 ngày (trang 1), C1 = 7 ngày
 
 ![Màn hình Trợ lý chính sách khi chưa đăng nhập](/aws-internship-worklog/images/policy-assistant/fcaj-final-public-start.png)
 
-Màn hình bắt đầu của bản đang chạy trên CloudFront. Nút **Đăng nhập / Đăng ký** mở trang xác thực Cognito. Bạn sẽ quay về ứng dụng sau khi xác thực.
+Ảnh lưu từ màn hình khách của bản công khai. Khi thực hành ở môi trường thử được cấp, nút **Đăng nhập / Đăng ký** đưa bạn tới Cognito. Sau khi quay về, mở **Tài liệu của tôi** để kiểm phiên và đúng tài khoản thử.
 
 ### Bản đồ thực hành
 
@@ -41,25 +34,45 @@ Bạn có thể dừng sau chặng tra cứu để trình bày luồng chính. K
 ## 2. Chuẩn bị
 
 - Dùng trình duyệt và tài khoản được phép truy cập. Bài thực hành chính dùng tài khoản thông thường. Kiểm tra phân quyền cần hai tài khoản đã duyệt.
-- [Tải PDF chính sách bảo hành mẫu, 1 trang](/aws-internship-worklog/workshop/policyos-warranty-sample.pdf). Đây là chính sách giả định, viết bằng tiếng Anh. Bạn cũng có thể dùng PDF văn bản mà mình được phép chia sẻ. Giới hạn hiển thị của ứng dụng là 10 MiB, tối đa 100 trang văn bản hoặc 10 trang scan.
+- [Tải PDF chính sách bảo hành mẫu, 1 trang](/aws-internship-worklog/workshop/policyos-warranty-sample.pdf). Đây là chính sách giả định bằng tiếng Anh. Dùng đúng tệp này để đối chiếu được kết quả **30 ngày ở trang 1**. Nếu cần xác minh bản tải về, dùng [mã băm ở mục chuẩn bị]({{< relref "/5-Workshop/5.2-Preparation" >}}).
 - Để tránh gọi mô hình, bật **Trích nguồn không dùng AI** trước khi gửi câu hỏi. Tải và xử lý PDF vẫn dùng tài nguyên AWS. Nếu bạn chỉ cần trình bày, có thể mở lại câu trả lời đã lưu mà bạn được phép xem, hoặc đọc bằng chứng ở mục 9.
 
 ## 3. Kiến trúc và luồng dữ liệu
+
+[![Sơ đồ kiến trúc SS1 của PolicyOS AI](/aws-internship-worklog/images/2-Proposal/policyos-ai-ss1-architecture.png)](/aws-internship-worklog/images/2-Proposal/policyos-ai-ss1-architecture.png)
+
+*Sơ đồ SS1 theo cấu hình nghiệm thu. Bấm vào ảnh để xem đầy đủ.*
 
 | Bước | Thành phần và luồng xử lý |
 |---|---|
 | Mở ứng dụng và đăng nhập | CloudFront đọc bucket S3 giao diện riêng qua Origin Access Control (OAC). Cognito xử lý đăng nhập. API Gateway xác thực JWT, còn Lambda kiểm tra quyền theo vai trò và chủ sở hữu. |
 | Tải từ giao diện web | `POST /documents/upload-session` cấp biểu mẫu tải có chữ ký. Trình duyệt tải thẳng vào bucket S3 tài liệu riêng bật versioning, rồi gọi tuyến hiện có `POST /documents/submit` để đưa việc xử lý vào hàng đợi. |
-| Tải qua API strict tùy chọn | Client gửi `require_version=true`, đọc `VersionId` của đối tượng S3 vừa tải lên rồi gọi `POST /documents/submit-versioned` với phiên bản và SHA-256 kỳ vọng. API kiểm tra đúng đối tượng trước khi ghi metadata để xử lý. Giao diện web hiện dùng tuyến ở dòng trên. |
+| Xác nhận nguồn và phiên bản | Hồ sơ R7-RC2 còn tuyến tương thích `/documents/submit-versioned`. SS1 giữ một tuyến nộp tài liệu là `/documents/submit`. Ở môi trường SS1, API ghi nhận phiên bản đối tượng, kiểm tính toàn vẹn và Worker dùng đúng bản đã ghi. |
 | Xử lý | DynamoDB Streams chuyển thay đổi metadata đến dispatcher, rồi dispatcher gửi việc vào SQS. Worker gọi hàm phân tích PDF riêng và có thể dùng Textract cho bản scan đủ điều kiện. Worker lưu PDF và văn bản trích xuất ở S3. EventBridge gọi Lambda phục hồi mỗi phút để kiểm tra tác vụ bị kẹt. |
 | Hỏi và mở nguồn | Ứng dụng xếp hạng các đoạn trong phạm vi đã chọn. Ở chế độ AI, Lambda gửi đoạn đã chọn cho Bedrock và kiểm tra nguồn trong câu trả lời trước khi lưu. Bấm dẫn nguồn để mở đúng trang PDF theo quyền tài khoản. |
 | Giám sát | CloudWatch theo dõi log và chỉ số, SNS chuyển cảnh báo. Luồng dispatcher và hàng đợi worker có hàng đợi lỗi riêng để phân biệt lỗi chuyển việc và lỗi xử lý. |
 
-Biên bản ngày 08/12/2026 ICT ghi stack `policy-assistant` tại `ap-southeast-1` có API và Worker RC2, bốn hàm QUEST 15, 68 định danh tài nguyên giữ nguyên, 57 route và 57 integration. Cognito JWT bảo vệ 56 route, gồm strict submit. `GET /health` công khai. Rule recovery được cấu hình mỗi phút. R3 staging dùng stack riêng.
+Biên bản ngày 08/12/2026 ghi R7-RC2 công khai tại `ap-southeast-1` có **57 tuyến, 56 tuyến JWT** và giữ nguyên 68 định danh tài nguyên. Môi trường nghiệm thu SS1 riêng dùng commit `8d52458`, có **56 tuyến, 55 tuyến JWT** và chỉ `GET /health` công khai. [Biên bản hai môi trường](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/DEPLOYMENT.md)
 
 {{% notice warning %}}
 **Bedrock có thể xử lý câu hỏi ngoài Singapore.** Ứng dụng gọi `global.anthropic.claude-haiku-5-5` từ Singapore. CloudTrail Event History ghi nhận `inferenceRegion = eu-west-1` cho một lượt `Converse` của ứng dụng lúc **18:30:32 ngày 27/11/2026 (giờ Việt Nam)**. Global profile chọn vùng AWS thương mại có hỗ trợ mô hình cho mỗi lượt. [Tài liệu AWS về suy luận đa vùng](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html).
 {{% /notice %}}
+
+### Minh chứng AWS Console của SS1
+
+Các ảnh đã che định danh nhạy cảm và được chụp ở môi trường nghiệm thu SS1 tại Singapore.
+
+[![API Gateway gắn JWT vào POST documents submit](/aws-internship-worklog/images/policy-assistant/ss1-console/a2-api-jwt.jpg)](/aws-internship-worklog/images/policy-assistant/ss1-console/a2-api-jwt.jpg)
+
+**API Gateway → Authorization.** `POST /documents/submit` có bộ xác thực JWT. Phần kiểm quyền sở hữu tài liệu nằm ở API Lambda.
+
+[![Cấu hình Document Queue chuyển sang DLQ sau ba lần nhận](/aws-internship-worklog/images/policy-assistant/ss1-console/a4-sqs-redrive.jpg)](/aws-internship-worklog/images/policy-assistant/ss1-console/a4-sqs-redrive.jpg)
+
+**Amazon SQS → Dead-letter queue.** Document Queue trỏ tới Document DLQ với `Maximum receives = 3`. Hành vi chuyển tác vụ sau khi Worker hết giờ được kiểm riêng trong nghiệm thu SS1.
+
+[![Lịch sử cảnh báo CloudWatch ghi thời điểm chuyển trạng thái và thực hiện hành động](/aws-internship-worklog/images/policy-assistant/ss1-console/a8-cloudwatch-alarm-history.jpg)](/aws-internship-worklog/images/policy-assistant/ss1-console/a8-cloudwatch-alarm-history.jpg)
+
+**CloudWatch → Alarms → History.** Lịch sử ghi `OK → ALARM` và hành động SNS thành công vào **19:10:40 UTC, 10/12/2026**. Việc nhận email được đối chiếu bằng xác nhận riêng từ hộp thư trong hồ sơ nghiệm thu. [Ma trận SS1, mục 27 và 31](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv)
 
 ### Theo dấu một PDF qua các dịch vụ
 
@@ -77,6 +90,8 @@ Khi mở dẫn nguồn, kiểm tra cả tài liệu lẫn trang. Hai PDF có th�
 
 ## 4. Bản triển khai
 
+Bài thực hành trên giao diện dùng môi trường đã được cấp. Phần dưới dành cho người cần tái lập từ mã nguồn hoặc triển khai vào tài khoản thử của mình.
+
 1. Bắt đầu từ bản nguồn đã review. Lưu SHA-256, stack, tài khoản AWS, vùng, tham số và phiên bản artifact trong biên bản phát hành.
 2. Cài Python 3.12, Node.js, AWS SAM CLI và đặt Python 3.12 lên đầu `PATH` trong phiên PowerShell. Chạy từng lệnh ở thư mục gốc mã nguồn và xử lý lỗi trước khi đi tiếp.
 
@@ -93,11 +108,10 @@ Khi mở dẫn nguồn, kiểm tra cả tài liệu lẫn trang. Hai PDF có th�
    sam validate --lint --region ap-southeast-1
    ```
 
-3. Với bản phát hành đã được phép, đối chiếu mẫu hạ tầng ghim phiên bản và Change Set với stack đang chạy. Giữ user pool, các kho dữ liệu và bản phân phối công khai. Bản công khai đã kiểm tra dùng một quyền gọi Lambda chính với phạm vi giới hạn cho API Gateway. Không chạy lại phục hồi staging hoặc triển khai mẫu cũ đè lên hai stack.
-4. Sau khi có duyệt và xác minh backend, đẩy tài nguyên đã build tới nguồn frontend hiện có. Kiểm tra mã nhận dạng tệp và cấu hình runtime công khai trước khi cập nhật trang vào và làm mới bộ nhớ đệm CloudFront. Giữ các tài nguyên cũ có mã nhận dạng để khôi phục.
-5. Dùng Hugo 0.167.0 tại repo worklog riêng. Chạy `hugo server` để xem tài liệu trên máy.
+3. Để đọc hoặc tái lập phần triển khai, theo [mục 5.4]({{< relref "/5-Workshop/5.4-Deployment" >}}). Mục này chỉ ra bản build nằm ở đâu, cần đọc gì trong Change Set, và cách nối địa chỉ API, Cognito và frontend từ cùng một stack thử. Kiểm trang khách và `/health` trước khi sang các ca có đăng nhập.
+4. Dùng Hugo 0.167.0 tại repo worklog riêng. Chạy `hugo server` để xem tài liệu trên máy.
 
-Xem [hướng dẫn tái lập mã nguồn](https://github.com/HuynhHao080/aws-policy-assistant/tree/main/docs/reproducibility) cùng hướng dẫn triển khai đã review trong bộ hồ sơ local.
+[Hướng dẫn tái lập mã nguồn tại bản đã lưu](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/reproducibility/README.md)
 
 ## 5. Thực hành và kiểm tra kết quả
 
@@ -139,6 +153,12 @@ Tự diễn giải câu trả lời thành một câu trước khi đánh dấu 
 - **Phân quyền khi có hai tài khoản được duyệt.** Dùng hai hồ sơ trình duyệt tách biệt. Tài khoản A kiểm tra PDF của mình trong thư viện. Tài khoản B kiểm tra thư viện của B và xác nhận PDF của A không xuất hiện. Tài khoản người dùng thường chỉ có các thao tác dành cho khách hàng đã đăng nhập. Nếu có tài khoản nhân viên đã cấp quyền, chỉ mở mục **Quản trị** có sẵn để đối chiếu quyền. Kiểm tra giao diện này quan sát khả năng hiển thị theo vai trò. Kiểm thử từ chối truy cập trực tiếp được ghi riêng trong bộ test.
 - **Kiểm tra kết nối.** `GET /health` của API công khai trả `200`. `GET /me` khi chưa đăng nhập trả `401`. Hai mã này xác nhận kết nối và yêu cầu đăng nhập cho route hồ sơ.
 
+### Bài mở rộng theo vai trò
+
+- [5.5.4 Đánh giá câu trả lời]({{< relref "/5-Workshop/5.5-Exercises/Feedback" >}}) dùng một bản ghi thử đã lưu.
+- [5.5.5 Gửi yêu cầu hỗ trợ]({{< relref "/5-Workshop/5.5-Exercises/Support" >}}) thực hành bản nháp và bước xác nhận chia sẻ.
+- [5.5.6 Soạn, duyệt và công bố chính sách]({{< relref "/5-Workshop/5.5-Exercises/Publication" >}}) đối chiếu phần khách thấy ở từng trạng thái.
+
 ## 6. Giám sát và xử lý sự cố
 
 | Dấu hiệu | Cách kiểm tra |
@@ -158,13 +178,13 @@ Một ví dụ ghi nhận có thể gồm thời điểm, PDF mẫu một trang,
 
 ## 7. Dự toán và tối ưu chi phí
 
-[AWS Pricing Calculator](https://calculator.aws/#/estimate?id=3db741ab8ea57119cfcc0625e23fc9a0b67e57bb) ước tính **4,40 USD/tháng** cho 11 dịch vụ, gồm Claude Haiku 5.5 Global tại Singapore. Giả định gồm 20.000 lượt API và 200 trang OCR mỗi tháng. Calculator dùng giá tham chiếu cho lượt chạy theo lịch và làm tròn PITR của DynamoDB lên 1 GB. Chi phí thực tế có thể khác. [Chương chi phí trước đó]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}}) lưu lại bản đối chiếu cũ.
+[AWS Pricing Calculator](https://calculator.aws/#/estimate?id=3db741ab8ea57119cfcc0625e23fc9a0b67e57bb) ước tính **4,40 USD/tháng** cho 11 dịch vụ, gồm Claude Haiku 5.5 Global tại Singapore. Giả định gồm 20.000 lượt API và 200 trang OCR mỗi tháng. Calculator dùng giá tham chiếu cho lượt chạy theo lịch và làm tròn PITR của DynamoDB lên 1 GB. Chi phí thực tế có thể khác. Dự toán **7,10 và 11,97 USD/tháng** trong Proposal ứng với hai kịch bản của bảng định mức riêng. [Đối chiếu giả định ở chương chi phí]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}}).
 
 **50 USD/tháng** là ngưỡng lập kế hoạch của dự án. Khi thử có chi phí, người phụ trách xem lại chi tiêu cấp tài khoản và dự báo trước khi gửi lượt AI mới. AWS Budgets gửi cảnh báo có độ trễ. Theo dõi số trang OCR, token và dung lượng log thực tế so với giả định. [Cách AWS Budgets cập nhật chi phí](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html).
 
 ## 8. Dọn tài nguyên
 
-Chiến dịch API chưa chạy có dự trù USD 2, không phát sinh chi phí từ chiến dịch đó. Tách mọi lượt OCR, inference và xóa tài nguyên AWS khỏi phần trình bày. Khi có bài thực hành được duyệt sau này, xác minh document và account đã xóa ở trạng thái cuối, cùng version hoặc delete marker đã hết ở các prefix được thử. Đối chiếu hóa đơn thực tế riêng.
+Sau bài thực hành, người được cấp quyền kiểm tra lại dữ liệu thử đã được dọn đúng phạm vi. Việc xóa tài khoản thử hoặc tài nguyên AWS cần quy trình riêng, có kiểm tra trạng thái xóa cuối và các phiên bản đối tượng khi thích hợp.
 
 Khi đã đối chiếu xong và được phép dọn, mở **Tài liệu của tôi**, kiểm tra đúng tên PDF mẫu và chọn **Xóa** trên hàng của tệp. Có thể xóa riêng lượt hỏi thực hành trong **Lịch sử hỏi đáp** bằng **Xóa cuộc hỏi đáp**. Với môi trường riêng, kiểm kê chính xác stack, đối tượng S3 giữ lại hoặc có phiên bản, bảng DynamoDB, log, hàng đợi, cảnh báo, artifact và DNS trước khi lập phương án dọn. Áp dụng yêu cầu sao lưu và lưu giữ, rồi kiểm tra hóa đơn sau khi có duyệt riêng. Giữ URL công khai và kho dữ liệu phục vụ chấm điểm.
 
@@ -182,8 +202,9 @@ Khi PDF mẫu biến mất khỏi thư viện, đăng xuất và kiểm tra thao
 | R7-RC2 · 08/12/2026 ICT | Triển khai và public smoke | API và Worker cập nhật, giữ 68/68 định danh tài nguyên. CloudFront phát hành và invalidation hoàn tất. Public GET đạt 12/12, health HTTP 200 với `status=healthy`. |
 | R7-RC2 · offline | Hồi quy và mô phỏng | Backend 637 PASS / 11 SKIP live, frontend 138 PASS, Golden RAG 13/13, QA tích hợp 250 PASS, QA tập trung 28 PASS. Mock có 119 lượt gửi, sáu câu trả lời tổng hợp và cleanup terminal bốn PDF, hai tài khoản. Các bộ test có thể chồng lấn. |
 | R7-RC2 · nghiệm thu production | Một phần | E2, X2, O1, O2, F1 và C1 chưa nghiệm thu live trên RC2. Campaign API-only đóng do giới hạn runner và phục hồi. Browser có đăng nhập và upload UI thông thường chưa xác minh. Chưa xác minh vận hành hai DLQ, lượt recovery theo lịch và nhận email SNS. |
+| SS1 riêng · 10–11/12/2026 | Nghiệm thu theo kiến trúc SS1 | **63 PASS / 0 PARTIAL / 0 FAIL** tại commit `8d52458`. Hồ sơ xác nhận đăng ký công khai, trình duyệt, dẫn nguồn, OCR, hai DLQ, Recovery và email SNS trên môi trường này. [Ma trận nghiệm thu](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv) |
 
-**Sẵn sàng bàn giao. Nghiệm thu production đạt một phần.** Các lượt chạy live đã xác minh tích hợp xử lý tài liệu trên AWS, cách ly quyền truy cập và trích xuất OCR theo trang trong phạm vi đã thử. Độ chính xác câu trả lời và điều khoản hỗ trợ có tiêu chí nghiệm thu riêng. Bằng chứng trình duyệt trước đó xác minh việc mở dẫn nguồn của một câu trả lời đã lưu.
+PDF tải về của Bài 1–2 có điều khoản **30 ngày ở trang 1**. Lượt kiểm ngày 27–28/11 dùng một PDF khác và dẫn đến trang 2. Trong nghiệm thu SS1, F1 gốc được từ chối đúng vì tài liệu thiếu hạn nộp. Ca đối chứng có điều khoản 30 ngày rõ ràng được kiểm riêng. Kết quả theo trình duyệt ở bảng trên thuộc SS1 hoặc R7-RC2 theo từng dòng.
 
 Khi thực hành, ghi lại thời gian, chế độ hỏi, trạng thái PDF, số trang dẫn, điều khoản khớp và kết quả đạt hay chưa đạt. Nếu chụp màn hình, dùng PDF mẫu và che thông tin tài khoản.
 
@@ -197,6 +218,6 @@ Khi thực hành, ghi lại thời gian, chế độ hỏi, trạng thái PDF, s
 | Quan sát | Kết quả thực tế và bước đầu tiên có sai lệch. |
 | Kết luận | Đạt, chưa đạt hoặc chưa chạy, kèm lý do nếu cần. |
 
-Khi bàn giao, dùng hai ca text-PDF đã ghi nhận trên `policy-standard.pdf`. **F1** cho thấy thời hạn yêu cầu hoàn tiền **30 ngày ở trang 1**. **C1** cho thấy điều khoản xử lý trong **7 ngày làm việc ở trang 2**. Mở hoặc trình chiếu từng điều khoản làm căn cứ. Trình bày minh chứng mở dẫn nguồn đã lưu như một lượt riêng. PDF tiếng Anh một trang trong Bài 1 và 2 là tài liệu thực hành.
+Khi trình bày, mở PDF mẫu và ảnh đã lưu để giải thích điều khoản, trang nguồn và cách hệ thống xử lý khi thiếu căn cứ. [Xem thứ tự trình bày]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}}).
 
 [Tải bằng chứng đã lọc thông tin riêng](/aws-internship-worklog/evidence/fcaj-final-citation.json) · [Bản bàn giao]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}}) · [Workshop tham khảo của FCAJ](https://workshop-sample.awsfcaj.com/5-workshop/)

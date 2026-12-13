@@ -7,27 +7,24 @@ chapter: false
 pre: " <b> 4.3. </b> "
 ---
 
-### Tổng quan sự kiện
+## Thông tin sự kiện
 
-- **Tên sự kiện** Fireside Chat with Dr. Werner Vogels
 - **Thời gian** 08:30–12:00, thứ Sáu, 02/10/2026
 - **Địa điểm** Bitexco Financial Tower, số 2 Hải Triều, TP.HCM
 - **Vai trò** Người tham dự trực tiếp
-- **Khách mời** Tiến sĩ Werner Vogels, CTO của Amazon
+- **Khách mời** Tiến sĩ Werner Vogels, Giám đốc Công nghệ của Amazon
 
-### Chủ đề và điểm nổi bật
+## Nội dung tôi theo dõi
 
-- Buổi trò chuyện đề cập đến điện toán đám mây, AI và xu hướng phát triển công nghệ.
-- Chương trình giới thiệu góc nhìn từ kinh nghiệm xây dựng và vận hành hệ thống ở quy mô toàn cầu.
-- Lịch sự kiện có phần hỏi đáp và giao lưu với cộng đồng công nghệ.
+Tiến sĩ Werner Vogels chia sẻ về điện toán đám mây, AI và kinh nghiệm xây dựng, vận hành hệ thống ở quy mô lớn. Chương trình cũng có phần hỏi đáp và giao lưu với cộng đồng công nghệ. [Thông tin sự kiện trên Luma](https://luma.com/j4y481jz)
 
-[Thông tin sự kiện trên Luma](https://luma.com/j4y481jz)
+## Bài học rút ra
 
-### Cảm nhận cá nhân
+Về lại dự án, tôi ghi một câu hỏi cụ thể: nếu người dùng báo PDF tải lên lâu mà chưa dùng được, tôi sẽ xem trạng thái ở đâu và kiểm tra bước nào trước? Câu hỏi đó giúp tôi nghĩ về cách theo dõi đường đi của một tài liệu, từ lúc tải lên đến lúc xử lý xong. [Nhật ký tuần 14]({{< relref "/1-Worklog/1.14-Week14" >}})
 
-Tôi tham dự trực tiếp và nghe những chia sẻ về cách xây dựng và vận hành hệ thống quy mô lớn. Chủ đề này cho tôi thêm góc nhìn khi học về kiến trúc đám mây và tìm hiểu AI trong phát triển ứng dụng.
+## Hình ảnh sự kiện
 
-### Hình ảnh sự kiện
+![Ảnh lưu niệm trước màn hình giới thiệu sự kiện](../../../images/events/werner-vogels-fireside-chat/attendee-photo-screen.jpg)
 
 ![Phần trò chuyện tại sự kiện Fireside Chat](../../../images/events/werner-vogels-fireside-chat/fireside-chat.png)
 
@@ -36,5 +33,3 @@ Tôi tham dự trực tiếp và nghe những chia sẻ về cách xây dựng v
 ![Ảnh tập thể tại sự kiện](../../../images/events/werner-vogels-fireside-chat/group-photo.png)
 
 ![Ảnh lưu niệm trong hội trường Fireside Chat](../../../images/events/werner-vogels-fireside-chat/attendee-photo-hall.jpg)
-
-![Ảnh lưu niệm trước màn hình giới thiệu sự kiện](../../../images/events/werner-vogels-fireside-chat/attendee-photo-screen.jpg)

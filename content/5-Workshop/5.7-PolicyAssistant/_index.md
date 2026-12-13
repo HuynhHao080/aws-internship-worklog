@@ -1,14 +1,28 @@
 ---
-title: "5.7 Policy Assistant — complete workshop"
+title: "PolicyOS AI Workshop"
 date: 2026-10-21
-weight: 7
-menuTitle: "PolicyOS AI"
+weight: 1
+menuTitle: "PolicyOS AI overview"
 pre: " <b> 5.1. </b> "
+disableToc: true
 ---
 
-{{< project-navigation >}}
+I built PolicyOS AI so users can find a clause in a published policy or a private PDF, open the source page and check the answer. The workshop follows one document from upload to citation.
 
-[Start the final bilingual workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) to follow the public deployment from sign-in and PDF upload through an answer and its cited page. The dated material below preserves earlier releases.
+1. [Hands-on PDF and citation lab]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
+2. [Release handover and acceptance scope]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}})
+3. [AWS cost assumptions and estimates]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}})
+4. [Demo script]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}})
+5. [Final submission documents]({{< relref "/5-Workshop/5.7-PolicyAssistant/Submission" >}})
+
+The separate SS1 acceptance environment recorded **63/63 passed** for commit `8d52458`. Public R7-RC2 scored **60/63** in its own strict comparison. [SS1 traceability matrix](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv)
+
+[Follow the chapter sequence]({{< relref "/5-Workshop/5.2-Preparation" >}}) · [Workshop contents]({{< relref "/5-Workshop" >}})
+
+<details>
+<summary>Earlier test records</summary>
+
+The entries below record the state of earlier releases tested in October and November 2026.
 
 <!-- policy-assistant-managed:begin -->
 ## Primary application — documentation update, 6 November 2026
@@ -188,3 +202,5 @@ Read-only account/region/existing-stack inspection and an isolated unexecuted te
 
 
 Current hardening revision: 128 backend tests, 17 frontend tests and two local browser suites passed. The 45-resource candidate is NOT EXECUTED; fresh AWS/artifact checks are blocked by network. See [AWS readiness](AWSReadiness/).
+
+</details>

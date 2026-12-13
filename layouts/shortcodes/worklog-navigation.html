@@ -1,0 +1,18 @@
+{{- $page := .Page -}}
+{{- $vi := eq $page.Language.Lang "vi" -}}
+{{- with $page.Parent }}
+  {{- $index := . -}}
+  {{- $weeks := where .Sections "Params.hidden" "ne" true -}}
+  <link rel="stylesheet" href="{{ "css/worklog.css" | relURL }}">
+  <nav class="worklog-navigation" aria-label="{{ if $vi }}Điều hướng nhật ký theo tuần{{ else }}Weekly worklog navigation{{ end }}">
+    <ul>
+      {{- with $weeks.Next $page }}
+        <li><a href="{{ .RelPermalink }}" rel="prev">{{ if $vi }}Tuần trước · Tuần {{ .Weight }}{{ else }}Previous · Week {{ .Weight }}{{ end }}</a></li>
+      {{- end }}
+      <li><a href="{{ $index.RelPermalink }}">{{ if $vi }}Mục lục nhật ký{{ else }}Worklog contents{{ end }}</a></li>
+      {{- with $weeks.Prev $page }}
+        <li><a href="{{ .RelPermalink }}" rel="next">{{ if $vi }}Tuần sau · Tuần {{ .Weight }}{{ else }}Next · Week {{ .Weight }}{{ end }}</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+{{- end -}}

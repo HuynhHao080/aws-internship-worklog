@@ -1,55 +1,58 @@
 ---
-title: "Các events đã tham gia"
+title: "Sự kiện đã tham gia"
 menuTitle: "Sự kiện đã tham gia"
-date: 2024-01-01
+lastmod: 2026-12-13
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Trong kỳ thực tập, tôi tham dự đủ ba buổi **Prove It** cùng nhóm **HCM15 (Tyrex)**, **AWS Cloud & AI Day Vietnam 2026 Watch Party**, **Fireside Chat with Dr. Werner Vogels**, **AWS for Software & Financial Services Companies Day** và **FCAJ Community Day** tại TP.HCM.
+Trong kỳ thực tập First Cloud AI Journey (FCAJ), tôi tham gia một chuỗi workshop thực hành và năm sự kiện cộng đồng tại TP.HCM. Các trang dưới đây ghi lại nội dung tôi theo dõi, điều rút ra và ảnh tại từng sự kiện.
 
-### [Event 1](4.1-event1/)
-&emsp;**Tên sự kiện:** Prove It: Agentic Cloud Investigation Series
+## 4.1. [Prove It: Agentic Cloud Investigation Series](4.1-event1/)
 
-&emsp;**Thời gian:** 09:00–12:00 ngày 05, 12 và 19/09/2026
+- **Thời gian** 09:00–12:00, các ngày 05, 12 và 19/09/2026
+- **Địa điểm** Văn phòng AWS, tầng 26, Bitexco Financial Tower, TP.HCM
+- **Vai trò** Thành viên nhóm HCM15 (Tyrex), tham gia đủ ba buổi
 
-&emsp;**Địa điểm:** Văn phòng AWS, tầng 26, Bitexco Financial Tower, số 2 đường Hải Triều, phường Sài Gòn, Thành phố Hồ Chí Minh
+Tôi cùng nhóm thực hành giới hạn quyền của AI agent, kiểm tra giả thuyết khi điều tra sự cố và bảo vệ kết luận bằng bằng chứng.
 
-&emsp;**Vai trò trong sự kiện:** Người tham dự và thành viên Team HCM15 (Tyrex)
+## 4.2. [AWS Cloud & AI Day Vietnam 2026 Watch Party](4.2-event2/)
 
-- [05/09/2026 · GOVERN · Observe Before You Act](4.1-event1/#day-01--govern--observe-before-you-act) · Agentic Cloud Review
-- [12/09/2026 · INVESTIGATE · From Signal to Root Cause](4.1-event1/#day-02--investigate--from-signal-to-root-cause) · Incident Report
-- [19/09/2026 · OPERATE · Prove It Arena](4.1-event1/#day-03--operate--prove-it-arena) · Investigation Dossier
-
-### [Event 2](4.2-event2/)
-
-**AWS Cloud & AI Day Vietnam 2026 Watch Party**
-
-- **Thời gian** Thứ Ba, 29/09/2026
+- **Thời gian** 29/09/2026
 - **Địa điểm** Văn phòng AWS TP.HCM
-- **Vai trò** Người tham dự trực tiếp
+- **Vai trò** Người tham dự trực tiếp tại điểm xem chung
 
-### [Event 3](4.3-event3/)
+Tôi theo dõi keynote phát từ Hà Nội và phiên Builders x AI về cách giao việc cho AI agent trong quy trình phát triển phần mềm.
 
-**Fireside Chat with Dr. Werner Vogels**
+## 4.3. [Fireside Chat with Dr. Werner Vogels](4.3-event3/)
 
-- **Thời gian** 08:30–12:00, thứ Sáu, 02/10/2026
+- **Thời gian** 08:30–12:00, 02/10/2026
 - **Địa điểm** Bitexco Financial Tower, số 2 Hải Triều, TP.HCM
 - **Vai trò** Người tham dự trực tiếp
 
-### [Event 4](4.4-event4/)
+Buổi trò chuyện về cloud, AI và hệ thống quy mô lớn giúp tôi chú ý hơn đến cách theo dõi ứng dụng sau khi triển khai.
 
-**AWS for Software & Financial Services Companies Day**
+## 4.4. [AWS for Software & Financial Services Companies Day](4.4-event4/)
 
-- **Thời gian** 09:00–18:00, thứ Năm, 08/10/2026
+- **Thời gian** 09:00–18:00, 08/10/2026
 - **Địa điểm** Sheraton Saigon Grand Opera Hotel, 88 Đồng Khởi, TP.HCM
 - **Vai trò** Người tham dự trực tiếp
 
-### [Event 5](4.5-event5/)
+Tôi ghi lại cách chương trình dùng Kiro và Amazon Bedrock AgentCore để minh họa hai công việc khác nhau trong quá trình xây dựng và vận hành ứng dụng AI.
 
-**FCAJ Community Day**
+## 4.5. [FCAJ Community Day](4.5-event5/)
 
-- **Thời gian** 09:00–12:00, thứ Bảy, 31/10/2026
+- **Thời gian** 09:00–12:00, 31/10/2026
 - **Địa điểm** Bitexco Financial Tower, số 2 Hải Triều, TP.HCM
 - **Vai trò** Người tham dự trực tiếp
+
+Hai phiên về AWS Lambda Web Functions và Amazon SQS giúp tôi hiểu rõ hơn cách tách phần trả lời yêu cầu web khỏi phần xử lý PDF chạy nền trong PolicyOS AI.
+
+## 4.6. [AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City](4.6-event6/)
+
+- **Thời gian** 09:00–12:00, 05/12/2026
+- **Địa điểm** Văn phòng AWS, tầng 26, Bitexco Financial Tower, TP.HCM
+- **Vai trò** Người tham dự trực tiếp
+
+Chương trình điểm lại phần chia sẻ về Kiro tại AWS re:Invent 2026 và có thử thách xây dựng ứng dụng full-stack trong 90 phút.

@@ -6,27 +6,26 @@ chapter: false
 pre: " <b> 4.5. </b> "
 ---
 
-### Tổng quan sự kiện
+## Thông tin sự kiện
 
-- **Tên sự kiện** FCAJ Community Day
 - **Thời gian** 09:00–12:00, thứ Bảy, 31/10/2026
 - **Địa điểm** Bitexco Financial Tower, số 2 Hải Triều, TP.HCM
 - **Vai trò** Người tham dự trực tiếp
 
-### Chủ đề và điểm nổi bật
+## Nội dung tôi theo dõi
 
-- **Phát triển phần mềm và đào tạo** Kinh nghiệm tổ chức quy trình phát triển phần mềm ở quy mô lớn và những kỹ năng sinh viên cần chuẩn bị trước khi đi làm.
-- **Kiến trúc AWS** Phiên AWS Lambda Web Functions bàn về xử lý yêu cầu HTTP trong ứng dụng serverless. Phiên Amazon SQS giải thích cách dùng hàng đợi để xử lý bất đồng bộ và giảm phụ thuộc giữa các thành phần.
-- **Thực tập và mã nguồn mở** Chương trình có phần chia sẻ kinh nghiệm áp dụng AWS vào dự án thực tập, cách bắt đầu đóng góp mã nguồn mở và duy trì thói quen đóng góp.
+- **AWS Lambda Web Functions** Phiên chia sẻ giới thiệu cách ứng dụng web nhận yêu cầu HTTP trên Lambda. Tôi ghi lại chủ đề này để đọc thêm và viết bài về cách gửi cập nhật trạng thái qua HTTP.
+- **Amazon SQS** Phiên này giải thích cách tách bên gửi tác vụ khỏi bên xử lý. Điều đó giúp tôi hình dung ứng dụng có thể phản hồi sau khi ghi nhận yêu cầu, còn tác vụ tiếp tục chạy ở phía sau.
+- **Kinh nghiệm thực tập** Tôi theo dõi phần chia sẻ về việc áp dụng AWS vào một dự án thực tập. Lịch chương trình còn có các phiên về phát triển phần mềm, đào tạo và đóng góp mã nguồn mở.
 
 [Chương trình sự kiện trên Luma](https://luma.com/1izeyind)
 
-### Cảm nhận cá nhân
+## Bài học rút ra
 
-Buổi chia sẻ giúp tôi liên hệ hai chủ đề đã học trong kỳ thực tập. Lambda xử lý yêu cầu web, còn SQS giữ các tác vụ có thể xử lý sau để ứng dụng phản hồi mà không phải đợi tác vụ hoàn tất.
+Tôi liên hệ hai phiên kỹ thuật với bước xử lý PDF của PolicyOS AI. Sau khi gửi PDF, người dùng cần biết hệ thống đã nhận tài liệu và đang xử lý ở bước nào. Worker có thể đọc tài liệu qua luồng chạy nền, còn giao diện hiển thị trạng thái trong lúc chờ. [Nhật ký tuần 18]({{< relref "/1-Worklog/1.18-Week18" >}}) · [Bài viết về Lambda Web Functions]({{< relref "/3-BlogsPosted/3.2-Blog2" >}})
 
-### Hình ảnh sự kiện
-
-![Phiên chia sẻ về AWS Lambda Web Functions](../../../images/events/fcaj-community-day-2026/lambda-web-functions.png)
+## Hình ảnh sự kiện
 
 ![Ảnh lưu niệm cùng các bạn tại FCAJ Community Day](../../../images/events/fcaj-community-day-2026/attendee-photo.png)
+
+![Phiên chia sẻ về AWS Lambda Web Functions](../../../images/events/fcaj-community-day-2026/lambda-web-functions.png)

@@ -1,10 +1,34 @@
 ---
-title: "Demo — 5 to 7 minutes"
+title: "PolicyOS AI demo"
 date: 2026-10-21
 weight: 4
 menuTitle: "Demo"
 pre: " <b> 5.1.4. </b> "
+disableToc: true
 ---
+
+{{< project-navigation >}}
+
+## A 5–7 minute walkthrough
+
+Open the [citation lab]({{< relref "/5-Workshop/5.5-Exercises/Citations" >}}), [architecture diagram]({{< relref "/5-Workshop/5.3-Architecture" >}}) and [evidence table]({{< relref "/5-Workshop/5.8-Evidence" >}}) before presenting. The tabs show how the user works, where the data flows and what was verified.
+
+| Time | What to show |
+| --- | --- |
+| 0:00–0:45 | Introduce the problem: a customer needs to know which clause applies and be able to read its source page. |
+| 0:45–2:00 | Use the [SS1 diagram](/aws-internship-worklog/images/2-Proposal/policyos-ai-ss1-architecture.png) to follow Cognito, the API and S3 through SQS and the worker to the source page. |
+| 2:00–4:20 | Open the local sample capture, point to **30 days on page 1** and show the insufficient-evidence response for the delivery fee. In the SS1 results, **30 days on page 1** came from the explicit control case and **7 business days on page 2** from C1. The original F1 was refused. |
+| 4:20–5:30 | Show [Console captures and acceptance evidence]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop#9-verification-evidence" >}}). Explain JWT authentication and the separate API ownership check. |
+| 5:30–6:30 | Explain the assumptions behind [AWS costs]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}}) and the different verification scopes of R7-RC2 and SS1. |
+
+Present this walkthrough with saved evidence. Use the [recorded SS1 acceptance demo]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) when presenting offline. Sign-in, file uploads and new questions are part of the lab when an approved environment and account are available.
+
+For the remaining workflows, use the [five-workflow evidence table]({{< relref "/5-Workshop/5.8-Evidence#compare-the-five-business-workflows" >}}). Point to the rating on the correct answer, consent before sending a support request, and what the customer sees when a policy is published and effective.
+
+<details>
+<summary>Historical records</summary>
+
+Earlier records and links are retained for dated reference.
 
 <!-- policy-assistant-managed:begin -->
 ## Primary application — documentation update, 6 November 2026
@@ -68,3 +92,5 @@ Use `docs/architecture-self-draw.md` (the worksheet; application repository) and
 ## Budget and operation boundaries
 
 The account Budget is 20 USD/month, not a hard spending cap; the tag-filtered 10 USD test Budget is PENDING. Use saved retry/DLQ evidence. Do not create messages or delete data to improve alarm appearance; cleanup/Retain operations need separate approval.
+
+</details>

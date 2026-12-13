@@ -1,5 +1,5 @@
 ---
-title: "COST — giá AWS chính thức"
+title: "Dự toán chi phí AWS"
 date: 2026-10-21
 weight: 3
 menuTitle: "Chi phí AWS"
@@ -7,6 +7,13 @@ pre: " <b> 5.1.3. </b> "
 ---
 
 {{< project-navigation >}}
+
+## Hai kịch bản dự toán dùng trong báo cáo
+
+- **4,40 USD/tháng** là kết quả Calculator dùng khi trình bày, với 20.000 lượt API và 200 trang OCR mỗi tháng. [Mở bản dự toán 11 dịch vụ](https://calculator.aws/#/estimate?id=3db741ab8ea57119cfcc0625e23fc9a0b67e57bb)
+- **7,10 và 11,97 USD/tháng** là hai mức tải trong bảng mô hình bên dưới và trong [Bản đề xuất]({{< relref "/2-Proposal" >}}). Hai tài liệu dùng giả định và phạm vi dịch vụ riêng.
+
+Các con số là ước tính trước ưu đãi và thuế. Ngưỡng theo dõi ngân sách xem ở phần dưới.
 
 ## Dự toán bản chính · 12/11/2026
 

@@ -6,139 +6,153 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# PolicyOS AI — Policy lookup assistant for an accessories shop
+<link rel="stylesheet" href="/aws-internship-worklog/css/proposal.css">
 
 ## 1. Executive summary
 
-PolicyOS AI helps customers look up return, warranty, shipping, and payment terms. Answers include a policy or PDF excerpt so customers can check the source. Administrators can draft and publish policies and handle support requests.
+**PolicyOS AI** helps customers of an accessories shop look up returns, warranty, delivery and payment terms. Customers can ask about a published shop policy or a PDF owned by their account. The application shows the source so they can check the original clause. Administrators manage published content and handle support requests.
 
-[Open PolicyOS AI](https://djreo5eptvwk5.cloudfront.net/) · [Read the final workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
+I completed PolicyOS AI as an **individual project**. My work covered the problem definition, AWS architecture, application development, deployment, verification and the bilingual Workshop.
 
-### 1.1. Project goals
-
-- **Customers** Get an answer, the cited excerpt, and a link to its source in one place. They can open the original page to check eligibility and exceptions.
-- **Administrators** Prepare private drafts, compare changes with the current publication, and control effective dates. When a question requires order verification, staff receive a request the customer has reviewed before sending.
-- **Operators** Follow errors, document status, and usage at each step so they can determine whether to inspect the interface, API, queue, or AI service.
+[Open the public application](https://djreo5eptvwk5.cloudfront.net/) · [Open the hands-on Workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
 
 ## 2. Problem and scope
 
-The shop receives recurring questions such as how long returns are accepted and which warranty conditions apply. Customers need the relevant clause to check an answer and avoid relying on outdated terms.
+A customer asking “Can I still return this item?” can receive the right number and still apply the rule incorrectly if the answer omits the product category, effective date or an exception. When policies span several files and older versions remain available, customers struggle to identify the applicable clause. Staff spend time finding the same terms and explaining them again.
 
-| User | Need | Application workflow |
-| --- | --- | --- |
-| Customer | Find an answer and check its basis | Choose published shop policies or an account-owned PDF, then open the excerpt and source page. Send a support request when staff verification is needed. |
-| Administrator | Manage content and customer support | Draft, publish, or archive policies, set effective dates, and track support requests. |
+The goal is to put the answer, original clause and source page in one workflow. The application restricts lookup by account permissions and publication status. When the evidence is insufficient, the expected response explains that limitation so the customer can ask staff to help.
 
-The scope covers one shop. Staff handle order verification, warranty approval, and refund processing.
+| Workflow | Value within the proposed scope |
+| --- | --- |
+| Document upload and processing | Customers have a private PDF library and can check processing status and source pages. |
+| Question answering with citations | Customers select the sources to search and compare the answer with the original clause. |
+| Answer feedback | Customers rate answers and administrators review aggregate feedback. |
+| Support requests | Customers review what they will share before sending it. Staff can take ownership of a request and hand it over when needed. |
+| Policy publication | Administrators draft, review effective dates, publish and unpublish policies. |
 
-### 2.1. Use cases
-
-1. **Look up a shop policy.** A customer asks how long returns are accepted. The app selects from published policies in effect and displays the clause for verification.
-2. **Ask about a private PDF.** The customer uploads a document to their library, waits for processing, and selects **Selected PDF only**. They can open a citation to see the page and excerpt.
-3. **Update a policy.** An administrator drafts the changes and checks the effective start and end dates. A published policy enters retrieval during its effective period. If an older version is needed, the administrator restores it to a draft for review.
-4. **Request staff assistance.** When order status or a product fault needs verification, the customer reviews the request and consents to send it. Staff can take ownership, reply, or hand it over.
-
-### 2.2. Assumptions and exclusions
-
-The design serves one shop. The person responsible for policy content needs to approve the material used for presentation. The handover covers documents, policy lookup, and in-app support. Order synchronization, payments, warranty decisions, and automatic refunds are outside the scope.
+The proposal serves **one shop** and uses **sample policies** in the demo. The shop is responsible for order verification, warranty approval, payment and refunds.
 
 ## 3. Solution architecture
 
 ### 3.1. Architecture diagram
 
-*Place for the PolicyOS AI architecture diagram.*
+[![PolicyOS AI SS1 architecture showing identity, document processing, question answering and monitoring](/aws-internship-worklog/images/2-Proposal/policyos-ai-ss1-architecture.png)](/aws-internship-worklog/images/2-Proposal/policyos-ai-ss1-architecture.png)
+
+The **SS1 diagram in the submission** specifies **56 API routes**, of which **55 require JWT authentication**. Select the image to open it at full size. The results section records public R7-RC2 and the separate SS1 acceptance environment.
 
 ### 3.2. Service layers
 
-| Workflow | Services and responsibilities |
+| System area | Design and rationale |
 | --- | --- |
-| Open the application and sign in | CloudFront serves the frontend from a private S3 bucket through OAC. Cognito handles sign-in, API Gateway validates JWTs, and Lambda checks application permissions. |
-| Upload and process a PDF | The browser uploads directly to S3 using a presigned form. DynamoDB tracks the document and version. SQS delivers work to a Lambda worker. Textract supports text extraction for eligible scans. |
-| Answer with citations | The application ranks excerpts by keywords within the selected scope. In AI mode, Amazon Bedrock generates an answer from the selected excerpts. The application verifies cited sources before saving and links to the relevant PDF page. |
-| Monitor and recover | CloudWatch records logs and metrics. SQS dead-letter queues retain work for investigation. EventBridge schedules checks for stalled work. |
+| Frontend and identity | CloudFront serves the frontend from a private S3 bucket through OAC. Cognito handles sign-in. API Gateway validates the JWT, and the API Lambda checks permissions and ownership. |
+| PDF upload and processing | The browser uploads directly to S3 using a time-limited signed form. The API verifies the object version and records metadata in DynamoDB. DynamoDB Streams invokes the Dispatcher, which sends work to SQS for the Worker. This lets the upload complete separately from document processing. |
+| Text extraction and answering | The Worker uses the PDF Parser to read the text layer. Eligible scanned files can fall back to Textract. The API ranks excerpts by keyword within authorized sources, calls Global Claude Haiku 5.5 through Amazon Bedrock and validates citations before saving. |
+| Recovery and monitoring | In SS1, two dead-letter queues separate document processing and dispatch failures. EventBridge invokes Recovery every minute. CloudWatch records logs, metrics and alarms with SNS notifications. AWS SAM defines the deployable infrastructure. |
 
 ### 3.3. PDF workflow from upload to citation
 
-1. **Create an upload session.** The browser requests a session. Lambda associates it with the signed-in account and returns a signed upload form. The browser sends the PDF to the private document bucket.
-2. **Confirm the version.** After the upload, the browser submits the file for processing. The API records the S3 object version and document status in DynamoDB. DynamoDB Streams sends the change to a dispatcher, which queues the work in SQS.
-3. **Process in the background.** The worker reads the recorded version, extracts text by page, and saves the result for the library. Eligible scans can use Textract. Persistent failures go to a dead-letter queue, and an EventBridge schedule checks for stalled work.
-4. **Select sources and answer.** The customer chooses shop policies, private PDFs, or both. The app ranks matching excerpts within the selected scope. In AI mode, Bedrock generates an answer from those excerpts. The API verifies the citations before saving, and opening a PDF citation checks account access before displaying the page.
+1. The customer signs in, requests an upload session and sends the file to the private document bucket.
+2. The API verifies the S3 version, saves metadata and starts the background processing workflow. The Worker reads the exact version, extracts text by page and updates the document status.
+3. The customer selects the PDF and asks a question. A supported answer points to the original clause and page. When a customer opens the source, the API checks document access again.
 
-### 3.4. Deployment and operations
+### 3.4. Design decisions
 
-AWS SAM describes application infrastructure so the template and Lambda builds can be checked with the source. Release records compare frontend files and Lambda packages before updating the public app. The public and R3 staging environments use separate stacks. The backend and storage run in Singapore. Workshop evidence records one Bedrock Global inference invocation processed outside Singapore. [Deployment and testing guide]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
+- **Separate upload from processing.** Direct upload to S3 lets the API manage upload sessions and check access without receiving the entire PDF. SQS holds work for the Worker and makes failed jobs easier to trace. Recording the S3 version with each job keeps processing tied to the submitted file, even after another upload uses the same key.
+- **Retrieve excerpts before generating an answer.** Keyword ranking makes it possible to inspect the passages supplied to the model. When the wording differs from the source or the context is incomplete, acceptance checks cover abstention and the separate attribution of conflicting clauses.
+- **Separate document storage from inference routing.** The application's backend and primary document storage are in Singapore. Bedrock's Global inference profile may process a request in another supported AWS Region. The demo uses synthetic data. The shop would need to review its data requirements before using customer PDFs. [Amazon Bedrock cross-Region inference](https://docs.aws.amazon.com/bedrock/latest/userguide/global-cross-region-inference.html).
 
-## 4. Security and acceptance criteria
+## 4. Implementation plan and milestones
 
-- **PDF access** Check that a different account is denied access to a private document. The backend checks the JWT identity against the stored owner.
-- **Eligible policy sources** Check that lookup uses published policies that are in effect. Administrators can review a separate draft before publishing it.
-- **Verifiable answers** Check the clause, excerpt, and page number. When the source lacks an answer, the application should report insufficient evidence.
-
-On **27 November 2026**, one AI answer on the public app cited **page 2** of an 11-page policy PDF correctly. On 28 November, reopening the saved answer displayed the highlighted excerpt and the full source page. [Verification record]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
-
-### 4.1. Acceptance cases and expected results
-
-| Check | Expected result | Reference |
-| --- | --- | --- |
-| Sign-in and API | Sign-in returns the user to the app. The account endpoint returns `401` without a session. | Connection check in the workshop. |
-| Document isolation | Account A can open its PDF. Account B cannot see it in the library or access it directly. | Ownership tests exist. Repeat with two authorized accounts on the public app. |
-| Selected source scope | Selected-PDF mode only uses that document. An out-of-scope question reports insufficient evidence. | Sample PDF and extract-only workshop exercise. |
-| Effective policy dates | Drafts, expired policies, and policies with future start dates are excluded from retrieval. | [Policy validity record]({{< relref "/5-Workshop/5.7-PolicyAssistant/PolicyValidity" >}}). |
-| Citations and history | Page and excerpt match the source. Reopening a saved answer still opens its source. | November 27–28 verification. |
-
-The November 28–29 record lists **490 passing Python tests and 123 passing frontend tests locally**. SAM built all six functions. Eleven live cases were skipped in that run.
+| Milestone | Recorded work and outcome |
+| --- | --- |
+| October 2026 | Defined the scope, mapped the document workflow and designed access tests. The AI Pilot checked one cited answer on AWS TEST. [Design worklog]({{< relref "/1-Worklog/1.14-Week14" >}}) · [AI Pilot worklog]({{< relref "/1-Worklog/1.17-Week17" >}}) |
+| November 2026 | Refined policy publication, checked effective dates and ran R3 staging checks. Verified one source-page navigation case on the public release. [Citation worklog]({{< relref "/1-Worklog/1.22-Week22" >}}) |
+| **30 November 2026** | I submitted the PolicyOS AI architecture diagram as XML. |
+| **8 December 2026** | Handed over public R7-RC2 within the scope verified for that release. |
+| **10–11 December 2026** | Completed the SS1 acceptance cases in a separate environment and recorded the results in the requirements matrix. [Handover worklog]({{< relref "/1-Worklog/1.24-Week24" >}}) |
+| **15 December 2026** | Final deadline for the internship documentation and required links. |
 
 ## 5. Cost estimate
 
-The documented estimate is **USD 7.10/month at baseline usage** and **USD 11.97/month at higher usage** under 30-day assumptions before credits and tax. Inputs include users, questions, tokens, OCR pages, and storage. The planning threshold is **USD 50/month**. The 29 November record shows an account-wide alert budget of **USD 100/month**. [Cost model and assumptions]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}})
+The 30-day estimate models the serverless design in Singapore. The baseline is **USD 7.10 per month** and the higher-use scenario is **USD 11.97 per month**, before discounts and taxes.
 
-### 5.1. Cost assumptions
+### 5.1. Assumed usage over 30 days
 
-| Input over 30 days | Baseline | Higher usage |
+| Input | Baseline | Higher use |
 | --- | ---: | ---: |
-| Monthly active users | 50 | 150 |
+| Active users | 50 | 150 |
 | PDF uploads | 100 | 300 |
 | OCR pages | 200 | 600 |
 | Questions using AI | 1,000 | 2,000 |
-| Tokens per question | 8,000 input / 900 output | 8,000 input / 900 output |
+| Tokens per question | 8,000 input, 900 output | 8,000 input, 900 output |
 
-The estimate also includes API calls, background Lambda work, queues, S3 files and versions, DynamoDB, CloudFront, logs, and alerts. Compare actual OCR volume, model calls, and log storage against these assumptions once usage data is available. Budget alerts can arrive after charges accrue.
+### 5.2. Estimated cost by service
 
-## 6. Handover and risks
+| Cost group | Baseline | Higher use |
+| --- | ---: | ---: |
+| Bedrock token usage | USD 1.25 | USD 2.50 |
+| Textract OCR pages | USD 0.30 | USD 0.90 |
+| Other services in the estimate | USD 5.55 | USD 8.57 |
+| **Monthly total** | **USD 7.10** | **USD 11.97** |
 
-| Deliverable | Contents |
+At baseline, 1,000 questions use **8 million input tokens** and **0.9 million output tokens**, estimated at **USD 1.25** for Bedrock. Textract costs an estimated **USD 0.30** for **200 OCR pages**. The remaining estimate covers the API, background processing, queues, storage, CloudFront and monitoring. In operation, I would track OCR pages, tokens, logs and S3 object versions against the estimate. AWS Budgets provides cost alerts. [Detailed cost estimate]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}})
+
+## 6. Risks and mitigations
+
+| Risk | Mitigation |
 | --- | --- |
-| Application and source | Public application, reproduction instructions, and verification records scoped to each release. |
-| Bilingual workshop | Exercises for uploading a PDF, asking a question, opening a citation, checking access, and handling errors. |
-| Acceptance records | Test reports, PDF citation evidence with private details removed, and the cost estimate. |
+| The citation opens the right page but the answer applies the wrong rule | Check the clause, exceptions and scope. Test supported answers, insufficient evidence and conflicting sources. |
+| One account accesses another customer's PDF | Enforce ownership in the API and use paired requests from two accounts against the same document. |
+| The wrong object version is processed or a job stalls | Record the S3 version with the job, track its state and verify recovery and both dead-letter queues in the acceptance environment. |
+| Customers rely on a sample policy | Have the shop approve actual terms, dates and consent text before offering the workflow to customers. |
+| Scanned documents increase operating costs | Track OCR pages, model requests and logs. Review the estimate before increasing workload. |
 
-Before serving customers, the shop needs to approve its policy content and verify open operational cases, including scanned PDFs and document isolation between two accounts on the public app.
+## 7. Acceptance criteria and results
 
-### 6.1. Project and submission milestones
+### 7.1. Acceptance checks for each workflow
 
-| Milestone | Work recorded or scheduled |
+| Workflow | What to verify |
 | --- | --- |
-| October 2026 | Defined scope, sign-in, document ownership, and PDF processing. Accepted one AI Pilot sample question and updated the admin draft and publishing workflow. |
-| Early November 2026 | Reviewed CloudFront releases, tested policy effective dates, and reviewed support, draft restoration, and follow-up questions. |
-| November 25–29, 2026 | Checked R3 staging, recorded public-app PDF citation evidence, and compiled the bilingual workshop. |
-| November 30, 2026 | Submission deadline. Check the worklog, workshop, diagram, estimate, and evidence before submitting. |
+| PDF upload and processing | The stored version matches the submitted file. After processing, the user can open the correct document, page and extracted text. |
+| Question answering with citations | The answer matches the clause and links to the correct document, page and version. A different account cannot open the private source. Insufficient evidence receives an appropriate refusal. |
+| Answer feedback | Feedback is saved against the intended answer and appears in the aggregate results. |
+| Support requests | The request is created after consent. Staff can see the information shared through that request. |
+| Policy publication | Saving a draft leaves customer search results unchanged. Once published, a policy is eligible only during its effective period. |
 
-### 6.2. Risks and mitigations
+**Example from SS1 acceptance.** In the original F1 case, **30 days** was a condition about the invoice. When asked for the claim submission deadline, the application reported insufficient evidence because the source gave no filing deadline. A separate control PDF explicitly set a 30-day deadline. The application answered from that clause and cited the relevant excerpt on page 1.
 
-| Risk | Handling |
+### 7.2. Results by environment
+
+| Environment | Recorded outcome |
 | --- | --- |
-| A source changes or lacks evidence | Limit retrieval to the selected scope, recheck citations before saving, and report insufficient evidence where needed. |
-| PDF processing stalls or fails | Show document status, check the stored S3 version, and inspect failed queue items to locate the stalled step. |
-| Two administrators edit at once | Reject stale writes using revision checks and reload the current draft before saving again. |
-| More users or scanned PDFs increase costs | Review usage and budget alerts before expanding the scope. |
+| **Public R7-RC2** | The handover records **57 routes, 56 JWT-protected routes** and **60/63** on the strict SS1 conformance comparison. [R7-RC2 deployment record](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/DEPLOYMENT.md) |
+| **Separate SS1 acceptance environment** | The record shows **63/63 requirements passed**, with **56 routes**, **55 JWT-protected routes** and five business workflows. This result is tied to acceptance commit [8d52458](https://github.com/HuynhHao080/aws-policy-assistant/commit/8d52458ca378d666d7d89ccf3c9820a2082e19f8). [63-requirement acceptance matrix](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv) |
 
-[Submission package]({{< relref "/5-Workshop/5.7-PolicyAssistant/Submission" >}}) · [Detailed design notes]({{< relref "/2-Proposal/CurrentSolution" >}}) · [Proposal history]({{< relref "/2-Proposal/History" >}})
+**Public release scope.** These numbers identify individual requirements in the [SS1 acceptance matrix](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv).
+
+- **Requirement 09 · API routes.** The public release retains a route alias for compatibility and has 57 routes. SS1 specifies 56.
+- **Requirement 10 · Answer and source.** The public evidence did not cover every required case for checking that the cited clause supports the answer and comes from the correct source.
+- **Requirement 31 · Dead-letter queue.** The public record did not verify that SQS moves a failed document job to the Document DLQ after three receives.
+
+R7-RC2 evidence covers the guest UI and the /health response. Authenticated browser and ordinary PDF upload checks were recorded separately in SS1 acceptance. [Testing scope by release](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TESTING.md).
+
+**SS1 evidence.** I recorded Cognito OTP verification, citation navigation in Chromium and receipt of a CloudWatch → SNS alert email on the acceptance stack. The answer and OCR results are tied to the documented fixtures and criteria. Before shop use, I would repeat the evaluation with approved policies and representative documents.
+
+**Offline verification.** The test ledger records 139/139 frontend checks and 86/86 conflict and OCR checks in the fixture-backed run. Those local runs have a separate scope from the AWS acceptance matrix. [Consolidated test ledger](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/CONSOLIDATED-TEST-LEDGER.md).
+
+[See the acceptance milestones and commit in the Worklog]({{< relref "/1-Worklog/1.24-Week24" >}}).
+
+## 8. Handover materials
+
+- [PolicyOS AI Workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) walks through a PDF case and checking the answer against the source.
+- [Submission and presentation guide]({{< relref "/5-Workshop/5.7-PolicyAssistant/Submission" >}}) lists the documentation, demo steps and links.
+- The [detailed November design]({{< relref "/2-Proposal/CurrentSolution" >}}) and [proposal history]({{< relref "/2-Proposal/History" >}}) preserve the decisions and evidence recorded at each stage.
 
 <details>
-<summary>Release synchronization notes</summary>
+<summary>Release records</summary>
 
 <!-- policy-assistant-managed:begin -->
-[Release records]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}})
+[Release-by-release records]({{< relref "/5-Workshop/5.7-PolicyAssistant/CurrentRelease" >}})
 <!-- policy-assistant-managed:end -->
 
 </details>

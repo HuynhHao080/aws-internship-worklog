@@ -1,6 +1,6 @@
 ---
 title: "The AI cited the right PDF page. Did it apply the right rule?"
-date: 2024-01-01
+lastmod: 2026-12-13
 weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
@@ -81,6 +81,10 @@ I would classify outputs by the action the user receives. If the relevant facts 
 | Two clauses in the applicable version conflict | Hand off to staff and preserve both citations | Relevant passages and reason for review |
 
 I would count correct version selection, correct use of exceptions, and appropriate clarification separately. A single score could hide regressions. For instance, citation accuracy might improve while the assistant misses more exceptions. Keeping the measures distinct makes it easier to explain what changed for the user.
+
+## What I took back to PolicyOS AI
+
+The SS1 acceptance case F1 illustrates why the clause and its conditions matter as much as the citation. The original PDF contained a 30-day invoice condition, and the application reported insufficient evidence for a claim filing deadline. A separate control PDF stated a 30-day filing deadline, and that case verified the citation to page 1. Automated Reasoning is the extension explored in the article. [SS1 matrix, requirement 10](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv).
 
 ## References
 

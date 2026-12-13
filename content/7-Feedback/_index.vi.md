@@ -1,55 +1,32 @@
 ---
-title: "Chia Sẻ và Góp Ý"
+title: "Chia sẻ và góp ý"
 date: 2024-01-01
+lastmod: 2026-12-13
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
-> Tôi chia sẻ trải nghiệm của mình trong chương trình **First Cloud AI Journey (FCAJ)**, từ các buổi học AWS và hoạt động cộng đồng đến quá trình phát triển **PolicyOS AI**.
+Điều tôi thích nhất ở **First Cloud AI Journey (FCAJ)** là có thời gian học một chủ đề, thử đưa vào dự án rồi quay lại tìm hiểu sâu hơn khi gặp vướng mắc. Với PolicyOS AI, cách học đó giúp tôi theo một bài toán đến lúc có thể hướng dẫn người khác thực hành.
 
-### Đánh giá chung
+## Cảm nhận về chương trình
 
-**1. Môi trường học tập và làm việc**\
-Tôi có cơ hội học theo từng chủ đề rồi áp dụng vào dự án. Khi phát triển PolicyOS AI, tôi có thể quay lại những nội dung đã học về IAM và serverless để giải thích cách ứng dụng xác thực người dùng và xử lý tài liệu.
+Buổi trao đổi với mentor trong tuần đầu giúp tôi chốt mục tiêu học và biết cần chuẩn bị quyền truy cập AWS nào trước khi làm lab. Tôi thấy các buổi cộng đồng bổ sung khá tốt cho việc tự học. Chẳng hạn, khi nghe chia sẻ về Amazon SQS tại FCAJ Community Day, tôi nghĩ ngay tới trường hợp khách tải PDF xong và cần biết hệ thống đang xử lý đến đâu. Buổi trò chuyện với Tiến sĩ Werner Vogels cũng khiến tôi chú ý hơn đến việc theo dõi ứng dụng sau khi triển khai. [Nhật ký tuần 1]({{< relref "/1-Worklog/1.1-Week1" >}}) · [FCAJ Community Day]({{< relref "/4-EventParticipated/4.5-Event5" >}}) · [Buổi trò chuyện với Tiến sĩ Werner Vogels]({{< relref "/4-EventParticipated/4.3-Event3" >}})
 
-**2. Sự hỗ trợ từ mentor và ban tổ chức**\
-Trong tuần đầu, tôi trao đổi với mentor để làm rõ mục tiêu học tập và chuẩn bị quyền truy cập AWS cho phần thực hành. Tôi mong có thêm những buổi góp ý ngắn ở hai mốc là chốt kiến trúc và kiểm tra luồng chính của dự án.
+Tôi làm PolicyOS AI cá nhân. Trải nghiệm phối hợp tôi nhớ nhất là chuỗi Prove It với HCM15 Tyrex. Khi cả nhóm nghĩ đến nhiều nguyên nhân cho cùng một dấu hiệu, bảng bằng chứng giúp chúng tôi biết chỗ nào đã kiểm và chỗ nào còn suy đoán. Tôi thích cách buổi điều tra buộc mỗi người giải thích vì sao mình tin vào một dữ kiện, nhất là lúc phải chốt báo cáo trong thời gian ngắn. [Ghi chép Prove It]({{< relref "/4-EventParticipated/4.1-Event1" >}})
 
-**3. Mức độ phù hợp với chuyên ngành**\
-Dự án kết nối kiến thức lập trình web, cơ sở dữ liệu và bảo mật. Tôi áp dụng chúng vào một thao tác cụ thể của người dùng, từ tải PDF lên đến kiểm tra quyền đọc và mở trang được trích dẫn.
+## Điều tôi hài lòng nhất
 
-**4. Cơ hội học hỏi và phát triển kỹ năng**\
-Community Day giúp tôi tìm hiểu Lambda Web Functions và SQS. Với PolicyOS AI, việc tách bước tải lên khỏi xử lý PDF giúp tôi hiểu rõ hơn cách ứng dụng theo dõi một tác vụ chạy bất đồng bộ.
+Tôi hài lòng với kỳ thực tập vì có cơ hội thử những gì học được trên một sản phẩm cụ thể. Có một lần tôi bấm dẫn nguồn từ câu trả lời và mở đúng **trang 2 của PDF chính sách 11 trang**. Khi đọc cả câu được tô và đoạn xung quanh, tôi thấy người dùng có thể tự quyết định câu trả lời có phù hợp với trường hợp của họ. Đến lúc viết Workshop, tôi chọn lại các bước cần thiết để người đọc có thể tự làm thao tác đó. Đây là kết quả tôi muốn giữ lại nhất sau kỳ thực tập. [Nhật ký tuần 22]({{< relref "/1-Worklog/1.22-Week22" >}}) · [Workshop PolicyOS AI]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
 
-**5. Văn hóa chia sẻ và tinh thần làm việc nhóm**\
-Qua ba buổi Prove It cùng nhóm HCM15 Tyrex, tôi luyện cách chia việc và đối chiếu bằng chứng trước khi thống nhất kết luận. Khi thời gian có hạn, việc ghi nguồn ngay từ đầu giúp cả nhóm dễ rà lại báo cáo.
+## Góp ý cho các khóa sau
 
-**6. Hỗ trợ và cơ hội dành cho thực tập sinh**\
-Tôi đánh giá cao cơ hội tham gia Community Day và buổi trò chuyện với Dr. Werner Vogels. Các buổi này giúp tôi tiếp cận thêm những góc nhìn về công việc kỹ thuật bên cạnh các bài thực hành.
+- **Cho một mẫu minh chứng ngay từ đầu.** Với worklog, workshop và demo, một ví dụ ngắn gồm việc đã làm, ngày, môi trường và kết quả sẽ giúp học viên biết cần lưu gì trong lúc thực hành.
+- **Có hai mốc trao đổi ngắn với mentor.** Khi chốt kiến trúc, học viên mang sơ đồ và một luồng người dùng để hỏi về quyền và phạm vi. Trước demo, dùng lại luồng đó để xem các bước đã rõ và kết quả đã có minh chứng chưa.
+- **Thêm bài xử lý sự cố nhỏ có giới hạn chi phí.** Chẳng hạn, cho sẵn một tác vụ PDF chờ lâu, yêu cầu xác định bước đang vướng từ trạng thái và log, rồi kiểm lại tài nguyên sau khi dọn. Sau các bài điều tra nhóm, có thể dành vài phút để so sánh cách mỗi nhóm kiểm bằng chứng.
 
----
+## Có nên giới thiệu FCAJ cho bạn bè?
 
-### Câu hỏi mở rộng
+Có. Tôi sẽ giới thiệu FCAJ cho bạn nào muốn học cloud qua một ứng dụng tự tay xây dựng. Tôi sẽ khuyên bạn chọn một luồng đủ nhỏ để làm tới nơi, chẳng hạn tải một tệp và đọc lại kết quả, rồi mới thêm các chức năng khác. Làm vậy thì mỗi tuần đều có một phần cụ thể để nhìn lại và trình bày.
 
-- **Điều bạn hài lòng nhất trong kỳ thực tập là gì?**\
-  Tôi hài lòng nhất khi mở được đúng trang 2 của PDF từ một câu trả lời AI, rồi kiểm tra được đoạn trích ngay trên trang. Đó là bước cho thấy người dùng có thể tự đối chiếu câu trả lời. [Workshop PolicyOS AI]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
-
-- **Chương trình nên cải thiện điều gì cho các khóa sau?**\
-  Tôi mong danh sách yêu cầu cho worklog, đề xuất, workshop và minh chứng được công bố sớm, kèm một ví dụ ngắn cho từng loại. Như vậy, học viên có thể lưu kết quả ngay khi làm.
-
-- **Bạn có giới thiệu chương trình này cho bạn bè không? Vì sao?**\
-  Có. Tôi sẽ giới thiệu cho những bạn muốn học cloud và AI qua một dự án có thể tự xây, kiểm thử và trình bày.
-
----
-
-### Đề xuất & Mong đợi
-
-- **Bạn có đề xuất gì để nâng cao trải nghiệm thực tập?**\
-  Tôi đề xuất thêm một bài mẫu về kiểm thử tình huống lỗi và dự toán chi phí theo lượng sử dụng. Sau các hoạt động nhóm, một buổi tổng kết ngắn cũng sẽ giúp học viên học hỏi cách các nhóm khác thu thập và trình bày bằng chứng.
-
-- **Bạn có muốn tiếp tục tham gia trong tương lai không?**\
-  Tôi muốn tiếp tục tham gia các buổi chia sẻ kỹ thuật và hoạt động cộng đồng FCAJ, nhất là các buổi về serverless và ứng dụng AI có dẫn nguồn.
-
-- **Chia sẻ thêm**\
-  Tôi cảm ơn ban tổ chức và các bạn trong nhóm HCM15 Tyrex vì những cơ hội học hỏi và làm việc cùng nhau trong chương trình.
+Tôi cảm ơn mentor, ban tổ chức và các bạn HCM15 Tyrex vì những buổi chia sẻ và cơ hội cùng làm bài. Sau kỳ thực tập, tôi muốn tiếp tục theo dõi các buổi kỹ thuật về serverless và kiểm thử ứng dụng AI.

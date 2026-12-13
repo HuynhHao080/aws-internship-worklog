@@ -1,5 +1,5 @@
 ---
-title: "COST — official AWS rates"
+title: "AWS cost estimates"
 weight: 3
 date: 2026-10-21
 menuTitle: "AWS costs"
@@ -7,6 +7,13 @@ pre: " <b> 5.1.3. </b> "
 ---
 
 {{< project-navigation >}}
+
+## Cost models used in the report
+
+- **USD 4.40/month** is the Calculator estimate used in the presentation, with 20,000 API requests and 200 OCR pages each month. [Open the 11-service estimate](https://calculator.aws/#/estimate?id=3db741ab8ea57119cfcc0625e23fc9a0b67e57bb)
+- **USD 7.10 and 11.97/month** are the two workload scenarios in the model below and in the [Proposal]({{< relref "/2-Proposal" >}}). The Calculator estimate and the table use their own assumptions and service coverage.
+
+These are estimates before allowances and taxes. The budget thresholds appear below.
 
 ## Primary deployment estimate · 12 November 2026
 

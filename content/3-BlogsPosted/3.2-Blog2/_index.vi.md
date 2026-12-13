@@ -1,6 +1,6 @@
 ---
 title: "Một web server Node.js chạy thẳng trên Lambda thì khác gì?"
-date: 2024-01-01
+lastmod: 2026-12-13
 weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
@@ -85,6 +85,10 @@ Tôi sẽ dựng một bộ thử phát cùng chuỗi trạng thái cho cả hai
 | Người dùng có nhìn thấy tiến độ của đúng tài liệu không? | Dùng hai tài khoản và tài liệu mẫu thuộc mỗi tài khoản, rồi kiểm tra cả API đọc trạng thái và luồng SSE. |
 
 Sau phép thử, tôi sẽ quyết định dựa trên chênh lệch mà người dùng cảm nhận được và công sức vận hành. Nếu thay polling bằng SSE chỉ bớt được một lần chờ ngắn, lợi ích có thể nhỏ so với việc duy trì kết nối và xử lý nối lại. Nếu người dùng thường chờ trước màn hình và cần nhìn thấy nhiều bước, dữ liệu đo có thể ủng hộ việc chuyển riêng màn hình đó.
+
+## Bài học cho PolicyOS AI
+
+Màn hình tài liệu hiện theo dõi tiến độ bằng cách gọi API định kỳ. SSE trong bài là phương án để thử. Tôi sẽ so hai cách trên cùng một tác vụ PDF và đo độ trễ từ lúc Worker cập nhật đến lúc trình duyệt hiển thị. Hai ca cần giữ trong bài thử là mất kết nối giữa chừng và tài khoản khác yêu cầu theo dõi tài liệu riêng.
 
 ## Nguồn tham khảo
 

@@ -1,12 +1,32 @@
 ---
-title: "Policy Assistant submission pack"
+title: "PolicyOS AI submission"
 weight: 5
 menuTitle: "Submission package"
 pre: " <b> 5.1.5. </b> "
+disableToc: true
 ---
 
 {{< project-navigation >}}
 
+## Final submission documents
+
+- [PolicyOS AI proposal]({{< relref "/2-Proposal" >}}) and [bilingual Workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}).
+- [SS1 architecture diagram](/aws-internship-worklog/images/2-Proposal/policyos-ai-ss1-architecture.png) and [63-requirement acceptance matrix](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv).
+- [Application commit accepted on SS1](https://github.com/HuynhHao080/aws-policy-assistant/commit/8d52458ca378d666d7d89ccf3c9820a2082e19f8) and [deployment records by environment](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/DEPLOYMENT.md).
+- [Sample PDF](/aws-internship-worklog/workshop/policyos-warranty-sample.pdf) and [saved-evidence demo script]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}}).
+
+I submitted the architecture diagram as XML on **30 November 2026**. The **final submission deadline is 15 December 2026**. The individual report and Workshop URL are submitted separately through the FCAJ Portal. [FCAJ submission instructions](https://hcm-rules.awsfcaj.com/instructions)
+
+## Open during the presentation
+
+1. Start on the [Workshop landing page]({{< relref "/5-Workshop" >}}) and open the sample PDF lab in 5.5. Check both language links before submitting.
+2. Use the [diagram and Console captures]({{< relref "/5-Workshop/5.3-Architecture" >}}) to explain how the PDF goes through S3, the queue and the Worker to the cited page.
+3. Keep the [recorded SS1 demo]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) and its evidence table open. Check the labels as you move between the local lab, public R7-RC2 and SS1 acceptance.
+
+<details>
+<summary>Historical records</summary>
+
+Earlier records and links are retained for dated reference.
 
 **Primary application model:** Global Claude Haiku 5.5. The application ranks extracted PDF and policy text by keywords. Dated verification reports record their respective releases. [Model cutover evidence](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/haiku55-migration.md).
 ## Four links for the presentation
@@ -61,3 +81,5 @@ Prioritize your own architecture diagram and workshop presentation. The publishe
 | Worklog and evidence | Review daily entries, published blog posts and event evidence, then add actual links. [Evidence review]({{< relref "/0-Audit/student-evidence" >}}). |
 
 This technical material used AI assistance. Review the submission, identify your personal contributions and refer to the [FCAJ workshop requirements](https://hcm-rules.awsfcaj.com/3-project/).
+
+</details>

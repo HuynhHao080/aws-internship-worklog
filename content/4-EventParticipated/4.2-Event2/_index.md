@@ -7,33 +7,28 @@ chapter: false
 pre: " <b> 4.2. </b> "
 ---
 
-### Event Overview
+## Event information
 
-- **Event Name** AWS Cloud & AI Day Vietnam 2026 Watch Party
-- **Date & Time** Tuesday, September 29, 2026
-- **Location** AWS Office, Ho Chi Minh City
-- **Role** Attendee
+- **Date** Tuesday, September 29, 2026
+- **Venue** AWS office, Ho Chi Minh City
+- **Role** In-person attendee at the local watch party
 
-### Core Themes & Highlights
+## Sessions I followed
 
-- The keynote covered how businesses use agentic AI to modernize systems and workflows.
-- The **Builders x AI** track explored how AI agents fit into software development workflows.
-- The programme included networking with the local AWS community after the live sessions.
+I watched the keynote streamed from Hanoi, including examples of how organizations were using agentic AI to modernize their systems and processes. In **Builders x AI**, I paid attention to how teams assigned an agent a specific step within a software development workflow. The Ho Chi Minh City watch party also included time to meet other attendees after the livestream. [Official AWS agenda](https://aws.amazon.com/events/cloud-day-hanoi/agenda/)
 
-[Official AWS agenda](https://aws.amazon.com/events/cloud-day-hanoi/agenda/)
+## What I learned
 
-### Personal Reflection
+When I outlined PolicyOS AI, I used that example to define the assistant’s job. It finds and explains a policy clause from a document the user can access. The user can then open the source passage and check the answer before acting on it. [Week 14 worklog]({{< relref "/1-Worklog/1.14-Week14" >}})
 
-I attended the Watch Party at the AWS office in Ho Chi Minh City and followed the live stream from Hanoi.
+## Event Photos
 
-### Event Photos
+![Photo at the AWS office in Ho Chi Minh City](../../images/events/aws-cloud-ai-day-2026/watch-party-office-photo.png)
 
 ![Watch Party venue at the AWS office in Ho Chi Minh City](../../images/events/aws-cloud-ai-day-2026/watch-party-venue.png)
 
 ![Group photo at the Watch Party](../../images/events/aws-cloud-ai-day-2026/watch-party-group.png)
 
 ![AWS Cloud & AI Day Vietnam 2026 attendee badge](../../images/events/aws-cloud-ai-day-2026/watch-party-badge.png)
-
-![Photo at the AWS office in Ho Chi Minh City](../../images/events/aws-cloud-ai-day-2026/watch-party-office-photo.png)
 
 ![Photo with a fellow attendee at the AWS Watch Party](../../images/events/aws-cloud-ai-day-2026/watch-party-selfie.png)

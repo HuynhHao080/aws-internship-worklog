@@ -1,55 +1,32 @@
 ---
 title: "Sharing and Feedback"
 date: 2024-01-01
+lastmod: 2026-12-13
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
-> This page reflects on my experience in **First Cloud AI Journey (FCAJ)**, from AWS sessions and community events to developing **PolicyOS AI**.
+What I valued most about **First Cloud AI Journey (FCAJ)** was having time to study a topic, try it in a project and come back to it when I got stuck. With PolicyOS AI, that gave me a chance to work on one problem until I could guide someone else through it.
 
-### Overall Evaluation
+## My experience with the program
 
-**1. Learning and working environment**\
-I learned one topic at a time and then applied it to the project. While building PolicyOS AI, I returned to what I had learned about IAM and serverless systems to explain how the application authenticates users and processes documents.
+My first-week conversation with my mentor helped me set learning goals and work out which AWS access I needed for the labs. The community sessions complemented the work I did on my own. For example, the Amazon SQS session at FCAJ Community Day made me think of a customer who has just uploaded a PDF and wants to know where it is in the process. The fireside chat with Dr. Werner Vogels also made me pay more attention to what happens after an application is deployed. [Week 1 worklog]({{< relref "/1-Worklog/1.1-Week1" >}}) · [FCAJ Community Day]({{< relref "/4-EventParticipated/4.5-Event5" >}}) · [Fireside chat with Dr. Werner Vogels]({{< relref "/4-EventParticipated/4.3-Event3" >}})
 
-**2. Support from mentors and organizers**\
-In the first week, I discussed my learning goals with a mentor and prepared AWS access for the labs. I would welcome brief reviews when the architecture is ready and when the main project flow can be tested.
+I developed PolicyOS AI as an individual project. The group activity I remember most was Prove It with HCM15 Tyrex. When we considered several explanations for the same symptom, the evidence table helped us see what we had checked and what was still a guess. I appreciated having to explain why I trusted a piece of evidence, especially when we had to finish the report under time pressure. [Prove It report]({{< relref "/4-EventParticipated/4.1-Event1" >}})
 
-**3. Relevance to my academic major**\
-The project brought together web development, databases, and security. I applied them in a single user flow that covers uploading a PDF, checking read permissions, and opening a cited page.
+## What I was most satisfied with
 
-**4. Learning and skill development opportunities**\
-Community Day introduced me to Lambda Web Functions and SQS. Separating uploads from PDF processing in PolicyOS AI gave me a better understanding of how an application tracks asynchronous work.
+I was satisfied with the internship because I could apply what I learned to something that worked. In one test, I followed a citation and landed on **page 2 of an 11-page policy PDF**. Reading the highlighted sentence and the surrounding text showed me how a customer could decide whether the answer applied to their situation. When writing the Workshop, I picked the steps a reader would need to repeat that experience. That is what I most wanted to take away from the internship. [Week 22 worklog]({{< relref "/1-Worklog/1.22-Week22" >}}) · [PolicyOS AI Workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
 
-**5. Knowledge sharing and teamwork**\
-Across three Prove It sessions with HCM15 Tyrex, I practiced dividing tasks and cross-checking evidence before agreeing on findings. Recording sources early gave the team a way to review the report under time pressure.
+## Suggestions for future cohorts
 
-**6. Support and opportunities for interns**\
-I valued attending Community Day and the fireside chat with Dr. Werner Vogels. These events gave me perspectives on engineering beyond the hands-on exercises.
+- **Show an example of useful evidence at the start.** A short worklog, workshop and demo example could show how to record the task, date, environment and outcome. Interns could then collect the right evidence while they work.
+- **Offer two short mentor reviews.** At the architecture review, interns could bring a diagram and one user flow to discuss access and scope. Before the demo, they could revisit the same flow and check that the steps and evidence are clear.
+- **Add a small troubleshooting lab with a cost limit.** For example, give interns a PDF job that has been waiting too long, ask them to locate the problem using status and logs, then check the resources after cleanup. A short debrief after group investigations could also let participants compare how they checked their evidence.
 
----
+## Would I recommend FCAJ to friends?
 
-### Additional Questions
+Yes. I would recommend FCAJ to friends who want to learn cloud by building an application themselves. I would suggest starting with one manageable flow, such as uploading a file and opening the result, then adding more features. That gives them something concrete to review and explain each week.
 
-- **What did you find most satisfying during the internship?**\
-  The most satisfying moment was opening page 2 of the PDF from an AI answer and locating the cited passage on the page. That showed me how a reader could verify the answer independently. [PolicyOS AI workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
-
-- **What should the program improve for future interns?**\
-  I would publish the requirements for the worklog, proposal, workshop, and evidence early, with a short example of each. Participants could then collect evidence as they work.
-
-- **Would you recommend the program to a friend? Why?**\
-  Yes. I would recommend it to someone who wants to learn cloud and AI through a project they can build, test, and present themselves.
-
----
-
-### Suggestions and Expectations
-
-- **What would improve the internship experience?**\
-  I would add a sample covering failure cases and usage-based cost estimates. A short debrief after team activities would also let participants compare how they collected and presented evidence.
-
-- **Would you like to stay involved in the future?**\
-  I would like to attend more FCAJ technical sessions and community events, especially those focused on serverless systems and AI applications with citations.
-
-- **Any other comments?**\
-  I thank the organizers and my HCM15 Tyrex teammates for the opportunity to learn and work together during the program.
+I thank my mentor, the organizers and the HCM15 Tyrex members for the sessions and the chance to work together. After the internship, I would like to keep attending technical sessions on serverless systems and AI application testing.

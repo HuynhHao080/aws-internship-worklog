@@ -234,3 +234,9 @@ div.notices.info p {
   height: auto;
   border-radius: 8px;
 }
+
+@media (max-width: 48rem) {
+  body:is([data-url*="/3-blogsposted/"], [data-url*="/4-eventparticipated/"], [data-url*="/5-workshop/"]) #body-inner :is(h2, h3) > .anchor {
+    position: static;
+  }
+}

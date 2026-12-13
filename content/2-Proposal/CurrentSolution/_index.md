@@ -1,5 +1,5 @@
 ---
-title: "Current proposal — a policy assistant for an accessories shop"
+title: "Detailed design and cost notes from November 2026"
 weight: 0
 hidden: true
 ---
@@ -7,9 +7,9 @@ hidden: true
 {{< project-navigation >}}
 
 
-**Primary application model:** Global Claude Haiku 5.5. The application ranks extracted PDF and policy text by keywords. Dated verification reports record their respective releases. [Model cutover evidence](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/haiku55-migration.md).
+**Model selected at this stage.** Global Claude Haiku 5.5. The application ranks extracted PDF and policy text by keywords. Dated verification reports record their respective releases. [Model cutover evidence](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/haiku55-migration.md).
 
-Document review: **6 November 2026**. This AI-assisted proposal describes published code and the latest recorded deployment evidence. The student must review, practise and explain it. It does not establish FCAJ eligibility or authorize DEMO policies for real transactions. October proposals on the parent page remain historical records.
+This page preserves the November 2026 design decisions and supporting records for my individual PolicyOS AI project. See the [Proposal]({{< relref "/2-Proposal" >}}) for the final acceptance results, submission milestones and scope of each environment.
 
 ## 1. Problem, users and value
 

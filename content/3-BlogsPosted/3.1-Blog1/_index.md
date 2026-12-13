@@ -1,6 +1,6 @@
 ---
 title: "Lambda can run for 30 minutes. Should a PDF pipeline drop SQS?"
-date: 2024-01-01
+lastmod: 2026-12-13
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
@@ -88,6 +88,10 @@ The question is where the delay occurs. If the burst increases queue wait while 
 I would include a timeline for one slow document in the report. Each entry would record the job ID, input version, timestamp, and state. For retries, I would add the receive count and the reason observed by the worker. A complete timeline checks the aggregate report. For example, a retry could be counted as two completed documents if the report groups by invocation instead of document version.
 
 I would compare the configuration across both fast and slow groups. If the interface reports readiness sooner but duplicate work or failures increase, I would investigate before calling the change an improvement. Latency, completion rate, and the ability to explain an individual failure all belong in the result.
+
+## What I took back to PolicyOS AI
+
+I kept SQS to separate PDF submission from Worker processing and to trace failed receives. In the separate SS1 acceptance environment, the Worker failure case recorded three Lambda timeouts and the corresponding message in the Document DLQ. That case exercised redrive under the acceptance configuration. The 30-minute limit is the AWS feature discussed in the article. [SS1 matrix, requirement 31](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv).
 
 ## References
 

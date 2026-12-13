@@ -6,27 +6,26 @@ chapter: false
 pre: " <b> 4.5. </b> "
 ---
 
-### Event Overview
+## Event information
 
-- **Event Name** FCAJ Community Day
-- **Date & Time** Saturday, October 31, 2026, 09:00–12:00
-- **Location** Bitexco Financial Tower, 2 Hai Trieu Street, Ho Chi Minh City
+- **Date and time** Saturday, October 31, 2026, 09:00–12:00
+- **Venue** Bitexco Financial Tower, 2 Hai Trieu Street, Ho Chi Minh City
 - **Role** In-person attendee
 
-### Core Themes & Highlights
+## Sessions I followed
 
-- **Software development and education** The sessions covered lessons from organizing software development at scale and skills students can build before entering the industry.
-- **AWS architecture** The AWS Lambda Web Functions talk covered HTTP requests in serverless applications. The Amazon SQS talk explained how queues let components process work asynchronously and operate more independently.
-- **Internships and open source** The program included lessons from applying AWS to an internship project and advice on making a first open-source contribution and contributing regularly.
+- **AWS Lambda Web Functions** The talk introduced how a web application can receive HTTP requests on Lambda. I noted the topic for further reading and a blog post on sending status updates over HTTP.
+- **Amazon SQS** This talk explained how a queue separates the sender of a task from the worker that processes it. It helped me see how an application can acknowledge a request while the work continues in the background.
+- **Internship experience** I followed a talk on applying AWS to an internship project. The program also listed sessions on software development, education and open-source contributions.
 
 [Event program on Luma](https://luma.com/1izeyind)
 
-### Personal Reflection
+## What I learned
 
-The talks helped me connect two topics from my internship. Lambda handles web requests, while SQS holds work that can run later so the application can respond before that work finishes.
+I connected the two technical talks to PDF processing in PolicyOS AI. After uploading a PDF, the user needs to see that the system received it and how far processing has gone. A worker can read the document in the background while the interface displays its status. [Week 18 worklog]({{< relref "/1-Worklog/1.18-Week18" >}}) · [Blog post on Lambda Web Functions]({{< relref "/3-BlogsPosted/3.2-Blog2" >}})
 
-### Event Photos
-
-![AWS Lambda Web Functions presentation](../../images/events/fcaj-community-day-2026/lambda-web-functions.png)
+## Event Photos
 
 ![Photo with fellow attendees at FCAJ Community Day](../../images/events/fcaj-community-day-2026/attendee-photo.png)
+
+![AWS Lambda Web Functions presentation](../../images/events/fcaj-community-day-2026/lambda-web-functions.png)

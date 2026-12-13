@@ -1,17 +1,27 @@
 ---
-title: "Primary release — features, verification and handover"
+title: "PolicyOS AI release handover"
 date: 2026-11-04
 weight: 2
 menuTitle: "Release and handover"
 pre: " <b> 5.1.2. </b> "
+disableToc: true
 ---
 
 {{< project-navigation >}}
 
-## December 2026 submission status
+## Results by environment
 
-**R7-RC2 deployed, partial production acceptance.** Strict SS1 score: **60/63**. The **63/63 offline candidate** and its final **56-route / 55-JWT** contract remain frozen. The transitional Change Set was prepared and left unexecuted. Missing legacy PUT outcome or durable ownership-bound reconciliation evidence blocks migration. Historical authenticated, browser, OCR and answer results remain bounded to the specific releases and fixtures tested.
+| Environment | Recorded result |
+| --- | --- |
+| Public R7-RC2 · 8 December 2026 | Public smoke **12/12**, `/health` returned HTTP 200 with `status=healthy`, 57 routes and 56 JWT-protected routes. Strict comparison against SS1 scored **60/63**. |
+| Separate SS1 acceptance environment · 10–11 December 2026 | Commit `8d52458`, **63 PASS**, 56 routes and 55 JWT-protected routes. The browser flow, cited answers, OCR, redrive, Recovery and SNS email delivery were verified in this environment. |
 
+[Review the deployment evidence]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop#9-verification-evidence" >}}) · [Check each SS1 requirement](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv)
+
+<details>
+<summary>Historical records</summary>
+
+Earlier records and links are retained for dated reference.
 
 ## Final R7-RC2 handover · 8 December 2026 ICT
 
@@ -43,9 +53,9 @@ The application release passed 341 local Python tests and 86 frontend tests. Ele
 
 > Publication follow-up,5November2026, after explicit owner approval: application commit`82f37d2` was pushed and [CI passed](https://github.com/HuynhHao080/aws-policy-assistant/actions/runs/42050386735); worklog commit`a48cd06` [deployed to GitHub Pages successfully](https://github.com/HuynhHao080/aws-internship-worklog/actions/runs/42049972955). The primary AWS frontend was republished and invalidated;31frontend files and6Lambda hashes match the release artifact. CloudFormation reported no backend updates to perform. No service, budget/quota or model increase occurred. This is not new model, visual-browser, load or restore acceptance. Earlier local/unpublished statements describe the pre-publication snapshot. [Publication report](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/PUBLICATION-2026-11-05.md).
 
-Application: [Policy Assistant](https://djreo5eptvwk5.cloudfront.net/). Application repository: `HuynhHao080/aws-policy-assistant`, canonical folder `[local checkout]`. Separate worklog: `HuynhHao080/aws-internship-worklog`. Unpushed local source is not automatically available in the public repository. This guide is AI-assisted review material, not a record of the student's personal execution or FCAJ approval.
+Application: [Policy Assistant](https://djreo5eptvwk5.cloudfront.net/). Application repository: `HuynhHao080/aws-policy-assistant`, canonical folder the application checkout. Separate worklog: `HuynhHao080/aws-internship-worklog`. Unpushed local source is not automatically available in the public repository. This guide is AI-assisted review material, not a record of the student's personal execution or FCAJ approval.
 
-On5November the student requested local synchronization into `[local checkout]`. This is a second checkout of the same application GitHub repository, not the worklog or a new AWS target. Local synchronization does not commit/push or publish a website; historical evidence and environment-specific configuration are retained/backed up as recorded in the synchronization report.
+On5November the student requested local synchronization into the second application checkout. This is a second checkout of the same application GitHub repository, not the worklog or a new AWS target. Local synchronization does not commit/push or publish a website; historical evidence and environment-specific configuration are retained/backed up as recorded in the synchronization report.
 
 ## Problem and product boundaries
 
@@ -96,9 +106,9 @@ Use Python 3.12, Node 26 and AWS SAM CLI. Follow the application README: install
 
 ```powershell
 # Application repo: read-only drift check, no AWS/Git/site writes
-python scripts/sync_fcaj_worklog.py --worklog [local checkout]
+python scripts/sync_fcaj_worklog.py --worklog "<worklog-checkout>"Documents/Project/aws-internship-worklog
 # Apply managed technical notes, backing up every changed destination
-python scripts/sync_fcaj_worklog.py --worklog [local checkout]
+python scripts/sync_fcaj_worklog.py --worklog "<worklog-checkout>"Documents/Project/aws-internship-worklog --apply
 # Worklog repo, exact extended Hugo version used in CI
 hugo --minify
 ```
@@ -136,3 +146,5 @@ An integrity-checked source ZIP was extracted into a new folder. A separate Pyth
 This new local result includes22additional synchronization/export safeguards; it does not replace the historical cloud-release251/54/15counts above. System toolchains and package download caches were shared; this was not a new machine/container/AWS account. No model or live AWS acceptance was run. `scripts/source_bundle.py` excludes real connection settings, credentials, builds/dependencies and Git history; pattern checks are not a full secret audit. Application references: `docs/reproducibility/README.md`, `VERIFICATION-2026-11-05.md`, and `requirements-verified-2026-11-05.txt`. CI now includes a local archive integrity step, but no new GitHub CI run or public publication is claimed.
 
 Articles 3.4–3.6 are drafts: review technical details, add actual personal contributions, publish and record real URLs/dates. Office/event evidence, internship dates, a self-designed diagram, Calculator and demo recording require genuine evidence. Do not generate attendance dates, photographs or self-assessment scores. Read the [workshop rules](https://hcm-rules.awsfcaj.com/3-project/) and [scoring criteria](https://hcm-rules.awsfcaj.com/5-scoring/) before submitting; test counts do not establish a grade or eligibility.
+
+</details>

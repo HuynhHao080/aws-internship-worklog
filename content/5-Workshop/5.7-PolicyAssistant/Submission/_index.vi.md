@@ -1,12 +1,32 @@
 ---
-title: "Bộ hồ sơ nộp Policy Assistant"
+title: "Hồ sơ nộp PolicyOS AI"
 weight: 5
 menuTitle: "Hồ sơ nộp"
 pre: " <b> 5.1.5. </b> "
+disableToc: true
 ---
 
 {{< project-navigation >}}
 
+## Tài liệu cuối kỳ
+
+- [Đề xuất PolicyOS AI]({{< relref "/2-Proposal" >}}) và [Workshop Việt–Anh]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}).
+- [Sơ đồ SS1](/aws-internship-worklog/images/2-Proposal/policyos-ai-ss1-architecture.png) và [ma trận nghiệm thu 63 yêu cầu](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv).
+- [Mã ứng dụng được nghiệm thu trên SS1](https://github.com/HuynhHao080/aws-policy-assistant/commit/8d52458ca378d666d7d89ccf3c9820a2082e19f8) và [biên bản triển khai theo môi trường](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/DEPLOYMENT.md).
+- [PDF mẫu](/aws-internship-worklog/workshop/policyos-warranty-sample.pdf) và [kịch bản demo bằng minh chứng đã lưu]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}}).
+
+Mốc **30/11/2026** là ngày nộp sơ đồ kiến trúc dạng XML. Hạn nộp **cuối kỳ là 15/12/2026**. Báo cáo cá nhân và Workshop URL dùng hồ sơ nộp riêng trên FCAJ Portal. [Hướng dẫn nộp FCAJ](https://hcm-rules.awsfcaj.com/instructions)
+
+## Mở khi trình bày
+
+1. Bắt đầu ở [trang Workshop]({{< relref "/5-Workshop" >}}) và đi vào bài PDF mẫu ở mục 5.5. Mở sẵn hai bản Việt–Anh để kiểm đường dẫn trước khi gửi.
+2. Dùng [sơ đồ và ảnh Console]({{< relref "/5-Workshop/5.3-Architecture" >}}) để giải thích đường đi của PDF qua S3, hàng đợi và Worker tới trang nguồn.
+3. Giữ sẵn [video demo SS1]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) và bảng minh chứng để chuyển giữa ảnh bài thực hành trên máy, R7-RC2 công khai và nghiệm thu SS1.
+
+<details>
+<summary>Tài liệu lịch sử</summary>
+
+Giữ lại các ghi chép và liên kết của những bản trước để đối chiếu theo ngày.
 
 **Model của bản chính:** Global Claude Haiku 5.5. Ứng dụng xếp hạng từ khóa trên văn bản PDF và chính sách. Các báo cáo kiểm thử có ngày bên dưới ghi lại từng bản đã nghiệm thu. [Bằng chứng chuyển model](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/haiku55-migration.md).
 ## Bốn đường dẫn cần mở khi trình bày
@@ -61,3 +81,5 @@ Khi quay, che token, URL tải lên có chữ ký và thông tin tài khoản. N
 | Worklog và minh chứng | Kiểm lại nhật ký, các bài blog đã đăng và minh chứng sự kiện, điền link thực tế. [Trang rà soát]({{< relref "/0-Audit/student-evidence" >}}). |
 
 Tài liệu kỹ thuật này có AI hỗ trợ. Khi nộp, rà soát nội dung, ghi rõ phần bạn thực hiện và dùng [quy định workshop FCAJ](https://hcm-rules.awsfcaj.com/3-project/) làm tài liệu đối chiếu.
+
+</details>

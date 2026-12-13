@@ -1,6 +1,6 @@
 ---
 title: "AI dẫn đúng trang PDF, nhưng có áp dụng đúng điều khoản không?"
-date: 2024-01-01
+lastmod: 2026-12-13
 weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
@@ -81,6 +81,10 @@ Tôi sẽ phân loại đầu ra theo hành động người dùng nhận đư�
 | Hai đoạn trong bản đang áp dụng mâu thuẫn | Chuyển cho nhân viên và giữ cả hai dẫn nguồn | Hai đoạn liên quan và lý do cần xem xét |
 
 Khi đọc kết quả, tôi sẽ đếm riêng số câu chọn đúng phiên bản, số câu áp dụng đúng ngoại lệ và số câu biết hỏi thêm. Nếu gộp thành một điểm duy nhất, một thay đổi làm trang trích dẫn chính xác hơn có thể che đi việc ứng dụng bỏ qua nhiều ngoại lệ hơn. Ba phép đo giúp tôi so sánh phiên bản nào cải thiện trải nghiệm một cách có thể giải thích.
+
+## Bài học cho PolicyOS AI
+
+Ca F1 của môi trường nghiệm thu SS1 giúp minh họa vì sao cần kiểm nội dung, điều kiện áp dụng và nguồn. PDF gốc có điều kiện về hóa đơn trong 30 ngày, nên ứng dụng báo thiếu căn cứ khi được hỏi hạn nộp yêu cầu. Ca đối chứng dùng PDF ghi rõ hạn nộp 30 ngày và xác minh dẫn nguồn trang 1. Automated Reasoning là hướng mở rộng được phân tích trong bài. [Ma trận SS1, mục 10](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv).
 
 ## Nguồn tham khảo
 

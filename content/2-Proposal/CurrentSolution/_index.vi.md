@@ -1,5 +1,5 @@
 ---
-title: "Đề xuất hiện tại — trợ lý chính sách cho shop phụ kiện"
+title: "Thiết kế chi tiết và dự toán tháng 11/2026"
 weight: 0
 hidden: true
 ---
@@ -7,9 +7,9 @@ hidden: true
 {{< project-navigation >}}
 
 
-**Model của bản chính:** Global Claude Haiku 5.5. Ứng dụng xếp hạng từ khóa trên văn bản PDF và chính sách. Các báo cáo kiểm thử có ngày bên dưới ghi lại từng bản đã nghiệm thu. [Bằng chứng chuyển model](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/haiku55-migration.md).
+**Mô hình được chọn tại mốc này.** Global Claude Haiku 5.5. Ứng dụng xếp hạng từ khóa trên văn bản PDF và chính sách. Các báo cáo kiểm thử có ngày bên dưới ghi lại từng bản đã nghiệm thu. [Bằng chứng chuyển model](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/haiku55-migration.md).
 
-Rà soát tài liệu: **06/11/2026**. Đây là bản mô tả khớp mã đã công bố và bằng chứng triển khai gần nhất, có AI hỗ trợ; sinh viên phải tự rà soát, thực hành và giải thích. Không phải tuyên bố đã đủ mọi điều kiện FCAJ hoặc được phép dùng chính sách DEMO cho giao dịch thật. Các proposal tháng 10 trong trang cha được giữ làm lịch sử.
+Tài liệu này lưu các quyết định thiết kế và bằng chứng tháng 11/2026 của dự án cá nhân PolicyOS AI. Phần nghiệm thu, mốc nộp và phạm vi của từng môi trường đã được cập nhật trong [Bản đề xuất]({{< relref "/2-Proposal" >}}).
 
 ## 1. Bài toán, người dùng và giá trị
 
