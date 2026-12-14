@@ -1,0 +1,295 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.610
+Hello, everyone. I’m Huỳnh Nhựt Hào.
+
+00:00:03.850 --> 00:00:11.261
+The right number can still lead to the wrong conclusion. PolicyOS AI helps look up and verify
+
+00:00:11.261 --> 00:00:19.150
+answers in the original documents. We will use two PDFs from Samsung and Apple in source-only mode.
+
+00:00:20.548 --> 00:00:24.978
+The first example covers Samsung device
+replacement. This edition gives 14 days.
+
+00:00:24.978 --> 00:00:28.508
+We will check when the period
+starts and which conditions apply.
+
+00:00:30.381 --> 00:00:34.111
+Under My documents, select and upload the
+
+00:00:34.111 --> 00:00:37.961
+original Samsung PDF. The
+lab uses all ten pages.
+
+00:00:40.215 --> 00:00:42.835
+After upload, the system
+processes the document.
+
+00:00:42.835 --> 00:00:47.635
+The “View text” button appears when
+it is ready to read and search.
+
+00:00:49.506 --> 00:00:53.576
+Select Ask from this PDF on the
+Samsung row. Confirm the source,
+
+00:00:53.576 --> 00:00:56.366
+then ask for both the replacement
+window and what starts it.
+
+00:00:58.215 --> 00:01:02.295
+The result gives 14 days from
+the first valid activation.
+
+00:01:02.295 --> 00:01:05.075
+Open the attached citation to verify it.
+
+00:01:07.340 --> 00:01:11.640
+Open the citation below the answer,
+then select “View page text.”
+
+00:01:11.640 --> 00:01:15.560
+The counter shows page 3 of
+10 in the Samsung document.
+
+00:01:17.840 --> 00:01:22.190
+Page 3 confirms 14 days from
+the first valid activation.
+
+00:01:22.190 --> 00:01:26.700
+This clause applies to mobile devices
+with damage covered under warranty.
+
+00:01:32.131 --> 00:01:35.491
+For AppleCare+, we check the
+battery capacity threshold.
+
+00:01:37.340 --> 00:01:39.580
+Upload all twelve pages
+of the Apple document.
+
+00:01:39.580 --> 00:01:42.520
+The next question uses this
+document as its only source.
+
+00:01:44.798 --> 00:01:48.678
+Ask how low battery capacity
+must fall for hardware service.
+
+00:01:48.678 --> 00:01:52.538
+The example assumes the
+plan is still active.
+
+00:01:54.381 --> 00:01:57.120
+The result says below
+80%. Distinguish a value
+
+00:01:57.120 --> 00:01:59.561
+below the threshold from one equal to it.
+
+00:02:01.840 --> 00:02:05.034
+On page 2, section 2.1
+of the Apple PDF, check
+
+00:02:05.034 --> 00:02:08.160
+the requirement for
+capacity to be below 80%.
+
+00:02:10.423 --> 00:02:14.803
+Maximum battery capacity at 79%
+of the original specification
+
+00:02:14.803 --> 00:02:18.433
+meets this condition. Exactly
+80% does not. Check that the
+
+00:02:18.433 --> 00:02:22.523
+plan is still active and that
+the other conditions are met.
+
+00:02:28.340 --> 00:02:32.140
+Stay with the AppleCare+
+document. This time, we look up
+
+00:02:32.140 --> 00:02:35.750
+the fees for front-only damage
+and other accidental damage.
+
+00:02:38.006 --> 00:02:42.006
+The citation points to page 4, but
+the excerpt does not show the full
+
+00:02:42.006 --> 00:02:45.746
+fee table. Check the original PDF
+before confirming the amounts.
+
+00:02:48.006 --> 00:02:52.746
+In this table, front-only damage
+carries a fee of VND 799,000.
+
+00:02:52.746 --> 00:02:57.016
+Other accidental damage
+carries a fee of VND 2,649,000.
+
+00:03:03.048 --> 00:03:08.268
+Return to Samsung. If the phone is
+within 14 days but the screen cracked
+
+00:03:08.268 --> 00:03:12.608
+after a drop, which clause determines
+the result? Pause to try it yourself.
+
+00:03:18.923 --> 00:03:23.393
+Select the Samsung PDF again and
+specify that the phone was dropped.
+
+00:03:23.393 --> 00:03:26.813
+This result cites page 2,
+which lists the exclusions.
+
+00:03:29.090 --> 00:03:32.250
+The earlier question cited
+page 3 for the replacement
+
+00:03:32.250 --> 00:03:35.630
+window. This question cites
+page 2 for the exclusions.
+
+00:03:35.630 --> 00:03:38.390
+Check both clauses before
+drawing a conclusion.
+
+00:03:40.631 --> 00:03:44.251
+This Samsung edition excludes
+damage from drops or impacts.
+
+00:03:44.251 --> 00:03:49.411
+Being within the time window does not
+establish eligibility for replacement.
+
+00:03:54.715 --> 00:03:58.075
+Switch back to the Apple PDF.
+Ask a question outside the
+
+00:03:58.075 --> 00:04:01.735
+warranty’s scope: what is the
+practice room’s Wi-Fi password?
+
+00:04:04.006 --> 00:04:08.083
+The system reports insufficient
+information and displays no citation.
+
+00:04:08.083 --> 00:04:11.096
+Answering this question
+requires a relevant source.
+
+00:04:12.965 --> 00:04:15.832
+Open question history to
+revisit the battery-capacity
+
+00:04:15.832 --> 00:04:18.645
+question and confirm the
+document that was selected.
+
+00:04:20.506 --> 00:04:24.856
+The second account’s library does not
+show the first account’s two PDFs.
+
+00:04:24.856 --> 00:04:27.836
+The acceptance record documents
+access-control testing separately.
+
+00:04:29.715 --> 00:04:33.995
+Return to the first account, remove
+the two practice PDFs, and check
+
+00:04:33.995 --> 00:04:38.255
+the empty list. The lab uses public
+documents from the manufacturers.
+
+00:04:40.506 --> 00:04:45.256
+The SS1 acceptance record shows
+that all 63 requirements passed.
+
+00:04:45.256 --> 00:04:50.476
+The next examples are labeled as
+acceptance results or local lab tests.
+
+00:04:52.340 --> 00:04:55.790
+The question is how long the
+customer has to file a claim.
+
+00:04:55.790 --> 00:04:59.340
+The document mentions 30
+days in a condition about
+
+00:04:59.340 --> 00:05:02.600
+the invoice. Is that
+enough evidence to answer?
+
+00:05:08.923 --> 00:05:12.407
+The acceptance record shows that the
+system reported insufficient evidence.
+
+00:05:12.407 --> 00:05:15.613
+Thirty days refers to the invoice
+condition, not the filing deadline.
+
+00:05:17.465 --> 00:05:21.436
+This is a separate local example.
+The sample PDF explicitly permits
+
+00:05:21.436 --> 00:05:25.585
+warranty returns within 30 days.
+Page 1 directly supports that answer.
+
+00:05:27.465 --> 00:05:32.503
+In the acceptance record, test case
+C1 cites page 2. The clause says
+
+00:05:32.503 --> 00:05:37.245
+seven business days. Preserve
+both the number and the time unit.
+
+00:05:39.090 --> 00:05:43.770
+In SS1, Cognito authenticates the
+user and the API checks document
+
+00:05:43.770 --> 00:05:48.270
+ownership. S3 stores the PDF.
+DynamoDB Streams triggers the
+
+00:05:48.270 --> 00:05:52.777
+Dispatcher to send a job through
+SQS. The Worker reads the specified
+
+00:05:52.777 --> 00:05:57.300
+PDF version and extracts text page
+by page. The API searches only
+
+00:05:57.300 --> 00:06:01.350
+sources the user may access. In
+AI mode, Bedrock generates the
+
+00:06:01.350 --> 00:06:06.110
+answer. Citations let users open
+the cited page to verify it.
+
+00:06:10.215 --> 00:06:14.065
+To repeat the lab, start with Samsung.
+Select the right source, specify
+
+00:06:14.065 --> 00:06:18.035
+the case, and read the conditions
+and exclusions before concluding.
+
+00:06:21.267 --> 00:06:26.527
+Every conclusion needs evidence readers
+can verify. Thank you for watching.
+
+00:06:26.767 --> 00:06:31.167
+The original PDFs, practice exercise and
+acceptance evidence are linked below the video.

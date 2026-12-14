@@ -61,36 +61,34 @@ These observations correspond to the three sample PDF images listed above. Recor
 
 ## Workshop demo video {#video-demo-ss1}
 
-This **9:09** walkthrough is for first-time FCAJ participants. The examples follow the same steps **upload the PDF → open its text → ask → open the citation → verify the page and clause**. Pause at the exclusion exercise, then check how the demo verifies fees against the original table. A Vietnamese male voice narrates the video, with Vietnamese and English subtitles. Use the final source-check chapter to compare an invoice condition, an explicit 30-day rule and a clause that uses business days.
+This **6:33** video demonstrates how PolicyOS AI links results back to the original clauses for verification. The Samsung and AppleCare+ exercises use a simulated local API and source-only lookup. The exercises make no calls to Amazon Bedrock. The later sections review the acceptance evidence and explain the AWS flow using the [original SS1 diagram]({{< relref "/5-Workshop/5.3-Architecture" >}}). Vietnamese narration includes Vietnamese and English subtitles.
 
-<video controls playsinline preload="metadata" poster="/aws-internship-worklog/workshop/policyos-workshop-source-check-demo-cover.jpg" aria-label="PolicyOS AI demo · Returns and warranty policies" width="960" style="max-width: 100%; height: auto;">
-  <source src="/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4" type="video/mp4">
-  <track kind="captions" src="/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.vi.vtt" srclang="vi" label="Tiếng Việt">
-  <track kind="subtitles" src="/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.en.vtt" srclang="en" label="English" default>
+<video controls playsinline preload="metadata" poster="/aws-internship-worklog/workshop/policyos-workshop-defense-demo-cover.jpg" aria-label="PolicyOS AI demo · Returns and warranty policies" width="960" style="max-width: 100%; height: auto;">
+  <source src="/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4" type="video/mp4">
+  <track kind="captions" src="/aws-internship-worklog/workshop/policyos-workshop-defense-demo.vi.vtt" srclang="vi" label="Tiếng Việt">
+  <track kind="subtitles" src="/aws-internship-worklog/workshop/policyos-workshop-defense-demo.en.vtt" srclang="en" label="English" default>
 </video>
 
 | Time | Topic |
 | --- | --- |
-| [0:00](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=0.000) | Scenario and scope |
-| [0:56](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=56.542) | Read Samsung Việt Nam archived warranty policy |
-| [1:38](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=98.083) | Upload the PDF and inspect its text |
-| [2:13](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=133.542) | Ask and verify the Samsung Việt Nam citation |
-| [3:09](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=189.792) | Repeat with AppleCare+ |
-| [4:22](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=262.917) | Read fee rows in the original PDF |
-| [5:11](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=311.583) | Compare the policy clauses |
-| [5:27](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=327.583) | Try the warranty-exclusion case |
-| [6:24](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=384.542) | Test a missing-source question |
-| [6:48](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=408.042) | History, separate libraries and cleanup |
-| [7:25](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=445.292) | Architecture |
-| [7:54](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=474.833) | Pause and check the source: F1, the local PDF and C1 |
-| [8:53](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=533.583) | Wrap-up and how to repeat the lab |
+| [0:00](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=0.000) | Welcome and introduction |
+| [0:20](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=20.208) | Start with Samsung |
+| [0:48](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=48.875) | Ask and verify page 3 |
+| [1:31](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=91.500) | AppleCare+: check the battery threshold |
+| [2:27](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=147.708) | AppleCare+: read the fee table |
+| [3:02](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=182.417) | Samsung: check the exclusion |
+| [3:54](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=234.083) | When the source is insufficient |
+| [4:12](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=252.333) | Check history and clean up |
+| [4:39](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=279.875) | Read the acceptance evidence |
+| [5:38](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=338.458) | AWS architecture and recap |
+| [6:20](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=380.917) | Thanks and practice materials |
 
-The walkthrough uploads both original PDFs from the official websites, all 22 pages intact. Check the applicable edition and cited PDF page before applying a clause. The video uses source-only lookup in the real app interface with simulated local services. The historical AWS recording is linked separately.
+The practice uses both original PDFs from the official websites, all 22 pages intact. Check the applicable edition and cited PDF page before applying a clause. The video uses source-only lookup in the real app interface with simulated local services. The historical AWS recording is linked separately.
 
 - **Samsung Vietnam · 10 pages** · [Original PDF](https://images.samsung.com/is/content/samsung/assets/vn/support/Warranty_policy_before_Nov20.2026.pdf) · Archived edition dated 1 March 2025. Open **PDF page 3**, section 2(ii)(a). [Samsung warranty policy page](https://www.samsung.com/vn/support/warranty/)
 - **AppleCare+ Vietnam · 12 pages** · [Original PDF](https://www.apple.com/legal/sales-support/applecare/applecareplus/2610/261028_applecareplus_vn.pdf) · For plans purchased from 28 October 2026. Open **PDF page 2**, section 2.1. [AppleCare+ edition list](https://www.apple.com/legal/sales-support/applecare/applecareplus/vn/)
 
-[Download the MP4](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4) · [Original 30-second SS1 acceptance recording](/aws-internship-worklog/workshop/policyos-ss1-demo.webm).
+[Download the MP4](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4) · [Original 30-second SS1 acceptance recording](/aws-internship-worklog/workshop/policyos-ss1-demo.webm).
 
 Synthetic male narration **Thái Sơn** by [VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo).
 
@@ -120,7 +118,7 @@ Record the **filename, page and clause**. When passages cover different situatio
 
 ## Check a citation yourself {#tu-kiem-dan-nguon}
 
-Pause at the source-check chapter. The question asks how long a customer has to submit a request. The document mentions 30 days in an invoice condition. Decide what you would report before opening the evidence below.
+Pause at **Read the acceptance evidence**. The question asks how long a customer has to submit a request. The document mentions 30 days in an invoice condition. Decide what you would report before opening the evidence below.
 
 <details>
 <summary>Compare the three recorded cases</summary>

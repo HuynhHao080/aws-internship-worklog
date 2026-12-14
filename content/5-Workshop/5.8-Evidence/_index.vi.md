@@ -61,36 +61,34 @@ Ba quan sát này tương ứng với ba ảnh của PDF mẫu trong bảng trê
 
 ## Video demo Workshop {#video-demo-ss1}
 
-Video **9:09** dành cho thành viên FCAJ lần đầu làm workshop. Các tình huống đi theo cùng một quy trình **tải PDF → mở văn bản → hỏi → bấm dẫn nguồn → kiểm tra đúng trang và điều khoản**. Video có đoạn tự tìm ngoại lệ và phần dò bảng phí theo từng dòng trong PDF gốc. Phần lời dùng giọng nam tiếng Việt, kèm phụ đề Việt–Anh. Đoạn tự kiểm cuối video đi qua điều kiện hóa đơn, điều khoản 30 ngày và cách đọc đúng đơn vị ngày làm việc.
+Video **6:33** trình bày cách PolicyOS AI dẫn người dùng về điều khoản gốc để kiểm chứng kết quả. Bài thực hành Samsung và AppleCare+ dùng API mô phỏng trên máy và chế độ trích nguồn. Bài thực hành không gọi Amazon Bedrock. Phần cuối đối chiếu hồ sơ nghiệm thu và giải thích luồng xử lý AWS trên [sơ đồ SS1 gốc]({{< relref "/5-Workshop/5.3-Architecture" >}}). Video có giọng nam tiếng Việt và phụ đề Việt–Anh.
 
-<video controls playsinline preload="metadata" poster="/aws-internship-worklog/workshop/policyos-workshop-source-check-demo-cover.jpg" aria-label="Demo PolicyOS AI · Chính sách đổi trả và bảo hành" width="960" style="max-width: 100%; height: auto;">
-  <source src="/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4" type="video/mp4">
-  <track kind="captions" src="/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.vi.vtt" srclang="vi" label="Tiếng Việt" default>
-  <track kind="subtitles" src="/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.en.vtt" srclang="en" label="English">
+<video controls playsinline preload="metadata" poster="/aws-internship-worklog/workshop/policyos-workshop-defense-demo-cover.jpg" aria-label="Demo PolicyOS AI · Chính sách đổi trả và bảo hành" width="960" style="max-width: 100%; height: auto;">
+  <source src="/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4" type="video/mp4">
+  <track kind="captions" src="/aws-internship-worklog/workshop/policyos-workshop-defense-demo.vi.vtt" srclang="vi" label="Tiếng Việt" default>
+  <track kind="subtitles" src="/aws-internship-worklog/workshop/policyos-workshop-defense-demo.en.vtt" srclang="en" label="English">
 </video>
 
 | Mốc | Nội dung |
 | --- | --- |
-| [0:00](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=0.000) | Bài toán và phạm vi thực hành |
-| [0:56](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=56.542) | Đọc bản chính sách Samsung |
-| [1:38](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=98.083) | Tải PDF và kiểm tra văn bản |
-| [2:13](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=133.542) | Hỏi và mở dẫn nguồn Samsung Việt Nam |
-| [3:09](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=189.792) | Thực hành với AppleCare+ |
-| [4:22](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=262.917) | Đọc bảng phí trên PDF gốc |
-| [5:11](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=311.583) | So hai điều khoản |
-| [5:27](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=327.583) | Tự thử ngoại lệ bảo hành |
-| [6:24](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=384.542) | Câu hỏi thiếu dữ kiện |
-| [6:48](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=408.042) | Lịch sử, thư viện riêng và dọn tài liệu |
-| [7:25](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=445.292) | Kiến trúc |
-| [7:54](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=474.833) | Dừng lại để tự kiểm dẫn nguồn: F1, PDF mẫu và C1 |
-| [8:53](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=533.583) | Tổng kết và cách tự làm lại |
+| [0:00](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=0.000) | Lời chào và giới thiệu |
+| [0:20](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=20.208) | Bắt đầu với Samsung |
+| [0:48](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=48.875) | Hỏi và kiểm trang 3 |
+| [1:31](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=91.500) | AppleCare+: đọc đúng ngưỡng pin |
+| [2:27](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=147.708) | AppleCare+: đối chiếu bảng phí |
+| [3:02](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=182.417) | Samsung: kiểm ngoại lệ |
+| [3:54](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=234.083) | Khi nguồn thiếu thông tin |
+| [4:12](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=252.333) | Lịch sử và dọn dữ liệu thực hành |
+| [4:39](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=279.875) | Đọc bằng chứng nghiệm thu |
+| [5:38](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=338.458) | Kiến trúc AWS và tổng kết |
+| [6:20](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4#t=380.917) | Lời cảm ơn và tài liệu thực hành |
 
-Video tải hai tệp PDF nguyên bản từ website chính thức, giữ đủ 22 trang. Mở đúng phiên bản và trang PDF trước khi áp dụng điều khoản. Video quay giao diện trên máy với dịch vụ mô phỏng và dùng chế độ đọc nguồn. Bản ghi nghiệm thu AWS nằm riêng ở cuối mục.
+Bài thực hành dùng hai tệp PDF nguyên bản từ website chính thức, giữ đủ 22 trang. Mở đúng phiên bản và trang PDF trước khi áp dụng điều khoản. Video quay giao diện trên máy với dịch vụ mô phỏng và dùng chế độ đọc nguồn. Bản ghi nghiệm thu AWS nằm riêng ở cuối mục.
 
 - **Samsung Việt Nam · 10 trang** · [Tải PDF gốc](https://images.samsung.com/is/content/samsung/assets/vn/support/Warranty_policy_before_Nov20.2026.pdf) · Bản lưu ghi hiệu lực 01/03/2025. Ca thực hành mở **trang 3**, mục 2(ii)(a). [Trang chọn chính sách Samsung](https://www.samsung.com/vn/support/warranty/)
 - **AppleCare+ Việt Nam · 12 trang** · [Tải PDF gốc](https://www.apple.com/legal/sales-support/applecare/applecareplus/2610/261028_applecareplus_vn.pdf) · Dành cho gói mua từ 28/10/2026. Ca thực hành mở **trang 2**, mục 2.1. [Danh sách phiên bản AppleCare+](https://www.apple.com/legal/sales-support/applecare/applecareplus/vn/)
 
-[Tải video MP4](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4) · [Bản ghi nghiệm thu SS1 gốc, 30 giây](/aws-internship-worklog/workshop/policyos-ss1-demo.webm).
+[Tải video MP4](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4) · [Bản ghi nghiệm thu SS1 gốc, 30 giây](/aws-internship-worklog/workshop/policyos-ss1-demo.webm).
 
 Giọng đọc tổng hợp **Thái Sơn** bằng [VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo).
 
@@ -120,7 +118,7 @@ Khi ghi kết quả, lưu **tên file, trang và điều khoản**. Nếu hai đ
 
 ## Tự kiểm dẫn nguồn {#tu-kiem-dan-nguon}
 
-Dừng ở đoạn tự kiểm trong video. Câu hỏi là khách được nộp yêu cầu trong bao lâu. Tài liệu chỉ có mốc 30 ngày trong điều kiện về hóa đơn. Bạn thử kết luận trước rồi mở phần đối chiếu bên dưới.
+Dừng ở chương **Đọc bằng chứng nghiệm thu** trong video. Câu hỏi là khách được nộp yêu cầu trong bao lâu. Tài liệu chỉ có mốc 30 ngày trong điều kiện về hóa đơn. Bạn thử kết luận trước rồi mở phần đối chiếu bên dưới.
 
 <details>
 <summary>Đối chiếu ba ca đã ghi nhận</summary>
