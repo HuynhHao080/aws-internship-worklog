@@ -1,10 +1,12 @@
 ---
 title: "Một web server Node.js chạy thẳng trên Lambda thì khác gì?"
-lastmod: 2026-12-13
+lastmod: 2026-12-14
 weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
+
+Đăng ngày 14/12/2026 · [Xem bài viết trên AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/posts/2370421620389463)
 
 Tại FCAJ Community Day, tôi nghe phiên chia sẻ về **AWS Lambda Web Functions**. Tôi đã quen với Lambda nhận một sự kiện rồi gọi handler. Bài AWS Compute Blog giúp tôi hình dung cách một web server Node.js chạy theo mô hình khác trên Lambda. [Nhật ký FCAJ Community Day]({{< relref "/4-EventParticipated/4.5-Event5" >}})
 

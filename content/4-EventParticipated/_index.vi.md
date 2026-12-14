@@ -47,7 +47,7 @@ Tôi ghi lại cách chương trình dùng Kiro và Amazon Bedrock AgentCore đ�
 - **Địa điểm** Bitexco Financial Tower, số 2 Hải Triều, TP.HCM
 - **Vai trò** Người tham dự trực tiếp
 
-Hai phiên về AWS Lambda Web Functions và Amazon SQS giúp tôi hiểu rõ hơn cách tách phần trả lời yêu cầu web khỏi phần xử lý PDF chạy nền trong PolicyOS AI.
+Hai phiên về AWS Lambda Web Functions và Amazon SQS giúp tôi hiểu rõ hơn cách tách phần trả lời yêu cầu web khỏi phần xử lý PDF chạy nền trong PolicyOS AI. Sau buổi này, tôi thử mở nhiều kết nối SSE trên một dashboard mẫu và ghi lại cách quan sát ở [bài viết về Lambda Web Functions]({{< relref "/3-BlogsPosted/3.2-Blog2" >}}).
 
 ## 4.6. [AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City](4.6-event6/)
 

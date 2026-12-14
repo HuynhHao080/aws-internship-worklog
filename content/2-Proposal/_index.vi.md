@@ -121,6 +121,8 @@ Dự toán 30 ngày của phương án serverless tại Singapore dùng giả đ
 
 **Ví dụ từ lần nghiệm thu SS1.** Trong ca F1 gốc, mốc **30 ngày** là điều kiện về hóa đơn. Khi được hỏi về hạn nộp yêu cầu, ứng dụng báo thiếu căn cứ vì tài liệu không quy định hạn nộp. Ở ca đối chứng, một PDF khác ghi rõ hạn nộp là 30 ngày. Ứng dụng trả lời theo điều khoản đó và dẫn đúng đoạn trích ở trang 1.
 
+[Xem đoạn đối chiếu F1, PDF mẫu và ca C1 trong video]({{< relref "/5-Workshop/5.8-Evidence#tu-kiem-dan-nguon" >}}).
+
 ### 7.2. Kết quả theo môi trường
 
 | Môi trường | Kết quả ghi trong hồ sơ |

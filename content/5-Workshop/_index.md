@@ -22,7 +22,7 @@ In this lab, you take the role of a customer at an accessories shop. Upload the 
 
 - **Practice with one PDF:** Start in 5.2, follow 5.5.1 and 5.5.2 in order, then clean up in 5.7. The goal is to open the cited page and check the clause yourself.
 - **Understand the deployment:** Read the architecture in 5.3, compare it with deployment checks in 5.4 and follow an operational symptom in 5.6.
-- **Present from recorded evidence:** Use 5.8 to select application captures, Console images and results from the correct environment. [Demo script]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}})
+- **Present from recorded evidence:** Use 5.8 to select application captures, Console images and results from the correct environment. [Demo video with two original PDFs]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) · [Demo script]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}})
 
 ## Workshop contents
 

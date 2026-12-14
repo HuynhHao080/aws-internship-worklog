@@ -21,7 +21,7 @@ I was satisfied with the internship because I could apply what I learned to some
 
 ## Suggestions for future cohorts
 
-- **Show an example of useful evidence at the start.** A short worklog, workshop and demo example could show how to record the task, date, environment and outcome. Interns could then collect the right evidence while they work.
+- **Show an example of useful evidence at the start.** A short worklog, workshop and demo example could show how to record the task, date, environment and outcome. Interns could then collect the right evidence while they work. For a citation, a capture that includes the question, PDF title and page number helps the reviewer understand why that clause matters.
 - **Offer two short mentor reviews.** At the architecture review, interns could bring a diagram and one user flow to discuss access and scope. Before the demo, they could revisit the same flow and check that the steps and evidence are clear.
 - **Add a small troubleshooting lab with a cost limit.** For example, give interns a PDF job that has been waiting too long, ask them to locate the problem using status and logs, then check the resources after cleanup. A short debrief after group investigations could also let participants compare how they checked their evidence.
 

@@ -72,4 +72,6 @@ Khi giới thiệu kết quả, tôi sẽ nói rõ môi trường đang nói t�
 
 Tôi sẽ mở Workshop trước, giới thiệu tài liệu mẫu rồi đi qua một ca có dẫn nguồn. Tới lúc mở trang PDF, tôi dừng lại ở điều khoản để người xem tự đọc được con số và đơn vị. Nếu chuyển sang kết quả SS1, tôi mở biên bản riêng để giải thích môi trường nghiệm thu và bản ứng dụng đi cùng kết quả đó. Tôi dùng các mốc này cho phần chuẩn bị trước hạn nộp.
 
+[Mở video và bài tự kiểm dẫn nguồn]({{< relref "/5-Workshop/5.8-Evidence#tu-kiem-dan-nguon" >}}). Khi thử trình bày, đọc cả điều kiện và đơn vị trên PDF trước khi chuyển sang màn hình giải thích kiến trúc.
+
 {{< worklog-navigation >}}

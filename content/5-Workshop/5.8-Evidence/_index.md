@@ -59,15 +59,81 @@ When adding a screenshot to slides, record **the environment, the observation sh
 
 These observations correspond to the three sample PDF images listed above. Record your lab result in the order **input → observation → evidence**. If you use the saved captures, label the result as a walkthrough from recorded evidence.
 
-## SS1 demo video {#video-demo-ss1}
+## Workshop demo video {#video-demo-ss1}
 
-This recording from the SS1 acceptance environment is reproduced from the [published handover package](https://github.com/HuynhHao080/aws-policy-assistant/releases/tag/fcaj-2026-handover). It can be replayed during a presentation without signing in or sending another question.
+This **9:09** walkthrough is for first-time FCAJ participants. The examples follow the same steps **upload the PDF → open its text → ask → open the citation → verify the page and clause**. Pause at the exclusion exercise, then check how the demo verifies fees against the original table. A Vietnamese male voice narrates the video, with Vietnamese and English subtitles. Use the final source-check chapter to compare an invoice condition, an explicit 30-day rule and a clause that uses business days.
 
-<video controls playsinline preload="metadata" aria-label="PolicyOS AI SS1 acceptance demo video" width="960" style="max-width: 100%; height: auto;">
-  <source src="/aws-internship-worklog/workshop/policyos-ss1-demo.webm" type="video/webm">
+<video controls playsinline preload="metadata" poster="/aws-internship-worklog/workshop/policyos-workshop-source-check-demo-cover.jpg" aria-label="PolicyOS AI demo · Returns and warranty policies" width="960" style="max-width: 100%; height: auto;">
+  <source src="/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4" type="video/mp4">
+  <track kind="captions" src="/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.vi.vtt" srclang="vi" label="Tiếng Việt">
+  <track kind="subtitles" src="/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.en.vtt" srclang="en" label="English" default>
 </video>
 
-[Open or download the WebM video](/aws-internship-worklog/workshop/policyos-ss1-demo.webm)
+| Time | Topic |
+| --- | --- |
+| [0:00](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=0.000) | Scenario and scope |
+| [0:56](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=56.542) | Read Samsung Việt Nam archived warranty policy |
+| [1:38](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=98.083) | Upload the PDF and inspect its text |
+| [2:13](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=133.542) | Ask and verify the Samsung Việt Nam citation |
+| [3:09](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=189.792) | Repeat with AppleCare+ |
+| [4:22](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=262.917) | Read fee rows in the original PDF |
+| [5:11](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=311.583) | Compare the policy clauses |
+| [5:27](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=327.583) | Try the warranty-exclusion case |
+| [6:24](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=384.542) | Test a missing-source question |
+| [6:48](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=408.042) | History, separate libraries and cleanup |
+| [7:25](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=445.292) | Architecture |
+| [7:54](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=474.833) | Pause and check the source: F1, the local PDF and C1 |
+| [8:53](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4#t=533.583) | Wrap-up and how to repeat the lab |
+
+The walkthrough uploads both original PDFs from the official websites, all 22 pages intact. Check the applicable edition and cited PDF page before applying a clause. The video uses source-only lookup in the real app interface with simulated local services. The historical AWS recording is linked separately.
+
+- **Samsung Vietnam · 10 pages** · [Original PDF](https://images.samsung.com/is/content/samsung/assets/vn/support/Warranty_policy_before_Nov20.2026.pdf) · Archived edition dated 1 March 2025. Open **PDF page 3**, section 2(ii)(a). [Samsung warranty policy page](https://www.samsung.com/vn/support/warranty/)
+- **AppleCare+ Vietnam · 12 pages** · [Original PDF](https://www.apple.com/legal/sales-support/applecare/applecareplus/2610/261028_applecareplus_vn.pdf) · For plans purchased from 28 October 2026. Open **PDF page 2**, section 2.1. [AppleCare+ edition list](https://www.apple.com/legal/sales-support/applecare/applecareplus/vn/)
+
+[Download the MP4](/aws-internship-worklog/workshop/policyos-workshop-source-check-demo.mp4) · [Original 30-second SS1 acceptance recording](/aws-internship-worklog/workshop/policyos-ss1-demo.webm).
+
+Synthetic male narration **Thái Sơn** by [VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo).
+
+
+## Practice with the original PDFs {#thu-voi-pdf-goc}
+
+Download both PDFs linked above. Under **My documents**, upload each file, wait until it is **Ready**, then choose **Ask from this PDF** on the matching row.
+
+1. **Samsung · Time window.** Ask how many days are available for replacement in an eligible mobile-device case and what starts the clock.
+2. **Samsung · Exclusion.** Assume a phone is still within 14 days but its screen cracked after a drop. Find the clause for damage from external impact.
+3. **AppleCare+ · Battery threshold.** Find the built-in battery threshold, then compare **79%** and **80%** for the same device with an active plan.
+4. **AppleCare+ · Fee table.** Open page 4 and read across the rows for iPhone front-only damage and other accidental damage.
+5. **Missing source.** Select the Apple PDF and ask for the practice-room Wi-Fi password. Check the result and whether any citation appears.
+
+<details>
+<summary>Check your results</summary>
+
+- **Samsung, page 3 of 10 · section 2(ii)(a).** In an eligible case, the replacement window is 14 days from the first valid activation.
+- **Samsung, page 2 of 10 · section 1.2(ii)(b).** External impact, such as a drop that cracks the screen, falls outside the scope of this edition. Check that exclusion even within the time window.
+- **AppleCare+, page 2 of 12 · section 2.1.** 79% meets the battery threshold. 80% does not. A valid claim and an active plan are also required.
+- **AppleCare+, page 4 of 12 · section 2.4.** This edition lists **VND 799,000** for front-only damage and **VND 2,649,000** for other accidental damage. In the demo, the citation locates the page and the amounts are checked against the original table.
+- **Missing source.** The app reports **Insufficient information** and shows no citation.
+
+</details>
+
+Record the **filename, page and clause**. When passages cover different situations, check each passage’s conditions before drawing a conclusion.
+
+## Check a citation yourself {#tu-kiem-dan-nguon}
+
+Pause at the source-check chapter. The question asks how long a customer has to submit a request. The document mentions 30 days in an invoice condition. Decide what you would report before opening the evidence below.
+
+<details>
+<summary>Compare the three recorded cases</summary>
+
+| Case | What can be concluded |
+| --- | --- |
+| Original F1 · SS1 acceptance record | The 30 days apply to the invoice condition. The source does not state a submission deadline, so insufficient evidence is the appropriate result. |
+| Sample PDF · local lab | Page 1 contains the explicit 30-day rule. Open the citation and check the full sentence. |
+| C1 · SS1 acceptance record | The supporting clause on page 2 specifies **7 business days**. Keep the time unit in the answer. |
+
+</details>
+
+[Read the acceptance comparison in the proposal]({{< relref "/2-Proposal" >}}).
 
 ## Use the evidence in the presentation
 

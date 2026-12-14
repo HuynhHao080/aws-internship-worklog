@@ -21,7 +21,11 @@ Open the [citation lab]({{< relref "/5-Workshop/5.5-Exercises/Citations" >}}), [
 | 4:20–5:30 | Show [Console captures and acceptance evidence]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop#9-verification-evidence" >}}). Explain JWT authentication and the separate API ownership check. |
 | 5:30–6:30 | Explain the assumptions behind [AWS costs]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}}) and the different verification scopes of R7-RC2 and SS1. |
 
-Present this walkthrough with saved evidence. Use the [recorded SS1 acceptance demo]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) when presenting offline. Sign-in, file uploads and new questions are part of the lab when an approved environment and account are available.
+Present this walkthrough with saved evidence. Use the [Workshop walkthrough video]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) when presenting offline. Sign-in, file uploads and new questions are part of the lab when an approved environment and account are available.
+
+Use the [original-PDF exercise]({{< relref "/5-Workshop/5.8-Evidence#thu-voi-pdf-goc" >}}) for a short audience question. Pause on the Samsung phone that cracked after a drop within 14 days. Open page 2 for the exclusion, then check page 3 to explain why both clauses matter.
+
+If you have a minute, open the [citation-check exercise]({{< relref "/5-Workshop/5.8-Evidence#tu-kiem-dan-nguon" >}}). Read the filing-deadline question, let the audience decide whether the source supports it, then compare it with F1’s invoice condition. Use C1 to show why the business-day unit matters.
 
 For the remaining workflows, use the [five-workflow evidence table]({{< relref "/5-Workshop/5.8-Evidence#compare-the-five-business-workflows" >}}). Point to the rating on the correct answer, consent before sending a support request, and what the customer sees when a policy is published and effective.
 
@@ -43,7 +47,7 @@ Earlier records and links are retained for dated reference.
 - Implemented: public signup, private PDFs/text/OCR, cited answers, history, policy drafts/publication/effective dates, shop configuration, aggregate feedback and consented support. [Support collaboration]({{< relref "/5-Workshop/5.7-PolicyAssistant/SupportTeam" >}}) adds claims, handovers and internal notes; it does not create a restricted staff role or access to customers' private PDFs.
 - Latest recorded runtime snapshot: **322 Python passes, 11 live skips; 67 frontend passes; 20 HTTP checks passed**, three QA identities and the test ticket cleaned. Forty frontend files and six Lambda hashes matched. The 5 November UTC timestamp corresponds to 6 November in Vietnam; this is not a new run whenever the page is read. No model/PDF/OCR/email calls in that HTTP run. [Report](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/support-team-verification.md), [application CI](https://github.com/HuynhHao080/aws-policy-assistant/actions/runs/42072920395).
 - Shop content remains **DEMO**. Approved real policies and scoped browser/accuracy/load/restore/email checks remain pending. The USD 50 budget only alerts; the USD 6.63 estimate/USD 20 budget below belong to an older environment and do not price the current application.
-- Actually published blogs, office/event evidence, a student-drawn diagram, Pricing Calculator and video remain personal deliverables. Draft articles are not published posts. Do not invent internship dates, daily activities, photographs or grades.
+- This is a November snapshot. The diagram, video and presentation records are in the [final evidence]({{< relref "/5-Workshop/5.8-Evidence" >}}).
 
 AI-assisted material requires student review, execution and explanation. DOM checks are not visual browser acceptance; artifacts/CI do not establish accuracy or SLA. Preserve previous failures, passes and images with their original environment.
 

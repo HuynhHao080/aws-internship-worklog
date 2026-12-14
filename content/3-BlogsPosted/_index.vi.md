@@ -1,6 +1,6 @@
 ---
 title: "Các bài Blog kỹ thuật"
-lastmod: 2026-12-13
+lastmod: 2026-12-14
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
@@ -18,6 +18,10 @@ Khi Lambda có thể chạy lâu hơn, SQS còn vai trò gì trong luồng xử 
 
 Từ dashboard mẫu của AWS, bài viết giải thích cách một server Node.js gửi cập nhật qua Server-Sent Events (SSE). Phần cuối đề xuất cách so sánh SSE với polling trên màn hình theo dõi PDF của PolicyOS AI.
 
+Đăng ngày 14/12/2026 · [Xem bài viết trên AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/posts/2370421620389463)
+
 ## 3.3. [AI dẫn đúng trang PDF, nhưng có áp dụng đúng điều khoản không?](3.3-blog3/)
 
 Một câu trả lời có thể trích đúng trang nhưng vẫn bỏ sót ngoại lệ trong chính sách. Bài viết dùng tình huống này để giải thích cách kiểm tra theo quy tắc trong Amazon Bedrock và khi nào nên từ chối trả lời vì thiếu căn cứ.
+
+Đăng ngày 14/12/2026 · [Xem bài viết trên AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/posts/2370440450387580)

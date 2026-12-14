@@ -1,10 +1,12 @@
 ---
 title: "What changes when a Node.js web server runs directly on Lambda?"
-lastmod: 2026-12-13
+lastmod: 2026-12-14
 weight: 2
 chapter: false
 pre: " <b> 3.2. </b> "
 ---
+
+Published December 14, 2026 · [Read the post in AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/posts/2370421620389463)
 
 At FCAJ Community Day, I attended a session on **AWS Lambda Web Functions**. I was familiar with Lambda invoking a handler in response to an event. The AWS Compute Blog example helped me picture how a Node.js web server can run on Lambda under a different model. [FCAJ Community Day report]({{< relref "/4-EventParticipated/4.5-Event5" >}})
 

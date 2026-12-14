@@ -13,7 +13,7 @@ Tôi áp dụng những gì đã học trong kỳ thực tập **First Cloud AI 
 
 Bài học đáng nhớ nhất đến từ một câu hỏi về thời hạn. Tôi đọc lại PDF và thấy tài liệu không có điều khoản mà đáp án dự kiến đang giả định, nên ghi nhận phản hồi thiếu căn cứ là phù hợp. Sau đó, tôi dùng ca riêng có điều khoản **30 ngày ở trang 1** để kiểm kết quả và dẫn nguồn. Khi bàn giao, tôi ghi riêng **63/63 đạt ở môi trường nghiệm thu SS1** và **60/63 khi đối chiếu nghiêm ngặt bản công khai R7-RC2**. [Kết quả và minh chứng]({{< relref "/5-Workshop/5.8-Evidence" >}})
 
-Từ những việc đã làm, tôi tự đánh giá theo 12 tiêu chí dưới đây.
+Tôi tự đánh giá theo 12 tiêu chí dưới đây. Hai mục tôi tự chấm **Khá** là ghi kết quả ngay sau khi thử và trình bày ngắn gọn. Trong [kịch bản demo]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}}), tôi chuẩn bị sẵn tài liệu và điểm cần dừng để người xem tự đọc điều khoản.
 
 <div role="region" tabindex="0" aria-label="Bảng tự đánh giá, có thể cuộn ngang" style="overflow-x: auto;">
 <div style="min-width: 36rem;">

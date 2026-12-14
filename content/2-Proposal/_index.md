@@ -121,6 +121,8 @@ At baseline, 1,000 questions use **8 million input tokens** and **0.9 million ou
 
 **Example from SS1 acceptance.** In the original F1 case, **30 days** was a condition about the invoice. When asked for the claim submission deadline, the application reported insufficient evidence because the source gave no filing deadline. A separate control PDF explicitly set a 30-day deadline. The application answered from that clause and cited the relevant excerpt on page 1.
 
+[Watch the F1, sample PDF and C1 comparison in the demo]({{< relref "/5-Workshop/5.8-Evidence#tu-kiem-dan-nguon" >}}).
+
 ### 7.2. Results by environment
 
 | Environment | Recorded outcome |

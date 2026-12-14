@@ -22,7 +22,7 @@ Trong bài thực hành này, bạn đóng vai khách của một shop phụ ki�
 
 - **Thực hành với một PDF:** Xem mục 5.2, làm lần lượt 5.5.1 và 5.5.2, rồi dọn dữ liệu ở 5.7. Mục tiêu là tự mở được đúng trang và đọc lại điều khoản.
 - **Tìm hiểu cách dựng hệ thống:** Đọc kiến trúc ở 5.3, đối chiếu bản triển khai ở 5.4 và theo dấu sự cố ở 5.6.
-- **Trình bày bằng hồ sơ đã lưu:** Mở 5.8 để chọn ảnh giao diện, ảnh Console và kết quả đúng môi trường. [Kịch bản demo]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}})
+- **Trình bày bằng hồ sơ đã lưu:** Mở 5.8 để chọn ảnh giao diện, ảnh Console và kết quả đúng môi trường. [Video demo với hai PDF gốc]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) · [Kịch bản demo]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}})
 
 ## Nội dung Workshop
 

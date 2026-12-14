@@ -46,7 +46,7 @@ I noted how the program used Kiro and Amazon Bedrock AgentCore to illustrate dif
 - **Venue** Bitexco Financial Tower, 2 Hai Trieu Street, Ho Chi Minh City
 - **Role** In-person attendee
 
-The talks on AWS Lambda Web Functions and Amazon SQS helped me understand how to separate web responses from background PDF processing in PolicyOS AI.
+The talks on AWS Lambda Web Functions and Amazon SQS helped me understand how to separate web responses from background PDF processing in PolicyOS AI. I later tried multiple SSE connections in a sample dashboard and documented what to look for in [my Lambda Web Functions article]({{< relref "/3-BlogsPosted/3.2-Blog2" >}}).
 
 ## 4.6. [AWS re:Invent 2026 Watch & Build Party – Ho Chi Minh City](4.6-event6/)
 

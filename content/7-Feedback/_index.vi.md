@@ -21,7 +21,7 @@ Tôi hài lòng với kỳ thực tập vì có cơ hội thử những gì họ
 
 ## Góp ý cho các khóa sau
 
-- **Cho một mẫu minh chứng ngay từ đầu.** Với worklog, workshop và demo, một ví dụ ngắn gồm việc đã làm, ngày, môi trường và kết quả sẽ giúp học viên biết cần lưu gì trong lúc thực hành.
+- **Cho một mẫu minh chứng ngay từ đầu.** Với worklog, workshop và demo, một ví dụ ngắn gồm việc đã làm, ngày, môi trường và kết quả sẽ giúp học viên biết cần lưu gì trong lúc thực hành. Khi chụp ảnh dẫn nguồn, có thể giữ cả câu hỏi, tên PDF và số trang trong cùng minh chứng để người xem hiểu vì sao điều khoản đó liên quan.
 - **Có hai mốc trao đổi ngắn với mentor.** Khi chốt kiến trúc, học viên mang sơ đồ và một luồng người dùng để hỏi về quyền và phạm vi. Trước demo, dùng lại luồng đó để xem các bước đã rõ và kết quả đã có minh chứng chưa.
 - **Thêm bài xử lý sự cố nhỏ có giới hạn chi phí.** Chẳng hạn, cho sẵn một tác vụ PDF chờ lâu, yêu cầu xác định bước đang vướng từ trạng thái và log, rồi kiểm lại tài nguyên sau khi dọn. Sau các bài điều tra nhóm, có thể dành vài phút để so sánh cách mỗi nhóm kiểm bằng chứng.
 

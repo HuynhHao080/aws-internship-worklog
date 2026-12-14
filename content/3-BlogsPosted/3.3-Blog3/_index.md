@@ -1,10 +1,12 @@
 ---
 title: "The AI cited the right PDF page. Did it apply the right rule?"
-lastmod: 2026-12-13
+lastmod: 2026-12-14
 weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
+
+Published December 14, 2026 · [Read the post in AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/posts/2370440450387580)
 
 In a PolicyOS AI test on **November 27, 2026**, the answer cited page 2 of an 11-page policy PDF. The next day, I checked that I could open the highlighted passage and view the full page. That raised another question. If a page contains both a rule and an exception, how can I check that the answer applied the correct one? [Workshop evidence]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
 

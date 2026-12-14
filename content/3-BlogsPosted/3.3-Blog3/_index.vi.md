@@ -1,10 +1,12 @@
 ---
 title: "AI dẫn đúng trang PDF, nhưng có áp dụng đúng điều khoản không?"
-lastmod: 2026-12-13
+lastmod: 2026-12-14
 weight: 3
 chapter: false
 pre: " <b> 3.3. </b> "
 ---
+
+Đăng ngày 14/12/2026 · [Xem bài viết trên AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj/posts/2370440450387580)
 
 Trong lượt kiểm thử PolicyOS AI ngày **27/11/2026**, câu trả lời dẫn đúng trang 2 của một PDF chính sách 11 trang. Ngày hôm sau, tôi kiểm tra lại khả năng mở đoạn được tô nổi bật và xem toàn trang. Kết quả đó giúp đặt ra câu hỏi tiếp theo. Nếu cùng một trang có cả quy định và ngoại lệ, làm sao kiểm tra AI đã áp dụng đúng điều khoản? [Minh chứng trong workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}})
 

@@ -13,7 +13,7 @@ For document processing, I used Cognito for sign-in, S3 for PDF storage and SQS 
 
 One of my clearest lessons came from a deadline question. The PDF did not contain the clause the expected answer assumed, so I recorded the insufficient-evidence response as appropriate. I then used a separate case with a **30-day clause on page 1** to verify the answer and citation. In the handover, I recorded **63 of 63 requirements passed in the SS1 acceptance environment** and **60 of 63 met in the strict comparison for public R7-RC2**. [Results and evidence]({{< relref "/5-Workshop/5.8-Evidence" >}})
 
-I assessed myself against the following 12 criteria based on the work I completed.
+I assessed myself against the following 12 criteria based on the work I completed. I rated myself **Fairly good** in two areas: recording results promptly and presenting concisely. In the [demo script]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}}), I prepare the documents and mark where to pause so the audience can read each clause.
 
 <div role="region" tabindex="0" aria-label="Self-assessment table, horizontally scrollable" style="overflow-x: auto;">
 <div style="min-width: 36rem;">

@@ -21,7 +21,11 @@ Mở sẵn [bài thực hành dẫn nguồn]({{< relref "/5-Workshop/5.5-Exercis
 | 4:20–5:30 | Trình bày [ảnh Console và kết quả nghiệm thu]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop#9-bằng-chứng-để-đối-chiếu" >}}). Giải thích JWT xác thực người dùng và API kiểm quyền sở hữu PDF. |
 | 5:30–6:30 | Giải thích giả định của [dự toán AWS]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}}) và phạm vi riêng của R7-RC2 so với SS1. |
 
-Dùng ảnh và kết quả đã lưu khi trình bày theo kịch bản này. Có thể mở [video ghi sẵn từ nghiệm thu SS1]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) khi trình bày ngoại tuyến. Các thao tác đăng nhập, tải PDF hoặc gửi câu hỏi thuộc bài thực hành khi có môi trường và tài khoản được duyệt.
+Dùng ảnh và kết quả đã lưu khi trình bày theo kịch bản này. Có thể mở [video demo Workshop]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) khi trình bày ngoại tuyến. Các thao tác đăng nhập, tải PDF hoặc gửi câu hỏi thuộc bài thực hành khi có môi trường và tài khoản được duyệt.
+
+Mở [bài thực hành với hai PDF gốc]({{< relref "/5-Workshop/5.8-Evidence#thu-voi-pdf-goc" >}}) nếu muốn dành một phút hỏi đáp cùng người xem. Tạm dừng ở tình huống điện thoại Samsung còn trong 14 ngày nhưng nứt màn hình do rơi. Mở trang 2 để kiểm ngoại lệ, rồi đối chiếu trang 3 để giải thích vì sao cần đọc cả hai điều khoản.
+
+Nếu còn một phút, mở [bài tự kiểm dẫn nguồn]({{< relref "/5-Workshop/5.8-Evidence#tu-kiem-dan-nguon" >}}). Đọc câu hỏi về hạn nộp trước, cho người xem chọn có đủ căn cứ hay chưa, rồi đối chiếu với điều kiện hóa đơn của F1. Dùng C1 để nhắc đọc đúng đơn vị ngày làm việc.
 
 Nếu cần giải thích ba luồng còn lại, dùng [bảng năm luồng nghiệp vụ]({{< relref "/5-Workshop/5.8-Evidence#đối-chiếu-năm-luồng-nghiệp-vụ" >}}). Nêu một điểm kiểm cho mỗi luồng: đánh giá gắn với đúng câu trả lời, hỗ trợ có xác nhận chia sẻ, và bản nháp chỉ xuất hiện với khách sau khi công bố và đến hiệu lực.
 
@@ -43,7 +47,7 @@ Giữ lại các ghi chép và liên kết của những bản trước để đ
 - Đã có đăng ký công khai, PDF riêng/text/OCR, hỏi đáp có nguồn, lịch sử, draft/publish/hiệu lực chính sách, thông tin shop, đánh giá tổng hợp và hỗ trợ có consent. [Phối hợp hỗ trợ]({{< relref "/5-Workshop/5.7-PolicyAssistant/SupportTeam" >}}) bổ sung nhận việc/bàn giao/ghi chú nội bộ; không tự tạo quyền nhân viên hạn chế hoặc quyền đọc PDF khách.
 - Snapshot runtime gần nhất: **322 Python đạt, 11 live bỏ qua; 67 frontend đạt; 20 HTTP checks đạt**, ba tài khoản QA và yêu cầu thử đã dọn. 40 tệp frontend và 6 Lambda khớp artifact. Timestamp UTC 05/11 tương ứng 06/11 Việt Nam; không phải lần chạy mới khi mở trang. Không gọi model/PDF/OCR/email trong đợt HTTP này. [Báo cáo](https://github.com/HuynhHao080/aws-policy-assistant/blob/main/docs/support-team-verification.md), [CI ứng dụng](https://github.com/HuynhHao080/aws-policy-assistant/actions/runs/42072920395).
 - Nội dung shop vẫn **DEMO**; còn chờ chính sách thật được phê duyệt, browser/accuracy/tải/restore/email theo phạm vi. Budget 50 USD chỉ cảnh báo; dự toán 6,63 USD/budget 20 USD bên dưới thuộc môi trường cũ, không dùng làm giá bản hiện tại.
-- Liên kết ba bài đăng nhóm, minh chứng office/sự kiện, sơ đồ tự vẽ, Pricing Calculator và video còn chờ evidence cá nhân. Bản thảo kỹ thuật không phải bài đã đăng. Không sửa ngày thực tập, daily worklog hoặc tạo ảnh/điểm thay sinh viên.
+- Đây là ghi chép của bản tháng 11. Sơ đồ, video và các minh chứng dùng khi trình bày nằm tại [minh chứng cuối kỳ]({{< relref "/5-Workshop/5.8-Evidence" >}}).
 
 Nội dung có AI hỗ trợ; sinh viên phải tự rà soát, thực hiện và giải thích. Kết quả DOM không phải visual browser; artifact/CI không phải accuracy hoặc SLA. Giữ nguyên mọi FAIL/PASS và ảnh lịch sử đúng môi trường.
 

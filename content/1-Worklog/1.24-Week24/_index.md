@@ -70,4 +70,6 @@ Use the bilingual Worklog to select technical milestones, the Workshop to verify
 
 I would start in the Workshop, introduce the sample PDF and open a verified citation. On the source page I would pause on the clause so the audience can read the number and unit. I would then open the separate SS1 report if asked about the acceptance environment or the application version.
 
+[Open the video and citation-check exercise]({{< relref "/5-Workshop/5.8-Evidence#tu-kiem-dan-nguon" >}}). When rehearsing, read the condition and time unit from the PDF before switching to the architecture diagram.
+
 {{< worklog-navigation >}}
