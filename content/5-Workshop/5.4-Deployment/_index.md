@@ -28,6 +28,21 @@ Check that `frontend/dist/index.html` references the generated JS and CSS in `fr
 
 A build confirms that an artifact can be produced. See the [deployment records](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/DEPLOYMENT.md) for what was observed on AWS in each environment.
 
+## Walk through a separate lab stack
+
+1. Open the [AWS SAM template at the accepted commit](https://github.com/HuynhHao080/aws-policy-assistant/blob/8d52458ca378d666d7d89ccf3c9820a2082e19f8/template.yaml) and review its `Parameters`. Check `UseLegacyTableNames=false` for a new lab stack so its tables have separate names. Set `NotificationEmail` and `MonthlyBudgetUSD` for the lab. The text-PDF exercise uses source extraction, so Bedrock and Textract can stay disabled.
+2. With an authorized lab account, open **CloudFormation → Change sets** and review the preview for the prepared deployment package. Check the template, permissions, parameters and resource list. A new lab stack should only add resources for that lab. The deployment operator applies the Change Set and follows **Events** until it completes.
+3. Use that stack’s **Outputs** to configure the frontend using the table below. Open `FrontendUrl` and check the two routes in PowerShell. Use the `PolicyAssistantApiUrl` output of the same stack.
+
+
+~~~powershell
+$LabApi = (Read-Host 'PolicyAssistantApiUrl of the approved lab stack').TrimEnd('/')
+curl.exe -i "$LabApi/health"
+curl.exe -i "$LabApi/me"
+~~~
+
+Expect `/health` to return `200` with `status=healthy`. Without a signed-in session, `/me` returns `401`. Use section 5.5 to verify sign-in, PDF processing and citation navigation. [Read the preparation guide]({{< relref "/5-Workshop/5.2-Preparation" >}}) · [Read the SS1 deployment record](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/DEPLOYMENT.md)
+
 ## Before and after deployment
 
 | Checkpoint | What to verify |

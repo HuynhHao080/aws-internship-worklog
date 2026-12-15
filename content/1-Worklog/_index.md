@@ -42,4 +42,8 @@ The dates below come from the task tables and daily notes. Each weekly page list
 - [Week 23 – Consolidate test records, cost assumptions and release milestones](1.23-week23/) · 30 Nov, 2 Dec, 4–5 Dec
 - [Week 24 – Review acceptance, the bilingual Workshop and the final submission package](1.24-week24/) · 8 Dec, 10–13 Dec
 
-I submitted the architecture diagram as XML on **30 November 2026**. The final submission deadline is **15 December 2026**. The [PolicyOS AI Workshop]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}) contains the practical steps.
+## Final handover
+
+The **30 November 2026** receipt from the group submission system lists two files, the Markdown summary and the XML architecture diagram. The final deadline is **15 December 2026**. The individual report and Workshop link go to the FCAJ Portal.
+
+[Open the Workshop]({{< relref "/5-Workshop" >}}) · [Three published AWS Study Group VN posts]({{< relref "/3-BlogsPosted" >}}) · [Submission package]({{< relref "/5-Workshop/5.7-PolicyAssistant/Submission" >}})

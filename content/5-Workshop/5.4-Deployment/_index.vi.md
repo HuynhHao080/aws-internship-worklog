@@ -28,6 +28,21 @@ Kiểm tra `frontend/dist/index.html` có tham chiếu tới các tệp JS/CSS s
 
 Kết quả build cho biết gói tạo được. Kết quả khi chạy trên AWS nằm trong [biên bản triển khai theo môi trường](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/DEPLOYMENT.md). Bản trình bày có thể dùng các biên bản này.
 
+## Theo từng bước trên stack thực hành riêng
+
+1. Mở [template AWS SAM tại commit nghiệm thu](https://github.com/HuynhHao080/aws-policy-assistant/blob/8d52458ca378d666d7d89ccf3c9820a2082e19f8/template.yaml). Xem mục `Parameters` để xác định đầu vào của stack. Với stack mới, kiểm `UseLegacyTableNames=false` để dùng tên bảng riêng. Đặt `NotificationEmail` và `MonthlyBudgetUSD` theo buổi thử. Bài PDF có lớp chữ chỉ cần chế độ trích nguồn, nên có thể để Bedrock và Textract tắt.
+2. Với tài khoản thử đã cấp quyền, chọn **CloudFormation → Change sets** và mở bản xem trước tương ứng với gói triển khai đã chuẩn bị. Kiểm template, quyền, tham số và danh sách tài nguyên. Với stack thử mới, phạm vi chỉ gồm tài nguyên mới của bài. Người triển khai áp dụng Change Set và theo dõi **Events** đến khi hoàn tất.
+3. Dùng **Outputs** của stack thử để thiết lập frontend theo bảng bên dưới. Mở `FrontendUrl`, rồi kiểm hai tuyến bằng PowerShell. Lấy URL API từ output `PolicyAssistantApiUrl` của chính stack đó.
+
+
+~~~powershell
+$LabApi = (Read-Host 'PolicyAssistantApiUrl of the approved lab stack').TrimEnd('/')
+curl.exe -i "$LabApi/health"
+curl.exe -i "$LabApi/me"
+~~~
+
+Kỳ vọng `/health` trả `200` với `status=healthy` và `/me` trả `401` khi chưa đăng nhập. Sang mục 5.5 để kiểm đăng nhập, xử lý PDF và mở dẫn nguồn. [Xem quy trình đóng gói]({{< relref "/5-Workshop/5.2-Preparation" >}}) · [Đọc biên bản triển khai SS1](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/DEPLOYMENT.md)
+
 ## Kiểm trước và sau khi triển khai
 
 | Mốc | Điều kiện đối chiếu |

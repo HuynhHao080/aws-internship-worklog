@@ -24,6 +24,11 @@ In this lab, you take the role of a customer at an accessories shop. Upload the 
 - **Understand the deployment:** Read the architecture in 5.3, compare it with deployment checks in 5.4 and follow an operational symptom in 5.6.
 - **Present from recorded evidence:** Use 5.8 to select application captures, Console images and results from the correct environment. [Demo video with two original PDFs]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) · [Demo script]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}})
 
+## Product recording and figures
+
+- The [30-second AWS acceptance recording](/aws-internship-worklog/workshop/policyos-ss1-demo.webm) shows a citation opening the supporting clause on page 1. The [6-minute, 33-second walkthrough]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) covers the Samsung and AppleCare+ scenarios in the simulated lab.
+- The [architecture diagram and AWS Console captures]({{< relref "/5-Workshop/5.3-Architecture" >}}) show how the services work together. The [AWS Pricing Calculator estimate]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}}) is **USD 4.40 per month** at an assumed 20,000 API requests and 200 OCR pages per month.
+
 ## Workshop contents
 
 1. [5.1 PolicyOS AI overview]({{< relref "/5-Workshop/5.7-PolicyAssistant" >}}) — Complete lab, release handover, demo and submission documents.

@@ -18,4 +18,4 @@ Gateway endpoint kết nối route table trong VPC tới S3; interface endpoint 
 - Ảnh template được giữ trong bản gốc local nhưng không đưa vào output website thử nghiệm; quyền đăng lại chưa được xác minh. Dẫn nguồn không thay thế quyền sử dụng.
 - Ngày trong front matter là dữ liệu lịch sử của template, không phải ngày sinh viên thực hành. Không có kết quả AWS mới được tạo hoặc suy diễn tại đây.
 
-[Đọc Workshop cá nhân AWS Policy Assistant](../5.7-policyassistant/). Kiến trúc tự vẽ và minh chứng sinh viên còn thiếu tiếp tục ở trạng thái PENDING.
+[Mở Workshop cá nhân PolicyOS AI]({{< relref "/5-Workshop" >}}) · [Sơ đồ và ảnh nghiệm thu]({{< relref "/5-Workshop/5.3-Architecture" >}}).

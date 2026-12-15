@@ -15,7 +15,14 @@ disableToc: true
 - [Application commit accepted on SS1](https://github.com/HuynhHao080/aws-policy-assistant/commit/8d52458ca378d666d7d89ccf3c9820a2082e19f8) and [deployment records by environment](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/DEPLOYMENT.md).
 - [Sample PDF](/aws-internship-worklog/workshop/policyos-warranty-sample.pdf) and [saved-evidence demo script]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}}).
 
-I submitted the architecture diagram as XML on **30 November 2026**. The **final submission deadline is 15 December 2026**. The individual report and Workshop URL are submitted separately through the FCAJ Portal. [FCAJ submission instructions](https://hcm-rules.awsfcaj.com/instructions)
+The **final submission deadline is 15 December 2026**. Submit the individual report and Workshop link through the FCAJ Portal. Use the published GitHub Pages URLs below.
+
+- [Individual report · English](https://huynhhao080.github.io/aws-internship-worklog/) · [Vietnamese](https://huynhhao080.github.io/aws-internship-worklog/vi/)
+- [Workshop · English](https://huynhhao080.github.io/aws-internship-worklog/5-workshop/) · [Vietnamese](https://huynhhao080.github.io/aws-internship-worklog/vi/5-workshop/) · [Workshop submission instructions](https://hcm-rules.awsfcaj.com/instructions/workshop)
+
+The group receipt lists the Markdown summary and XML architecture diagram submitted through FCAJ Submission on **30 November 2026**. [Group submission instructions](https://hcm-rules.awsfcaj.com/instructions/fcaj-submission)
+
+After submitting, check the history under [FCAJ Portal → Workshop Submission](https://hcm-portal.awsfcaj.com/self-service/workshop-submission). **Pending review** means the submission is in the review queue.
 
 ## Open during the presentation
 

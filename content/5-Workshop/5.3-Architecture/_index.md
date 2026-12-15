@@ -22,6 +22,16 @@ A successful upload means S3 received the file. **Ready** means the Worker compl
 2. On SS1, the API checks the owner, session key and file integrity. The submitted record includes the S3 version and SHA-256. The Worker uses that recorded version, so another upload with the same display name cannot change the source of a submitted job.
 3. Version-bound QA goes further by requesting a strict session and supplying `expected_version_id` and `expected_sha256`. SS1 uses `/documents/submit` for both modes. R7-RC2 still has the compatibility route `/documents/submit-versioned`. The browser lab uses the flow in step 1.
 
+## Service choices in the Well-Architected Framework
+
+| Pillar | Design decision and evidence |
+| --- | --- |
+| Operational excellence | CloudWatch provides metrics and logs. SNS delivers alerts. Section 5.6 shows how to trace a job across services. |
+| Security | Cognito authenticates users, API Gateway validates JWTs, and the API checks ownership. The document bucket is private. The captures below and the cross-account test in the matrix cover different parts of the control. |
+| Reliability | SQS buffers jobs. Dead-letter queues retain failed work. Recovery checks overdue jobs. The SS1 record includes a worker timeout and native redrive. |
+| Performance efficiency | The browser uploads directly to S3 and Lambda processes the document in the background after submission. This reduces payload traffic through the API and allows users to track progress. |
+| Cost optimization | Use the text layer before falling back to Textract, use Bedrock in AI mode, and apply request limits. Section 5.7 covers the cost assumptions and cleanup. |
+
 ## Console captures for reference
 
 ![API Gateway applies JWT authorization to POST documents submit](/aws-internship-worklog/images/policy-assistant/ss1-console/a2-api-jwt.jpg)

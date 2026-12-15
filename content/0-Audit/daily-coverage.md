@@ -3,6 +3,8 @@ title: "Week 1–12 evidence coverage / Đối soát 12 tuần"
 weight: 2
 ---
 
+> This table preserves the counts from an earlier review. The [worklog for submission]({{< relref "/1-Worklog" >}}) is the maintained version.
+
 | Week / Tuần | Existing dated rows / Dòng có ngày | Rows with reference / Dòng có reference | Activity/attendance evidence |
 |---|---:|---:|---|
 | 1 | 3 | 1 | Student confirmation pending / Chờ xác nhận |

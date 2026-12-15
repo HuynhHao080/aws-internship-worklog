@@ -4,6 +4,10 @@ weight: 3
 date: 2026-10-21
 ---
 
+> **October–November 2026 notes.** See the [final submission page]({{< relref "/5-Workshop/5.7-PolicyAssistant/Submission" >}}) for the current package. The [24-week worklog]({{< relref "/1-Worklog" >}}), [three published posts]({{< relref "/3-BlogsPosted" >}}) and [Workshop evidence]({{< relref "/5-Workshop/5.8-Evidence" >}}) have their own updated pages.
+
+### Notes from the earlier review
+
 <!-- policy-assistant-managed:begin -->
 ## Primary application — documentation update, 6 November 2026
 

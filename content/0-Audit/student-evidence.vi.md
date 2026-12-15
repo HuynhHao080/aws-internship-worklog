@@ -4,6 +4,10 @@ weight: 3
 date: 2026-10-21
 ---
 
+> **Ghi chép tháng 10–11/2026.** Dùng [trang hồ sơ cuối kỳ]({{< relref "/5-Workshop/5.7-PolicyAssistant/Submission" >}}) để xem bản hiện tại. [Nhật ký 24 tuần]({{< relref "/1-Worklog" >}}), [ba bài đã đăng]({{< relref "/3-BlogsPosted" >}}) và [minh chứng Workshop]({{< relref "/5-Workshop/5.8-Evidence" >}}) được cập nhật ở các trang riêng.
+
+### Ghi chép tại thời điểm rà soát
+
 <!-- policy-assistant-managed:begin -->
 ## Bản chính — cập nhật tài liệu 06/11/2026
 

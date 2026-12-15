@@ -88,9 +88,19 @@ The practice uses both original PDFs from the official websites, all 22 pages in
 - **Samsung Vietnam · 10 pages** · [Original PDF](https://images.samsung.com/is/content/samsung/assets/vn/support/Warranty_policy_before_Nov20.2026.pdf) · Archived edition dated 1 March 2025. Open **PDF page 3**, section 2(ii)(a). [Samsung warranty policy page](https://www.samsung.com/vn/support/warranty/)
 - **AppleCare+ Vietnam · 12 pages** · [Original PDF](https://www.apple.com/legal/sales-support/applecare/applecareplus/2610/261028_applecareplus_vn.pdf) · For plans purchased from 28 October 2026. Open **PDF page 2**, section 2.1. [AppleCare+ edition list](https://www.apple.com/legal/sales-support/applecare/applecareplus/vn/)
 
-[Download the MP4](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4) · [Original 30-second SS1 acceptance recording](/aws-internship-worklog/workshop/policyos-ss1-demo.webm).
+[Download the MP4](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4).
 
 Synthetic male narration **Thái Sơn** by [VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo).
+
+### AWS acceptance recording {#ss1-live-recording}
+
+This **30-second, silent** recording shows a citation opening page 1 of the test PDF `filing-window-clarified`. The clause sets a **30-day** deadline to submit a refund request. This is the control case with an explicit filing deadline. The matrix above records the results of the separate acceptance run.
+
+<video controls playsinline preload="metadata" width="960" style="max-width: 100%; height: auto;" aria-label="AWS recording, opening the citation on page one">
+  <source src="/aws-internship-worklog/workshop/policyos-ss1-demo.webm" type="video/webm">
+</video>
+
+[Open the clip directly](/aws-internship-worklog/workshop/policyos-ss1-demo.webm).
 
 
 ## Practice with the original PDFs {#thu-voi-pdf-goc}

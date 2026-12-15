@@ -22,6 +22,16 @@ HTTP tải tệp thành công cho thấy S3 đã nhận tệp. Mốc **Sẵn sà
 2. Trên SS1, API kiểm người sở hữu, khóa của phiên tải và tính toàn vẹn của tệp. Bản ghi sau khi nộp gồm phiên bản S3 và SHA-256. Worker xử lý phiên bản đã ghi, nên một lần tải khác có cùng tên hiển thị không đổi nguồn của tác vụ đã nộp.
 3. Luồng QA kiểm phiên bản chặt hơn bằng cách yêu cầu phiên tải có ràng buộc và gửi trước `expected_version_id` cùng `expected_sha256`. SS1 dùng chung tuyến `/documents/submit` cho hai chế độ. R7-RC2 còn tuyến tương thích `/documents/submit-versioned`. Bài tải trên giao diện dùng luồng trình duyệt ở bước 1.
 
+## Lý do chọn dịch vụ theo Well-Architected
+
+| Trụ cột | Quyết định và chỗ đối chiếu |
+| --- | --- |
+| Vận hành | Dùng CloudWatch để theo dõi chỉ số và nhật ký, SNS để gửi cảnh báo. Mục 5.6 chỉ cách đối chiếu cùng một tác vụ qua các dịch vụ. |
+| Bảo mật | Cognito xác thực, API Gateway kiểm JWT và API kiểm chủ sở hữu. Bucket tài liệu riêng tư. Ảnh cấu hình ở dưới và ca truy cập chéo trong ma trận kiểm hai phần khác nhau. |
+| Độ tin cậy | SQS giữ tác vụ chờ, hàng đợi lỗi giữ các tác vụ không xử lý được, Recovery tìm lại tác vụ quá hạn. Hồ sơ SS1 có ca hết thời gian chạy và chuyển tác vụ sang hàng đợi lỗi. |
+| Hiệu năng | Tệp đi thẳng từ trình duyệt lên S3, còn Lambda xử lý nền sau khi nộp. Cách này giảm dữ liệu đi qua API và cho phép người dùng theo dõi trạng thái trong lúc chờ. |
+| Chi phí | Ưu tiên xử lý PDF có lớp chữ trước khi cần Textract, chỉ gọi Bedrock khi dùng chế độ AI, và giới hạn số lượt hỏi. Xem giả định và cách dọn tài nguyên ở mục 5.7. |
+
 ## Ảnh Console để đối chiếu
 
 ![API Gateway gắn bộ xác thực JWT vào POST documents submit](/aws-internship-worklog/images/policy-assistant/ss1-console/a2-api-jwt.jpg)

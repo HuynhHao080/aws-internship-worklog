@@ -3,6 +3,8 @@ title: "Đối soát Daily Worklog tuần 1–12"
 weight: 2
 ---
 
+> Bảng dưới lưu số liệu của lần đối soát trước. [Nhật ký dùng khi nộp]({{< relref "/1-Worklog" >}}) là bản đang được cập nhật.
+
 | Week / Tuần | Existing dated rows / Dòng có ngày | Rows with reference / Dòng có reference | Activity/attendance evidence |
 |---|---:|---:|---|
 | 1 | 3 | 1 | Student confirmation pending / Chờ xác nhận |

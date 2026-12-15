@@ -15,13 +15,20 @@ disableToc: true
 - [Mã ứng dụng được nghiệm thu trên SS1](https://github.com/HuynhHao080/aws-policy-assistant/commit/8d52458ca378d666d7d89ccf3c9820a2082e19f8) và [biên bản triển khai theo môi trường](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/DEPLOYMENT.md).
 - [PDF mẫu](/aws-internship-worklog/workshop/policyos-warranty-sample.pdf) và [kịch bản demo bằng minh chứng đã lưu]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}}).
 
-Mốc **30/11/2026** là ngày nộp sơ đồ kiến trúc dạng XML. Hạn nộp **cuối kỳ là 15/12/2026**. Báo cáo cá nhân và Workshop URL dùng hồ sơ nộp riêng trên FCAJ Portal. [Hướng dẫn nộp FCAJ](https://hcm-rules.awsfcaj.com/instructions)
+Hạn nộp **cuối kỳ là 15/12/2026**. Báo cáo cá nhân và link Workshop nộp trên FCAJ Portal. Dùng đường dẫn GitHub Pages đã xuất bản cho từng mục.
+
+- [Báo cáo cá nhân · Việt](https://huynhhao080.github.io/aws-internship-worklog/vi/) · [English](https://huynhhao080.github.io/aws-internship-worklog/)
+- [Workshop · Việt](https://huynhhao080.github.io/aws-internship-worklog/vi/5-workshop/) · [English](https://huynhhao080.github.io/aws-internship-worklog/5-workshop/) · [Hướng dẫn nộp Workshop](https://hcm-rules.awsfcaj.com/instructions/workshop)
+
+Biên nhận nhóm ghi hai tệp Markdown và XML đã nộp ngày **30/11/2026** qua hệ thống FCAJ Submission. [Hướng dẫn nộp hồ sơ nhóm](https://hcm-rules.awsfcaj.com/instructions/fcaj-submission)
+
+Trong [FCAJ Portal → Nộp Workshop](https://hcm-portal.awsfcaj.com/self-service/workshop-submission), đối chiếu lịch sử sau khi gửi. Mục **Pending review** cho biết bài đã vào hàng chờ chấm.
 
 ## Mở khi trình bày
 
 1. Bắt đầu ở [trang Workshop]({{< relref "/5-Workshop" >}}) và đi vào bài PDF mẫu ở mục 5.5. Mở sẵn hai bản Việt–Anh để kiểm đường dẫn trước khi gửi.
 2. Dùng [sơ đồ và ảnh Console]({{< relref "/5-Workshop/5.3-Architecture" >}}) để giải thích đường đi của PDF qua S3, hàng đợi và Worker tới trang nguồn.
-3. Giữ sẵn [video demo SS1]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) và bảng minh chứng để chuyển giữa ảnh bài thực hành trên máy, R7-RC2 công khai và nghiệm thu SS1.
+3. Mở [video Workshop 6 phút 33 giây]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) để minh họa cách đọc điều khoản trong bài thực hành mô phỏng. Dùng bảng minh chứng ở cùng trang để đối chiếu bản công khai R7-RC2 với môi trường nghiệm thu riêng SS1.
 
 <details>
 <summary>Tài liệu lịch sử</summary>

@@ -11,6 +11,8 @@ pre: " <b> 5.2. </b> "
 2. **Trình bày bằng minh chứng đã lưu.** Mở [kịch bản demo]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}}), PDF mẫu và [ảnh Console]({{< relref "/5-Workshop/5.3-Architecture#ảnh-console-để-đối-chiếu" >}}). Cách này phù hợp khi không có tài khoản thử.
 3. **Tái lập từ mã nguồn.** Chuẩn bị Git, Python 3.12, Node.js 22, AWS SAM CLI và một bản mã nguồn riêng. Phần triển khai lên AWS cần được duyệt riêng về tài khoản, vùng và quyền. [Hướng dẫn tái lập trên Windows](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/reproducibility/README.md)
 
+Bài trình duyệt cần tài khoản thử đã cấp quyền. Nếu tự triển khai trên AWS, chuẩn bị thêm AWS CLI và hồ sơ quyền của tài khoản thử tại **Singapore (ap-southeast-1)**. Người triển khai cần quyền tạo Change Set, chuyển quyền thực thi cho CloudFormation và dọn các tài nguyên của bài. [Mở hướng dẫn triển khai]({{< relref "/5-Workshop/5.4-Deployment" >}}).
+
 ## Kiểm đầu vào trước khi làm
 
 - Mở PDF mẫu trên máy và tìm câu **“Warranty returns are accepted within 30 days.”** Tệp có một trang và có lớp văn bản, nên có thể dùng để đối chiếu kết quả mà không cần OCR.

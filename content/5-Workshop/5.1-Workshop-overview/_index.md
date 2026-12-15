@@ -18,4 +18,4 @@ A gateway endpoint connects VPC route tables to S3; an interface endpoint uses P
 - Template images remain in the original local files but are excluded from this trial website output; reuse permission is unverified. Attribution does not substitute for permission.
 - The front matter date is historical template metadata, not a student practice date. No new AWS results are created or inferred here.
 
-[Read the personal AWS Policy Assistant workshop](../5.7-policyassistant/). Missing student-authored architecture and student evidence remain PENDING.
+[Open the PolicyOS AI Workshop]({{< relref "/5-Workshop" >}}) · [Architecture and acceptance captures]({{< relref "/5-Workshop/5.3-Architecture" >}}).

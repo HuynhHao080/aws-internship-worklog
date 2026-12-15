@@ -24,6 +24,11 @@ Trong bài thực hành này, bạn đóng vai khách của một shop phụ ki�
 - **Tìm hiểu cách dựng hệ thống:** Đọc kiến trúc ở 5.3, đối chiếu bản triển khai ở 5.4 và theo dấu sự cố ở 5.6.
 - **Trình bày bằng hồ sơ đã lưu:** Mở 5.8 để chọn ảnh giao diện, ảnh Console và kết quả đúng môi trường. [Video demo với hai PDF gốc]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) · [Kịch bản demo]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}})
 
+## Xem sản phẩm và số liệu
+
+- [Bản ghi nghiệm thu trên AWS · 30 giây](/aws-internship-worklog/workshop/policyos-ss1-demo.webm) cho thấy thao tác mở điều khoản tại trang 1 từ câu trả lời. [Video hướng dẫn · 6 phút 33 giây]({{< relref "/5-Workshop/5.8-Evidence#video-demo-ss1" >}}) đi qua các tình huống Samsung và AppleCare+ trong bài mô phỏng.
+- [Sơ đồ và ảnh AWS Console]({{< relref "/5-Workshop/5.3-Architecture" >}}) cho biết các dịch vụ phối hợp ra sao. [Dự toán AWS Pricing Calculator]({{< relref "/5-Workshop/5.7-PolicyAssistant/Cost" >}}) ghi mức **4,40 USD/tháng** theo giả định 20.000 lượt API và 200 trang OCR mỗi tháng.
+
 ## Nội dung Workshop
 
 1. [5.1 Tổng quan PolicyOS AI]({{< relref "/5-Workshop/5.7-PolicyAssistant" >}}) — Bài thực hành đầy đủ, bản bàn giao, demo và hồ sơ nộp.

@@ -11,6 +11,8 @@ pre: " <b> 5.2. </b> "
 2. **Present from recorded evidence.** Open the [demo script]({{< relref "/5-Workshop/5.7-PolicyAssistant/Demo" >}}), the sample PDF and the [Console captures]({{< relref "/5-Workshop/5.3-Architecture#console-captures-for-reference" >}}). Use this path when a test account is unavailable.
 3. **Reproduce from source.** Prepare Git, Python 3.12, Node.js 22, AWS SAM CLI and a separate source checkout. Target account, Region and permissions need their own approval for AWS deployment. [Windows reproduction guide](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/reproducibility/README.md)
 
+The browser exercise uses an approved test account. If you deploy on AWS, also prepare the AWS CLI and the lab account profile in **Singapore (ap-southeast-1)**. The deployment operator needs permission to prepare a Change Set, pass the CloudFormation execution role and clean up lab resources. [Open the deployment walkthrough]({{< relref "/5-Workshop/5.4-Deployment" >}}).
+
 ## Check the inputs
 
 - Open the sample locally and find **“Warranty returns are accepted within 30 days.”** The PDF has one page and a text layer that can be inspected without OCR.

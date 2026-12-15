@@ -42,4 +42,8 @@ Các khoảng ngày bên dưới được tổng hợp từ bảng công việc 
 - [Tuần 23 – Tổng hợp hồ sơ kiểm thử, dự toán chi phí và các mốc phát hành](1.23-week23/) · 30/11, 02/12, 04–05/12
 - [Tuần 24 – Rà kết quả nghiệm thu, Workshop song ngữ và hồ sơ nộp cuối kỳ](1.24-week24/) · 08/12, 10–13/12
 
-Tôi nộp sơ đồ kiến trúc dạng XML ngày **30/11/2026**. Hạn nộp cuối kỳ là **15/12/2026**. Các bước thực hành của dự án nằm trong [Workshop PolicyOS AI]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop" >}}).
+## Bàn giao cuối kỳ
+
+Biên nhận ngày **30/11/2026** ghi hai tệp đã nộp trên hệ thống FCAJ Submission của nhóm, gồm bản tóm tắt Markdown và sơ đồ kiến trúc XML. Hạn nộp cuối kỳ là **15/12/2026**. Báo cáo cá nhân và link Workshop nộp trên FCAJ Portal.
+
+[Mở Workshop]({{< relref "/5-Workshop" >}}) · [Ba bài đã đăng trên AWS Study Group VN]({{< relref "/3-BlogsPosted" >}}) · [Hồ sơ nộp]({{< relref "/5-Workshop/5.7-PolicyAssistant/Submission" >}})

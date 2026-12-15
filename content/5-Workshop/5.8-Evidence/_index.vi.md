@@ -88,9 +88,19 @@ Bài thực hành dùng hai tệp PDF nguyên bản từ website chính thức, 
 - **Samsung Việt Nam · 10 trang** · [Tải PDF gốc](https://images.samsung.com/is/content/samsung/assets/vn/support/Warranty_policy_before_Nov20.2026.pdf) · Bản lưu ghi hiệu lực 01/03/2025. Ca thực hành mở **trang 3**, mục 2(ii)(a). [Trang chọn chính sách Samsung](https://www.samsung.com/vn/support/warranty/)
 - **AppleCare+ Việt Nam · 12 trang** · [Tải PDF gốc](https://www.apple.com/legal/sales-support/applecare/applecareplus/2610/261028_applecareplus_vn.pdf) · Dành cho gói mua từ 28/10/2026. Ca thực hành mở **trang 2**, mục 2.1. [Danh sách phiên bản AppleCare+](https://www.apple.com/legal/sales-support/applecare/applecareplus/vn/)
 
-[Tải video MP4](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4) · [Bản ghi nghiệm thu SS1 gốc, 30 giây](/aws-internship-worklog/workshop/policyos-ss1-demo.webm).
+[Tải video MP4](/aws-internship-worklog/workshop/policyos-workshop-defense-demo.mp4).
 
 Giọng đọc tổng hợp **Thái Sơn** bằng [VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo).
+
+### Mở clip của môi trường nghiệm thu AWS {#ss1-live-recording}
+
+Đoạn ghi **30 giây, không có lời đọc** cho thấy dẫn nguồn mở đúng trang 1 của PDF thử `filing-window-clarified`. Điều khoản trong PDF ghi hạn gửi yêu cầu hoàn tiền là **30 ngày**. Đây là ca đối chứng có ghi rõ hạn nộp. Ma trận bên trên ghi kết quả của đợt nghiệm thu riêng.
+
+<video controls playsinline preload="metadata" width="960" style="max-width: 100%; height: auto;" aria-label="Bản ghi AWS, mở dẫn nguồn tới trang một">
+  <source src="/aws-internship-worklog/workshop/policyos-ss1-demo.webm" type="video/webm">
+</video>
+
+[Mở clip trực tiếp](/aws-internship-worklog/workshop/policyos-ss1-demo.webm).
 
 
 ## Bài thực hành với hai PDF gốc {#thu-voi-pdf-goc}
