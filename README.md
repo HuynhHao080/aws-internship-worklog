@@ -1,12 +1,24 @@
-# PolicyOS AI · FCAJ Internship Worklog
+<p align="center">
+  <img src="docs/readme/policyos-ai-hero.png" width="100%" alt="PolicyOS AI · First Cloud AI Journey · Huỳnh Nhựt Hào. Tra cứu chính sách và mở nguồn để kiểm chứng.">
+</p>
 
-**Huỳnh Nhựt Hào · Đại học Công nghệ Đồng Nai · First Cloud AI Journey**
+<p align="center">
+  <a href="https://huynhhao080.github.io/aws-internship-worklog/vi/"><strong>Tiếng Việt</strong></a>
+  ·
+  <a href="https://huynhhao080.github.io/aws-internship-worklog/"><strong>English</strong></a>
+</p>
 
-[![Mở Workshop tiếng Việt](https://img.shields.io/badge/WORKSHOP-VI-176B57?style=for-the-badge&labelColor=1F2937&logo=gitbook&logoColor=white)](https://huynhhao080.github.io/aws-internship-worklog/vi/5-workshop/)
-[![Mở Worklog tiếng Việt](https://img.shields.io/badge/WORKLOG-VI-315774?style=for-the-badge&labelColor=1F2937&logo=readthedocs&logoColor=white)](https://huynhhao080.github.io/aws-internship-worklog/vi/)
-[![Open the English report](https://img.shields.io/badge/REPORT-EN-45536B?style=for-the-badge&labelColor=1F2937&logo=readthedocs&logoColor=white)](https://huynhhao080.github.io/aws-internship-worklog/)
-[![Xem video nghiệm thu 30 giây](https://img.shields.io/badge/XEM%20DEMO-30%20GI%C3%82Y-926028?style=for-the-badge&labelColor=1F2937)](https://huynhhao080.github.io/aws-internship-worklog/vi/5-workshop/5.8-evidence/#ss1-live-recording)
-[![Xem sơ đồ kiến trúc và ảnh AWS Console](https://img.shields.io/badge/KI%E1%BA%BEN%20TR%C3%9AC-AWS-444C63?style=for-the-badge&labelColor=1F2937&logo=diagramsdotnet&logoColor=white)](https://huynhhao080.github.io/aws-internship-worklog/vi/5-workshop/5.3-architecture/)
+<p align="center">
+  <a href="https://huynhhao080.github.io/aws-internship-worklog/vi/5-workshop/"><img src="docs/readme/workshop.png" width="390" alt="Workshop · Thực hành với PDF mẫu"></a>
+  <a href="https://huynhhao080.github.io/aws-internship-worklog/vi/1-worklog/"><img src="docs/readme/worklog.png" width="390" alt="Worklog · Nhật ký 24 tuần"></a>
+</p>
+
+<p align="center">
+  <a href="https://huynhhao080.github.io/aws-internship-worklog/vi/5-workshop/5.8-evidence/#ss1-live-recording"><img src="docs/readme/demo.png" width="390" alt="Xem demo · Bản ghi nghiệm thu AWS 30 giây"></a>
+  <a href="https://huynhhao080.github.io/aws-internship-worklog/vi/5-workshop/5.3-architecture/"><img src="docs/readme/architecture.png" width="390" alt="Kiến trúc AWS · Sơ đồ và ảnh Console"></a>
+</p>
+
+## Từ PDF đến điều khoản · From PDF to a cited answer
 
 PolicyOS AI là dự án cá nhân giúp người dùng tra cứu chính sách đổi trả và bảo hành trong PDF. Khi có câu trả lời, người dùng có thể mở đúng trang và đọc lại điều khoản trước khi quyết định. Worklog ghi lại 24 tuần học AWS, phát triển sản phẩm và đối chiếu kết quả.
 
@@ -16,7 +28,7 @@ PolicyOS AI is a solo internship project for looking up returns and warranty pol
 
 *Ảnh từ đợt nghiệm thu SS1 với tài liệu thử · SS1 acceptance capture using a test PDF.*
 
-## Mở nhanh · Quick links
+## Tài liệu Việt–Anh · Bilingual resources
 
 | Nội dung / Resource | Tiếng Việt | English |
 | --- | --- | --- |
