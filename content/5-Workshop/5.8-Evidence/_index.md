@@ -17,6 +17,13 @@ The original SS1 F1 was correctly refused because its source did not state a fil
 
 [Deployment records](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/DEPLOYMENT.md) · [SS1 matrix](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv) · [Dated evidence table]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop#9-verification-evidence" >}})
 
+## Follow-up on the acceptance environment on 15 December 2026 {#grounding-followup}
+
+- **Samsung, drop damage within the replacement period.** The app explained that the **14-day window after first valid activation** applies to damage covered by the warranty. I opened **page 3** to check the time condition and **page 2** to verify the exclusion for drops, impacts or pressure. [Answer and both citations](/aws-internship-worklog/images/policy-assistant/grounding-followup/samsung-result.jpg).
+- **AppleCare+, fixed battery replacement deadline.** The first attempt returned HTTP 502. The targeted recheck reported insufficient evidence and gave no fixed number of days. [Recheck response](/aws-internship-worklog/images/policy-assistant/grounding-followup/applecare-insufficient-evidence.jpg).
+
+These two queries were checked on the SS1 acceptance environment after an API Lambda update. The historical **63/63** result above remains associated with commit `8d52458`, and the reported scope of public R7-RC2 is unchanged. [Source change and verification](https://github.com/HuynhHao080/aws-policy-assistant/blob/748b9dbb50fd327d015b5afbc3755f2cb0d47e22/docs/fcaj/final-submission/GROUNDING-FOLLOWUP.md).
+
 ## Compare the five business workflows
 
 SS1 acceptance at commit `8d52458` recorded passes for these five workflows. When you repeat a lab, record your own account role, environment and run time.

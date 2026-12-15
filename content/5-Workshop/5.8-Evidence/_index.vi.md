@@ -17,6 +17,13 @@ Trong hồ sơ SS1, F1 gốc được từ chối đúng vì tài liệu không 
 
 [Biên bản triển khai](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/DEPLOYMENT.md) · [Ma trận SS1](https://github.com/HuynhHao080/aws-policy-assistant/blob/70bf828be6bf6a9e0a0f699fccbc266fac8c7406/docs/fcaj/final-submission/TRACEABILITY.csv) · [Bảng bằng chứng theo ngày]({{< relref "/5-Workshop/5.7-PolicyAssistant/FinalWorkshop#9-bằng-chứng-để-đối-chiếu" >}})
 
+## Kiểm tra lại trên môi trường nghiệm thu ngày 15/12/2026 {#grounding-followup}
+
+- **Samsung, còn hạn nhưng bị rơi.** Ứng dụng giải thích rằng mốc **14 ngày từ lần khởi động hợp lệ đầu tiên** chỉ áp dụng cho hư hỏng thuộc phạm vi bảo hành. Tôi đã mở **trang 3** để kiểm điều kiện thời hạn và **trang 2** để kiểm điều khoản loại trừ hư hỏng do rơi, va đập hoặc áp lực. [Ảnh câu trả lời và hai dẫn nguồn](/aws-internship-worklog/images/policy-assistant/grounding-followup/samsung-result.jpg).
+- **AppleCare+, ngày thay pin cố định.** Lượt đầu trả HTTP 502. Lượt kiểm tra lại báo thiếu căn cứ và không đưa số ngày cố định. [Ảnh phản hồi kiểm tra lại](/aws-internship-worklog/images/policy-assistant/grounding-followup/applecare-insufficient-evidence.jpg).
+
+Đây là hai tình huống kiểm tra trên môi trường SS1 sau khi cập nhật Lambda API. Kết quả **63/63** ở trên vẫn thuộc hồ sơ nghiệm thu của commit `8d52458`, còn bản công khai R7-RC2 giữ nguyên phạm vi đã ghi. [Mã sửa và kết quả kiểm tra](https://github.com/HuynhHao080/aws-policy-assistant/blob/748b9dbb50fd327d015b5afbc3755f2cb0d47e22/docs/fcaj/final-submission/GROUNDING-FOLLOWUP.md).
+
 ## Đối chiếu năm luồng nghiệp vụ
 
 Hồ sơ nghiệm thu SS1 tại commit `8d52458` ghi đạt cả năm luồng dưới đây. Khi tự làm lại, ghi kết quả của buổi thử riêng theo tài khoản, môi trường và thời điểm.
