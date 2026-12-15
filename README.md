@@ -2,7 +2,11 @@
 
 **Huỳnh Nhựt Hào · Đại học Công nghệ Đồng Nai · First Cloud AI Journey**
 
-[**Mở Worklog tiếng Việt**](https://huynhhao080.github.io/aws-internship-worklog/vi/) · [**Open the English report**](https://huynhhao080.github.io/aws-internship-worklog/)
+[![Mở Workshop tiếng Việt](https://img.shields.io/badge/WORKSHOP-VI-176B57?style=for-the-badge&labelColor=1F2937&logo=gitbook&logoColor=white)](https://huynhhao080.github.io/aws-internship-worklog/vi/5-workshop/)
+[![Mở Worklog tiếng Việt](https://img.shields.io/badge/WORKLOG-VI-315774?style=for-the-badge&labelColor=1F2937&logo=readthedocs&logoColor=white)](https://huynhhao080.github.io/aws-internship-worklog/vi/)
+[![Open the English report](https://img.shields.io/badge/REPORT-EN-45536B?style=for-the-badge&labelColor=1F2937&logo=readthedocs&logoColor=white)](https://huynhhao080.github.io/aws-internship-worklog/)
+[![Xem video nghiệm thu 30 giây](https://img.shields.io/badge/XEM%20DEMO-30%20GI%C3%82Y-926028?style=for-the-badge&labelColor=1F2937)](https://huynhhao080.github.io/aws-internship-worklog/vi/5-workshop/5.8-evidence/#ss1-live-recording)
+[![Xem sơ đồ kiến trúc và ảnh AWS Console](https://img.shields.io/badge/KI%E1%BA%BEN%20TR%C3%9AC-AWS-444C63?style=for-the-badge&labelColor=1F2937&logo=diagramsdotnet&logoColor=white)](https://huynhhao080.github.io/aws-internship-worklog/vi/5-workshop/5.3-architecture/)
 
 PolicyOS AI là dự án cá nhân giúp người dùng tra cứu chính sách đổi trả và bảo hành trong PDF. Khi có câu trả lời, người dùng có thể mở đúng trang và đọc lại điều khoản trước khi quyết định. Worklog ghi lại 24 tuần học AWS, phát triển sản phẩm và đối chiếu kết quả.
 
